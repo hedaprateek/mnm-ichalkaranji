@@ -298,21 +298,31 @@
     }
     .note::before { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--orange); content: ""; }
 
-    .session-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .session-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .session-card {
       position: relative;
       display: grid;
-      grid-template-columns: 102px 1fr;
-      gap: 19px;
-      min-height: 194px;
-      padding: 22px;
+      grid-template-columns: 86px minmax(150px, .8fr) minmax(0, 1.5fr) 126px;
+      align-items: center;
+      gap: 16px;
+      min-height: 158px;
+      padding: 18px;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--white);
       box-shadow: 0 14px 35px rgba(18, 53, 67, .045);
     }
-    .session-card:last-child { grid-column: 1 / -1; }
+    .session-photo {
+      display: block;
+      width: 86px;
+      height: 110px;
+      border: 1px solid rgba(184, 140, 47, .28);
+      border-radius: 12px;
+      background: var(--paper);
+      object-fit: cover;
+    }
+    .session-person, .session-details { min-width: 0; }
     .session-card::after {
       position: absolute;
       right: -42px;
@@ -329,18 +339,20 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 14px 10px;
+      min-height: 112px;
+      padding: 12px 10px;
       border-radius: 13px;
-      background: #e6f3ef;
+      background: #fff3d8;
       text-align: center;
     }
-    .session-time span { color: var(--green-dark); font-size: 10px; font-weight: 800; letter-spacing: .01em; }
-    .session-time strong { margin-top: 10px; color: var(--green-dark); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1; }
-    .session-time small { margin-top: 6px; color: var(--muted); font-size: 10px; }
-    .session-topic { margin: 0 0 7px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
-    .session-details h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+    .session-time span { color: var(--green-dark); font-size: 10px; font-weight: 800; line-height: 1.4; letter-spacing: .01em; }
+    .session-time strong { margin-top: 8px; color: var(--green-dark); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1; }
+    .session-time small { margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .session-topic { margin: 0 0 9px; padding-left: 10px; border-left: 3px solid var(--orange); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1.45; }
+    .session-person h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
     .session-city { margin: 4px 0 12px; color: var(--muted); font-size: 11px; }
-    .session-summary { position: relative; z-index: 1; max-width: 390px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .session-details { position: relative; z-index: 1; }
+    .session-summary { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .schedule-note {
       margin: 17px 0 0;
       padding: 15px 18px;
@@ -455,10 +467,32 @@
       .experience-image { width: 96px; min-height: 180px; }
       .experience-card-body { padding: 17px 16px; }
       .experience-card h3 { margin-top: 14px; }
-      .session-card { grid-template-columns: 86px 1fr; gap: 14px; padding: 16px; }
-      .session-card:last-child { grid-column: auto; }
-      .session-details h3 { font-size: 21px; }
-      .session-time strong { font-size: 22px; }
+      .session-card {
+        grid-template-columns: 72px minmax(0, 1fr);
+        grid-template-areas:
+          "photo person"
+          "photo details"
+          "time time";
+        gap: 12px;
+        padding: 14px;
+      }
+      .session-photo { grid-area: photo; width: 72px; height: 92px; }
+      .session-person { grid-area: person; align-self: end; }
+      .session-details { grid-area: details; }
+      .session-person h3 { font-size: 19px; }
+      .session-city { margin-bottom: 5px; }
+      .session-time {
+        grid-area: time;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 0;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .session-time strong, .session-time small { margin: 0; }
+      .session-time strong { font-size: 21px; }
       .partners-section { padding-block: 68px; }
       .partner-grid { gap: 10px; margin-top: 25px; }
       .partner-card { min-height: 0; }
@@ -653,49 +687,64 @@
         </div>
         <div class="session-grid" data-search-group>
           <article class="session-card" data-search="heart cardiac cardiology cardiovascular heart attack">
-            <div class="session-time"><span>17 दिसंबर · गुरुवार</span><strong>5:00</strong><small>शाम</small></div>
-            <div class="session-details">
-              <p class="session-topic">हृदय स्वास्थ्य (Cardiac)</p>
+            <img class="session-photo" src="assets/doctor-mahadev-dixit.jpg" alt="डॉ. महादेव डी. दीक्षित" loading="lazy" decoding="async">
+            <div class="session-person">
               <h3>Dr. Mahadev D. Dixit</h3>
               <p class="session-city">Belagavi</p>
+            </div>
+            <div class="session-details">
+              <p class="session-topic">हृदय स्वास्थ्य (Cardiac)</p>
               <p class="session-summary">दिल की सुनिए, इससे पहले कि दिल कुछ कहे! हार्ट अटैक के संकेत और दिल व धमनियों की सेहत।</p>
             </div>
+            <div class="session-time"><span>17 दिसंबर · गुरुवार</span><strong>5:00</strong><small>शाम</small></div>
           </article>
           <article class="session-card" data-search="women woman's womens women health female health">
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small>सुबह</small></div>
-            <div class="session-details">
-              <p class="session-topic">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
+            <img class="session-photo" src="assets/doctor-pooja-toshniwal.jpg" alt="डॉ. पूजा तोष्णीवाल" loading="lazy" decoding="async">
+            <div class="session-person">
               <h3>Dr. Pooja Toshniwal</h3>
               <p class="session-city">Nanded</p>
+            </div>
+            <div class="session-details">
+              <p class="session-topic">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
               <p class="session-summary"><strong>HER HEALTH, HER VOICE.</strong> महिलाओं और युवतियों के स्वास्थ्य पर खुली बातचीत।</p>
             </div>
+            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small>सुबह</small></div>
           </article>
           <article class="session-card" data-search="lungs lung respiratory breathing pulmonary">
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small>दोपहर</small></div>
-            <div class="session-details">
-              <p class="session-topic">फेफड़ों की सेहत (Lung)</p>
+            <img class="session-photo" src="assets/doctor-bharat-toshniwal.jpg" alt="डॉ. भारत अनिल तोष्णीवाल" loading="lazy" decoding="async">
+            <div class="session-person">
               <h3>Dr. Bharat Anil Toshniwal</h3>
               <p class="session-city">Nanded</p>
+            </div>
+            <div class="session-details">
+              <p class="session-topic">फेफड़ों की सेहत (Lung)</p>
               <p class="session-summary">सांसों का हिसाब — क्या आपके फेफड़े आपकी उम्र जितने स्वस्थ हैं?</p>
             </div>
+            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small>दोपहर</small></div>
           </article>
           <article class="session-card" data-search="stomach digestion digestive gut gastrointestinal acidity">
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small>शाम</small></div>
-            <div class="session-details">
-              <p class="session-topic">पेट की बात (Gastrointestinal)</p>
+            <img class="session-photo" src="assets/doctor-shankar-zanwar.jpg" alt="डॉ. शंकर झंवर" loading="lazy" decoding="async">
+            <div class="session-person">
               <h3>Dr. Shankar Zanwar</h3>
               <p class="session-city">Mumbai</p>
+            </div>
+            <div class="session-details">
+              <p class="session-topic">पेट की बात (Gastrointestinal)</p>
               <p class="session-summary">Acidity, Digestion और Gut Health की अनसुनी बातें।</p>
             </div>
+            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small>शाम</small></div>
           </article>
           <article class="session-card" data-search="cancer oncology screening early detection awareness">
-            <div class="session-time"><span>19 दिसंबर · शनिवार</span><strong>5:00</strong><small>शाम</small></div>
-            <div class="session-details">
-              <p class="session-topic">कैंसर जागरूकता (Cancer)</p>
+            <img class="session-photo" src="assets/doctor-hrishi-marda.jpg" alt="डॉ. ऋषि मर्दा" loading="lazy" decoding="async">
+            <div class="session-person">
               <h3>Dr. Hrishi Marda</h3>
               <p class="session-city">Pune</p>
+            </div>
+            <div class="session-details">
+              <p class="session-topic">कैंसर जागरूकता (Cancer)</p>
               <p class="session-summary"><strong>Cancer: डर नहीं, जागरूकता ज़रूरी है!</strong> Warning Signs, Screening और Early Detection.</p>
             </div>
+            <div class="session-time"><span>19 दिसंबर · शनिवार</span><strong>5:00</strong><small>शाम</small></div>
           </article>
           <p class="search-empty" data-search-empty hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
         </div>
@@ -751,6 +800,9 @@
           </article>
           <article class="partner-card" data-search="shri mahesh navayuvak mandal organizer organiser event">
             <span>आयोजक</span>
+            <div class="partner-logo-frame">
+              <img src="assets/mandal-emblem.jpg" alt="श्री महेश नवयुवक मंडल का चिह्न" loading="lazy" decoding="async">
+            </div>
             <strong>Shri Mahesh Navayuvak Mandal</strong>
             <small>इचलकरंजी</small>
           </article>
