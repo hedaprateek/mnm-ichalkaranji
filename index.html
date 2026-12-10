@@ -363,49 +363,6 @@
       font-size: 12px;
       line-height: 1.6;
     }
-    .dates-section { background: #e5f1ed; }
-    .dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .date-card { padding: 23px 24px; border: 1px solid rgba(18, 63, 74, .08); border-top: 3px solid var(--green); border-radius: 4px 4px 14px 14px; background: var(--white); }
-    .date-card span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-    .date-card strong { display: block; margin-top: 9px; font-family: var(--serif); font-size: 30px; font-weight: 400; }
-    .date-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
-
-    .visit {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 46px;
-      padding-block: 96px;
-    }
-    .visit-panel {
-      position: relative;
-      display: flex;
-      min-height: 270px;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      padding: 28px;
-      border-radius: 18px;
-      background: var(--green-dark);
-      color: white;
-    }
-    .visit-panel::after {
-      position: absolute;
-      right: -44px;
-      bottom: -100px;
-      width: 260px;
-      height: 260px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255, 255, 255, .04), 0 0 0 58px rgba(255, 255, 255, .035);
-      content: "";
-    }
-    .visit-panel small { color: #dce8a8; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-    .visit-panel strong { position: relative; z-index: 1; max-width: 290px; font-family: var(--serif); font-size: 37px; font-weight: 400; line-height: 1.1; }
-    .visit-copy h2 { margin-bottom: 17px; }
-    .visit-copy p { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .visit-copy .venue { margin-top: 24px; color: var(--ink); font-size: 16px; font-weight: 700; }
-    .visit-copy .venue-label { margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
     .partners-section { padding-block: 82px; background: var(--green-dark); color: white; }
     .partners-section .section-kicker { color: #f2cb72; }
     .partners-section h2 { color: white; }
@@ -462,7 +419,7 @@
       .site-search { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
       .section { padding-block: 72px; }
       .section-heading { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 26px; }
-      .experience-grid, .dates-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
+      .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
       .experience-card { min-height: 180px; grid-template-columns: 96px 1fr; padding: 0; }
       .experience-image { width: 96px; min-height: 180px; }
       .experience-card-body { padding: 17px 16px; }
@@ -496,9 +453,6 @@
       .partners-section { padding-block: 68px; }
       .partner-grid { gap: 10px; margin-top: 25px; }
       .partner-card { min-height: 0; }
-      .date-card { padding: 19px 21px; }
-      .visit { grid-template-columns: 1fr; gap: 32px; padding-block: 70px; }
-      .visit-panel { min-height: 230px; }
       .stunity-credit { margin-bottom: 24px; }
     }
     @media (max-width: 390px) {
@@ -514,7 +468,7 @@
       body { background: #fff; }
       .nav, .actions, .countdown-bar, .site-search { display: none !important; }
       .hero { min-height: 0; padding-block: 30px; }
-      .section, .visit { padding-block: 32px; }
+      .section { padding-block: 32px; }
       .stunity-credit, .stunity-credit[data-print-only] {
         display: flex !important;
         position: fixed;
@@ -549,7 +503,6 @@
       <a href="#experiences">एक्सपो अनुभव</a>
       <a href="#doctor-sessions">डॉक्टर सत्र</a>
       <a href="#partners">हमारे सहयोगी</a>
-      <a class="nav-cta" href="#visit">अपनी यात्रा की योजना</a>
     </nav>
   </header>
 
@@ -558,7 +511,7 @@
       <div class="hero-copy">
         <p class="eyebrow">HEALTH &amp; WELLNESS EXPO · इचलकरंजी</p>
         <h1 id="hero-title">स्वास्थ्य से <em>समृद्धि</em></h1>
-        <p class="hero-description">सिर्फ देखने नहीं... अनुभव करने आइए! तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम!</p>
+        <p class="hero-description">सिर्फ देखने नहीं... अनुभव करने आइए! तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम! डॉक्टरों से बातचीत, health demos और नए wellness experiences के लिए अपने परिवार और दोस्तों के साथ आइए।</p>
         <div class="actions">
           <a class="button" href="#doctor-sessions">
             डॉक्टर सत्र देखें
@@ -752,23 +705,6 @@
       </div>
     </section>
 
-    <section class="dates-section" id="dates" aria-labelledby="dates-title">
-      <div class="section wrap">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">तारीखें याद रखें</p>
-            <h2 id="dates-title">तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम!</h2>
-          </div>
-          <p class="section-intro">सभी सत्र निःशुल्क और सभी के लिए खुले हैं। एक्सपो दोपहर 1:00 बजे से शुरू होगा।</p>
-        </div>
-        <div class="dates-grid">
-          <article class="date-card"><span>दिन 1</span><strong>17 दिसंबर</strong><p>गुरुवार · 2026</p></article>
-          <article class="date-card"><span>दिन 2</span><strong>18 दिसंबर</strong><p>शुक्रवार · 2026</p></article>
-          <article class="date-card"><span>दिन 3</span><strong>19 दिसंबर</strong><p>शनिवार · 2026</p></article>
-        </div>
-      </div>
-    </section>
-
     <section class="partners-section" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
         <p class="section-kicker">हमारे आयोजन सहयोगी</p>
@@ -812,23 +748,6 @@
       </div>
     </section>
 
-    <section class="visit wrap" id="visit" aria-labelledby="visit-title">
-      <div class="visit-panel" aria-hidden="true">
-        <small>सभी अनुभव निःशुल्क · OPEN FOR ALL</small>
-        <strong>तीन दिन — स्वास्थ्य और नए अनुभवों के नाम!</strong>
-      </div>
-      <div class="visit-copy">
-        <p class="section-kicker">अपनी यात्रा की योजना बनाएँ</p>
-        <h2 id="visit-title">महेश भवन, इचलकरंजी में मिलते हैं!</h2>
-        <p>डॉक्टरों से बातचीत, health demos और नए wellness experiences के लिए अपने परिवार और दोस्तों के साथ आइए।</p>
-        <p class="venue-label">स्थान</p>
-        <p class="venue">महेश भवन, इचलकरंजी</p>
-        <p class="venue-label">तारीखें</p>
-        <p class="venue">17–19 दिसंबर 2026</p>
-        <p class="venue-label">एक्सपो का समय</p>
-        <p class="venue">दोपहर 1:00 बजे से</p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
