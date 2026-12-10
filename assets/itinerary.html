@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>स्वास्थ्य से समृद्धि 2026 — तीन दिनों का कार्यक्रम</title>
+  <style>
+    :root {
+      --paper: #fbf7ea;
+      --white: #fffdf7;
+      --ink: #183b29;
+      --muted: #687365;
+      --green: #397344;
+      --green-dark: #17432d;
+      --orange: #dba936;
+      --line: #e4dcc3;
+      --sans: "Nirmala UI", Mangal, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    @page { size: A4 landscape; margin: 8mm; }
+    html { background: #eae5d8; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      width: 100%;
+      min-height: 194mm;
+      margin: 0 auto;
+      padding: 8mm;
+      background:
+        radial-gradient(ellipse at 98% 0%, rgba(219, 169, 54, .12), transparent 22%),
+        var(--paper);
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 5mm;
+      border-bottom: 2px solid var(--orange);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand img { width: 58px; height: 58px; border-radius: 50%; object-fit: contain; }
+    .eyebrow { margin: 0 0 2px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .06em; }
+    h1 { margin: 0; font-size: 27px; line-height: 1.15; }
+    h1 span { color: var(--green); }
+    .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .open-badge {
+      padding: 8px 15px;
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      background: #fff4d9;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .facts { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 10px; margin: 4mm 0; }
+    .fact { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); }
+    .fact small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .fact strong { font-size: 13px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 0 0 8px; }
+    h2 { margin: 0; color: var(--green-dark); font-size: 18px; }
+    .section-heading p { max-width: 520px; margin: 0; color: var(--muted); font-size: 10px; text-align: right; }
+    .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .day {
+      min-height: 78mm;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--green);
+      border-radius: 10px;
+      background: var(--white);
+    }
+    .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .day-head h3 { margin: 0; color: var(--green-dark); font-size: 16px; }
+    .day-head span { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .item { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid #eee8d8; }
+    .item:last-child { border-bottom: 0; }
+    .time { color: var(--green); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .item strong { display: block; font-size: 11px; line-height: 1.4; }
+    .item p { margin: 2px 0 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .special { margin-top: 6px; padding: 7px 8px; border-left: 3px solid var(--orange); border-radius: 0 6px 6px 0; background: #fff5df; color: #66552b; font-size: 9px; line-height: 1.45; }
+    .experiences { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: center; margin-top: 4mm; padding: 9px 12px; border-radius: 9px; background: var(--green-dark); color: #fff; }
+    .experiences h2 { color: #f2cb72; font-size: 12px; }
+    .experiences p { margin: 0; color: #f3f0e2; font-size: 9px; line-height: 1.55; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 3mm; color: var(--muted); font-size: 8px; }
+    .foot strong { color: var(--ink); }
+    @media screen {
+      .sheet { width: min(1123px, calc(100% - 32px)); min-height: 0; margin: 24px auto; padding: 32px; border-radius: 14px; box-shadow: 0 18px 55px rgba(24, 59, 41, .12); }
+    }
+    @media print {
+      html, body { width: 100%; height: 100%; background: var(--paper); }
+      .sheet {
+        display: flex;
+        min-height: 194mm;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 3mm;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <div class="brand">
+        <img src="event-emblem.jpg" alt="">
+        <div>
+          <p class="eyebrow">HEALTH &amp; WELLNESS EXPO · इचलकरंजी</p>
+          <h1>स्वास्थ्य से <span>समृद्धि 2026</span></h1>
+          <p class="subtitle">सिर्फ देखने नहीं... अनुभव करने आइए!</p>
+        </div>
+      </div>
+      <div class="open-badge">सभी के लिए निःशुल्क · OPEN FOR ALL</div>
+    </header>
+
+    <section class="facts" aria-label="कार्यक्रम की जानकारी">
+      <div class="fact"><small>तारीखें</small><strong>17–19 दिसंबर 2026</strong></div>
+      <div class="fact"><small>स्थान</small><strong>महेश भवन, इचलकरंजी</strong></div>
+      <div class="fact"><small>एक्सपो शुरू</small><strong>दोपहर 1:00 बजे से</strong></div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>तीन दिनों का कार्यक्रम</h2>
+        <p>डॉक्टरों से बातचीत, health demos और नए wellness experiences — परिवार और दोस्तों के साथ आइए।</p>
+      </div>
+      <div class="days">
+        <article class="day">
+          <header class="day-head"><h3>दिन 1</h3><span>17 दिसंबर · गुरुवार</span></header>
+          <div class="item"><span class="time">1:00 PM</span><div><strong>एक्सपो शुरू</strong><p>सभी wellness counters और daily experiences के लिए स्वागत है।</p></div></div>
+          <div class="item"><span class="time">5:00 PM</span><div><strong>Dr. Mahadev D. Dixit · Belagavi</strong><p>हृदय स्वास्थ्य (Cardiac) — दिल की सुनिए, इससे पहले कि दिल कुछ कहे!</p></div></div>
+        </article>
+        <article class="day">
+          <header class="day-head"><h3>दिन 2</h3><span>18 दिसंबर · शुक्रवार</span></header>
+          <div class="item"><span class="time">11:30 AM</span><div><strong>Dr. Pooja Toshniwal · Nanded</strong><p>महिलाओं एवं युवतियों के लिए विशेष सत्र · HER HEALTH, HER VOICE.</p></div></div>
+          <div class="special">यह सत्र एक्सपो के 1:00 PM opening से पहले है। प्रवेश व्यवस्था आयोजकों से confirm करें।</div>
+          <div class="item"><span class="time">1:00 PM</span><div><strong>एक्सपो शुरू</strong></div></div>
+          <div class="item"><span class="time">2:00 PM</span><div><strong>Dr. Bharat Anil Toshniwal · Nanded</strong><p>फेफड़ों की सेहत (Lung) — सांसों का हिसाब।</p></div></div>
+          <div class="item"><span class="time">5:00 PM</span><div><strong>Dr. Shankar Zanwar · Mumbai</strong><p>पेट की बात — Acidity, Digestion और Gut Health.</p></div></div>
+        </article>
+        <article class="day">
+          <header class="day-head"><h3>दिन 3</h3><span>19 दिसंबर · शनिवार</span></header>
+          <div class="item"><span class="time">1:00 PM</span><div><strong>एक्सपो शुरू</strong><p>तीन दिन के health &amp; wellness experiences का आख़िरी दिन।</p></div></div>
+          <div class="item"><span class="time">5:00 PM</span><div><strong>Dr. Hrishi Marda · Pune</strong><p>कैंसर जागरूकता — Warning Signs, Screening और Early Detection.</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experiences">
+      <h2>तीनों दिन · एक्सपो में</h2>
+      <p>हेल्दी फूड एवं wellness counters · Ayurveda studio (8–9 therapies) · Physiotherapy Body Score · रोज़ 5 Live CPR Demonstrations · Health Challenge Zone · रोग अनुसार योग। CPR शो के सटीक समय venue पर confirm करें।</p>
+    </section>
+
+    <footer class="foot">
+      <span><strong>आयोजक:</strong> Shri Mahesh Navayuvak Mandal · श्री महेश सेवा समिति के अंतर्गत</span>
+      <span><strong>मुख्य सहयोगी:</strong> Giriraj Amit Mohatta · Mane Care Hospital · PhySCGym</span>
+    </footer>
+  </main>
+</body>
+</html>

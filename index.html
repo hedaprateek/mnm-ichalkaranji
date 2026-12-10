@@ -79,6 +79,17 @@
       border-radius: 999px;
       color: var(--green);
     }
+    .nav .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .download-link svg { width: 15px; height: 15px; flex: none; }
+    .nav .download-link:hover { background: var(--green); color: #fff; }
 
     .hero {
       position: relative;
@@ -408,6 +419,7 @@
       .nav a { font-size: 12px; }
       .nav a:not(.nav-cta) { display: none; }
       .nav .nav-cta { padding: 9px 13px; }
+      .nav .download-link { gap: 5px; padding: 9px 11px; }
       .hero { padding-block: 52px 48px; }
       h1 { max-width: 580px; font-size: clamp(54px, 13vw, 78px); }
       .quick-facts { grid-template-columns: 1fr; }
@@ -503,6 +515,10 @@
       <a href="#experiences">एक्सपो अनुभव</a>
       <a href="#doctor-sessions">डॉक्टर सत्र</a>
       <a href="#partners">हमारे सहयोगी</a>
+      <a class="nav-cta download-link" href="assets/swasthya-se-samruddhi-itinerary.pdf" download aria-label="तीन दिनों का कार्यक्रम PDF डाउनलोड करें">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PDF डाउनलोड
+      </a>
     </nav>
   </header>
 
