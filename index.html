@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7ef">
-  <meta name="description" content="Join Swasthya se Samruddhi — Health and Wellness Expo, 17–19 December 2026 at Mahesh Bhavan. Discover doctor-led sessions, CPR and practical health training, and wellness counters.">
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="description" content="Swasthya se Samruddhi 2026: free doctor sessions, CPR demonstrations, Ayurveda, wellness experiences and health counters. 17–19 December at Mahesh Bhavan, Ichalkaranji.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Swasthya se Samruddhi — Health and Wellness Expo">
-  <meta property="og:description" content="Three days of health conversations, practical learning and wellness discovery. 17–19 December 2026 at Mahesh Bhavan.">
-  <title>Swasthya se Samruddhi — Health and Wellness Expo</title>
+  <meta property="og:description" content="Five doctor-led sessions, CPR demonstrations and hands-on wellness experiences. Free and open to all, 17–19 December 2026 in Ichalkaranji.">
+  <title>Swasthya se Samruddhi 2026 | Health &amp; Wellness Expo</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f7ef;
-      --white: #fffef9;
-      --ink: #19382f;
-      --muted: #64746b;
-      --green: #26634e;
-      --green-dark: #1c493a;
-      --lime: #dce8a8;
-      --orange: #e58b59;
-      --line: #dce2d3;
+      --paper: #f3f7f5;
+      --white: #ffffff;
+      --ink: #123543;
+      --muted: #61777d;
+      --green: #168a83;
+      --green-dark: #123f4a;
+      --lime: #d9f0e9;
+      --orange: #e8b44f;
+      --line: #d6e3e1;
       --serif: Georgia, "Times New Roman", serif;
       --sans: "Segoe UI", Arial, sans-serif;
     }
@@ -48,6 +48,7 @@
       letter-spacing: .16em;
       text-transform: uppercase;
     }
+    .topline strong { color: #f2c969; }
     .site-header {
       display: flex;
       align-items: center;
@@ -97,7 +98,7 @@
       grid-template-columns: 1.1fr .9fr;
       align-items: center;
       gap: 34px;
-      padding-block: 52px 74px;
+      padding-block: 52px 64px;
     }
     .hero-copy { position: relative; z-index: 1; padding-block: 18px; }
     .eyebrow {
@@ -158,9 +159,10 @@
       overflow: hidden;
       place-items: center;
       border-radius: 48% 48% 8px 8px;
-      background: #e4ebd1;
+      background: radial-gradient(circle at 50% 43%, #f7fbef 0 32%, transparent 32.5%), linear-gradient(145deg, #d5eee4, #c0e0d8);
+      box-shadow: inset 0 0 0 1px rgba(18, 63, 74, .08);
     }
-    .sun { position: absolute; top: 13%; right: 14%; width: 92px; height: 92px; border-radius: 50%; background: #f1c184; }
+    .sun { position: absolute; top: 13%; right: 14%; width: 92px; height: 92px; border-radius: 50%; background: #f2cb72; }
     .art-leaf {
       position: absolute;
       width: 150px;
@@ -202,7 +204,7 @@
 
     .quick-facts {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       border-block: 1px solid var(--line);
     }
     .fact { display: flex; align-items: center; gap: 15px; padding: 22px 10px 22px 2px; }
@@ -250,12 +252,15 @@
     .section-intro { max-width: 360px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .experience-card {
-      min-height: 262px;
+      min-height: 250px;
       padding: 26px;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: 18px;
       background: var(--white);
+      box-shadow: 0 14px 35px rgba(18, 53, 67, .045);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
+    .experience-card:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(18, 53, 67, .09); }
     .card-number {
       display: inline-grid;
       width: 38px;
@@ -279,38 +284,62 @@
     }
     .note::before { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--orange); content: ""; }
 
-    .session-banners { display: grid; gap: 12px; }
-    .session-banner {
+    .session-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .session-card {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(150px, .7fr) 1.5fr minmax(190px, .8fr);
-      align-items: center;
-      gap: 24px;
-      padding: 22px 26px;
+      grid-template-columns: 102px 1fr;
+      gap: 19px;
+      min-height: 194px;
+      padding: 22px;
+      overflow: hidden;
       border: 1px solid var(--line);
-      background: #f0f3e7;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 14px 35px rgba(18, 53, 67, .045);
     }
-    .session-banner:nth-child(2) { background: #f8eee3; }
-    .session-banner:nth-child(3) { background: #eaf1ed; }
-    .session-label, .session-timing span {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+    .session-card:last-child { grid-column: 1 / -1; }
+    .session-card::after {
+      position: absolute;
+      right: -42px;
+      bottom: -64px;
+      width: 145px;
+      height: 145px;
+      border: 1px solid rgba(22, 138, 131, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(22, 138, 131, .035);
+      content: "";
+      pointer-events: none;
     }
-    .session-label { color: var(--green); }
-    .session-slot { font-family: var(--serif); font-size: 23px; font-weight: 400; }
-    .session-info h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
-    .session-info p, .session-timing strong { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .session-timing { padding-left: 22px; border-left: 1px solid rgba(25, 56, 47, .16); }
-    .session-timing strong { display: block; color: var(--ink); font-weight: 650; }
-    .session-timing small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
-
-    .dates-section { background: #eaf0df; }
+    .session-time {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 13px;
+      background: #e6f3ef;
+      text-align: center;
+    }
+    .session-time span { color: var(--green-dark); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+    .session-time strong { margin-top: 10px; color: var(--green-dark); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1; }
+    .session-time small { margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .session-topic { margin: 0 0 7px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .session-details h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: -.02em; }
+    .session-city { margin: 4px 0 12px; color: var(--muted); font-size: 11px; }
+    .session-summary { position: relative; z-index: 1; max-width: 390px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .schedule-note {
+      margin: 17px 0 0;
+      padding: 15px 18px;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 10px 10px 0;
+      background: #fff7e6;
+      color: #63583e;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .dates-section { background: #e5f1ed; }
     .dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .date-card { padding: 23px 24px; border-top: 2px solid var(--green); background: var(--white); }
+    .date-card { padding: 23px 24px; border: 1px solid rgba(18, 63, 74, .08); border-top: 3px solid var(--green); border-radius: 4px 4px 14px 14px; background: var(--white); }
     .date-card span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .date-card strong { display: block; margin-top: 9px; font-family: var(--serif); font-size: 30px; font-weight: 400; }
     .date-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
@@ -330,7 +359,7 @@
       justify-content: space-between;
       overflow: hidden;
       padding: 28px;
-      border-radius: 4px;
+      border-radius: 18px;
       background: var(--green-dark);
       color: white;
     }
@@ -351,6 +380,16 @@
     .visit-copy p { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
     .visit-copy .venue { margin-top: 24px; color: var(--ink); font-size: 16px; font-weight: 700; }
     .visit-copy .venue-label { margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .partners-section { padding-block: 82px; background: var(--green-dark); color: white; }
+    .partners-section .section-kicker { color: #f2cb72; }
+    .partners-section h2 { color: white; }
+    .partners-intro { max-width: 430px; margin: 14px 0 0; color: #c4d6d5; font-size: 14px; line-height: 1.7; }
+    .partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
+    .partner-card { min-height: 140px; padding: 21px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(255,255,255,.07); }
+    .partner-card span { display: block; margin-bottom: 15px; color: #f2cb72; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .partner-card strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.25; }
+    .partner-card small { display: block; margin-top: 6px; color: #c4d6d5; font-size: 11px; line-height: 1.5; }
+    .organizer-line { margin: 25px 0 0; color: #c4d6d5; font-size: 12px; line-height: 1.7; }
 
     .site-footer { padding-block: 22px; border-top: 1px solid var(--line); }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -394,12 +433,16 @@
       .fact + .fact { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
       .section { padding-block: 72px; }
       .section-heading { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 26px; }
-      .experience-grid, .dates-grid { grid-template-columns: 1fr; }
+      .experience-grid, .dates-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
       .experience-card { min-height: auto; padding: 23px; }
       .experience-card h3 { margin-top: 21px; }
-      .session-banner { grid-template-columns: 1fr 1fr; gap: 17px; padding: 19px; }
-      .session-info { grid-column: 1 / -1; grid-row: 2; }
-      .session-timing { padding-left: 16px; }
+      .session-card { grid-template-columns: 86px 1fr; gap: 14px; padding: 16px; }
+      .session-card:last-child { grid-column: auto; }
+      .session-details h3 { font-size: 21px; }
+      .session-time strong { font-size: 22px; }
+      .partners-section { padding-block: 68px; }
+      .partner-grid { gap: 10px; margin-top: 25px; }
+      .partner-card { min-height: 0; }
       .date-card { padding: 19px 21px; }
       .visit { grid-template-columns: 1fr; gap: 32px; padding-block: 70px; }
       .visit-panel { min-height: 230px; }
@@ -444,7 +487,7 @@
   </style>
 </head>
 <body>
-  <div class="topline">Three days to learn, connect &amp; feel well</div>
+  <div class="topline"><strong>17–19 December 2026</strong> &nbsp;·&nbsp; Ichalkaranji &nbsp;·&nbsp; Free and open to all</div>
 
   <header class="site-header wrap">
     <a class="brand" href="#home" aria-label="Swasthya se Samruddhi home">
@@ -457,10 +500,10 @@
       <span>Swasthya se Samruddhi</span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#experiences">What to explore</a>
-      <a href="#doctor-sessions">Doctor sessions</a>
-      <a href="#dates">Dates</a>
-      <a class="nav-cta" href="#visit">Find the venue</a>
+      <a href="#experiences">Explore</a>
+      <a href="#doctor-sessions">Doctor programme</a>
+      <a href="#partners">Partners</a>
+      <a class="nav-cta" href="#visit">Plan your visit</a>
     </nav>
   </header>
 
@@ -468,14 +511,14 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">Health &amp; wellness expo · 2026</p>
-        <h1 id="hero-title">A healthier life, <em>together.</em></h1>
-        <p class="hero-description">Swasthya se Samruddhi brings people together for thoughtful health conversations, practical learning and new ways to care for everyday wellbeing.</p>
+        <h1 id="hero-title">Swasthya se <em>Samruddhi.</em></h1>
+        <p class="hero-description">Don’t just watch—come experience it! Meet doctors, learn practical skills and explore fresh ideas for wellbeing at this welcoming community event.</p>
         <div class="actions">
-          <a class="button" href="#experiences">
-            Explore the expo
+          <a class="button" href="#doctor-sessions">
+            See the doctor programme
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="button secondary" href="#dates">Save the dates</a>
+          <a class="button secondary" href="#experiences">Explore experiences</a>
         </div>
       </div>
       <div class="hero-art" aria-label="Event dates: 17 to 19 December 2026">
@@ -483,9 +526,10 @@
         <span class="art-leaf one" aria-hidden="true"></span>
         <span class="art-leaf two" aria-hidden="true"></span>
         <div class="event-stamp">
-          <small>Join us</small>
+          <small>Health &amp; wellness expo</small>
           <strong>17—19</strong>
           <span>December 2026</span>
+          <span>Mahesh Bhavan · Ichalkaranji</span>
         </div>
       </div>
     </section>
@@ -501,64 +545,115 @@
         <span class="fact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
         </span>
-        <span><small>Where</small><strong>Mahesh Bhavan</strong></span>
+        <span><small>Where</small><strong>Mahesh Bhavan, Ichalkaranji</strong></span>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span><small>Entry</small><strong>Free · Open to all</strong></span>
       </div>
     </div>
 
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker">Discover at the expo</p>
-          <h2 id="experiences-title">Useful knowledge.<br>For real life.</h2>
+          <p class="section-kicker">More than a health talk</p>
+          <h2 id="experiences-title">Come curious.<br>Leave inspired.</h2>
         </div>
-        <p class="section-intro">Explore an engaging mix of expert perspectives, hands-on learning and health-focused discoveries.</p>
+        <p class="section-intro">The posters promise a lively mix of health ideas, practical demonstrations and activities to try for yourself.</p>
       </div>
       <div class="experience-grid">
         <article class="experience-card">
           <span class="card-number" aria-hidden="true">01</span>
-          <h3>Doctor-led sessions</h3>
-          <p>Hear from doctors in informative lectures and conversations about health and wellbeing.</p>
+          <h3>Healthy living counters</h3>
+          <p>Discover nutritious foods, millets, health drinks and other ideas for everyday wellbeing.</p>
         </article>
         <article class="experience-card">
           <span class="card-number" aria-hidden="true">02</span>
-          <h3>CPR &amp; practical training</h3>
-          <p>Take part in CPR and other training sessions designed to build practical know-how.</p>
+          <h3>Ayurveda studio</h3>
+          <p>Explore 8–9 traditional therapies and learn more about Ayurveda-inspired wellness.</p>
         </article>
         <article class="experience-card">
           <span class="card-number" aria-hidden="true">03</span>
-          <h3>Health &amp; wellness counters</h3>
-          <p>Browse counters featuring health-related items and explore what's available.</p>
+          <h3>Physiotherapy &amp; Body Score</h3>
+          <p>Visit the physiotherapy studio and learn about your body through a Body Score assessment.</p>
+        </article>
+        <article class="experience-card">
+          <span class="card-number" aria-hidden="true">04</span>
+          <h3>Live CPR demonstrations</h3>
+          <p>Watch a practical demonstration of a life-saving skill. The poster lists five shows each day.</p>
+        </article>
+        <article class="experience-card">
+          <span class="card-number" aria-hidden="true">05</span>
+          <h3>Health challenge zone</h3>
+          <p>Try fitness challenges, test your limits and take part at your own pace.</p>
+        </article>
+        <article class="experience-card">
+          <span class="card-number" aria-hidden="true">06</span>
+          <h3>Yoga for wellbeing</h3>
+          <p>Discover yoga sessions focused on different health conditions and everyday wellness.</p>
         </article>
       </div>
-      <p class="note">Session timings and participant details will be shared closer to the event.</p>
     </section>
 
     <section class="section" id="doctor-sessions" aria-labelledby="sessions-title">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Learn from health professionals</p>
-            <h2 id="sessions-title">Doctor-led sessions.</h2>
+            <p class="section-kicker">Five experts · five important topics · three days</p>
+            <h2 id="sessions-title">The doctor programme.</h2>
           </div>
-          <p class="section-intro">The session programme is being prepared. These banner spaces will be updated when topics, speakers and timings are confirmed.</p>
+          <p class="section-intro">Meet the featured speakers and plan around the session times shown in the event programme.</p>
         </div>
-        <div class="session-banners">
-          <article class="session-banner">
-            <div><span class="session-label">Session details coming soon</span><strong class="session-slot">Session banner</strong></div>
-            <div class="session-info"><h3>Topic to be announced</h3><p>Doctor and speaker details will be shared soon.</p></div>
-            <div class="session-timing"><span>Date &amp; time</span><strong>To be announced</strong><small>Check back for updates</small></div>
+        <div class="session-grid">
+          <article class="session-card">
+            <div class="session-time"><span>THU · 17 DEC</span><strong>5:00</strong><small>PM</small></div>
+            <div class="session-details">
+              <p class="session-topic">Heart health · Cardiology</p>
+              <h3>Dr. Mahadev D. Dixit</h3>
+              <p class="session-city">Belagavi</p>
+              <p class="session-summary">“Listen to your heart” — a conversation about heart attack warning signs and heart and artery health.</p>
+            </div>
           </article>
-          <article class="session-banner">
-            <div><span class="session-label">Session details coming soon</span><strong class="session-slot">Session banner</strong></div>
-            <div class="session-info"><h3>Topic to be announced</h3><p>Doctor and speaker details will be shared soon.</p></div>
-            <div class="session-timing"><span>Date &amp; time</span><strong>To be announced</strong><small>Check back for updates</small></div>
+          <article class="session-card">
+            <div class="session-time"><span>FRI · 18 DEC</span><strong>11:30</strong><small>AM</small></div>
+            <div class="session-details">
+              <p class="session-topic">Women's health</p>
+              <h3>Dr. Pooja Toshniwal</h3>
+              <p class="session-city">Nanded</p>
+              <p class="session-summary">“Her health. Her voice.” — a special session for women and young women.</p>
+            </div>
           </article>
-          <article class="session-banner">
-            <div><span class="session-label">Session details coming soon</span><strong class="session-slot">Session banner</strong></div>
-            <div class="session-info"><h3>Topic to be announced</h3><p>Doctor and speaker details will be shared soon.</p></div>
-            <div class="session-timing"><span>Date &amp; time</span><strong>To be announced</strong><small>Check back for updates</small></div>
+          <article class="session-card">
+            <div class="session-time"><span>FRI · 18 DEC</span><strong>2:00</strong><small>PM</small></div>
+            <div class="session-details">
+              <p class="session-topic">Lung health</p>
+              <h3>Dr. Bharat Anil Toshniwal</h3>
+              <p class="session-city">Nanded</p>
+              <p class="session-summary">“A closer look at your breath” — learn about lung health and how to think about your breathing.</p>
+            </div>
+          </article>
+          <article class="session-card">
+            <div class="session-time"><span>FRI · 18 DEC</span><strong>5:00</strong><small>PM</small></div>
+            <div class="session-details">
+              <p class="session-topic">Digestive health</p>
+              <h3>Dr. Shankar Zanwar</h3>
+              <p class="session-city">Mumbai</p>
+              <p class="session-summary">“Let’s talk about the gut” — acidity, digestion and gut health.</p>
+            </div>
+          </article>
+          <article class="session-card">
+            <div class="session-time"><span>SAT · 19 DEC</span><strong>5:00</strong><small>PM</small></div>
+            <div class="session-details">
+              <p class="session-topic">Cancer awareness</p>
+              <h3>Dr. Hrishi Marda</h3>
+              <p class="session-city">Pune</p>
+              <p class="session-summary">“Don’t fear—awareness matters” — warning signs, screening and early detection.</p>
+            </div>
           </article>
         </div>
+        <p class="schedule-note"><strong>Timing note:</strong> The poster lists expo activities from 1:00 pm, while Dr. Pooja Toshniwal’s session is shown at 11:30 am on 18 December. Please confirm early entry with the organisers.</p>
       </div>
     </section>
 
@@ -569,7 +664,7 @@
             <p class="section-kicker">Mark your calendar</p>
             <h2 id="dates-title">Three days, one shared focus.</h2>
           </div>
-          <p class="section-intro">Make a note of the dates. More information about the programme is coming soon.</p>
+          <p class="section-intro">All sessions are free and open to everyone. The expo is listed as starting at 1:00 pm.</p>
         </div>
         <div class="dates-grid">
           <article class="date-card"><span>Day one</span><strong>17 December</strong><p>Thursday · 2026</p></article>
@@ -579,26 +674,58 @@
       </div>
     </section>
 
+    <section class="partners-section" id="partners" aria-labelledby="partners-title">
+      <div class="wrap">
+        <p class="section-kicker">Together for community wellbeing</p>
+        <h2 id="partners-title">Made possible by our partners.</h2>
+        <p class="partners-intro">The people and organisations supporting Swasthya se Samruddhi 2026.</p>
+        <div class="partner-grid">
+          <article class="partner-card">
+            <span>Principal supporter</span>
+            <strong>Giriraj Amit Mohatta</strong>
+          </article>
+          <article class="partner-card">
+            <span>Wellness partner</span>
+            <strong>Mane Care Hospital</strong>
+            <small>MCH · Trusted healthcare</small>
+          </article>
+          <article class="partner-card">
+            <span>Health challenge partner</span>
+            <strong>PhySCGym</strong>
+            <small>By Sangram Chougule</small>
+          </article>
+          <article class="partner-card">
+            <span>Event presentation</span>
+            <strong>Shri Mahesh Navayuvak Mandal</strong>
+            <small>Ichalkaranji</small>
+          </article>
+        </div>
+        <p class="organizer-line">Presented under Shri Mahesh Seva Samiti.</p>
+      </div>
+    </section>
+
     <section class="visit wrap" id="visit" aria-labelledby="visit-title">
       <div class="visit-panel" aria-hidden="true">
-        <small>See you there</small>
-        <strong>Good health is something we grow together.</strong>
+        <small>Free admission · Open to all</small>
+        <strong>Three days for healthier conversations.</strong>
       </div>
       <div class="visit-copy">
         <p class="section-kicker">Plan your visit</p>
         <h2 id="visit-title">Make space for wellbeing.</h2>
-        <p>Join us for Swasthya se Samruddhi — Health and Wellness Expo. Further event and visitor information will be shared as it is confirmed.</p>
+        <p>Come for a doctor talk, a practical demonstration or a new wellness discovery. Stay for the conversations and experiences.</p>
         <p class="venue-label">Venue</p>
-        <p class="venue">Mahesh Bhavan</p>
+        <p class="venue">Mahesh Bhavan, Ichalkaranji</p>
         <p class="venue-label">Dates</p>
         <p class="venue">17–19 December 2026</p>
+        <p class="venue-label">Expo hours</p>
+        <p class="venue">From 1:00 pm</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner wrap">
-      <p><strong>Swasthya se Samruddhi</strong> · Health and Wellness Expo</p>
+      <p><strong>Swasthya se Samruddhi 2026</strong> · Free admission · Open to all</p>
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
