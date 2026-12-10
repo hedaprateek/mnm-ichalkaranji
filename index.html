@@ -74,7 +74,7 @@
       background: var(--lime);
       color: var(--green-dark);
     }
-    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-mark img { display: block; width: 38px; height: 38px; border-radius: 50%; object-fit: contain; }
     .nav { display: flex; align-items: center; gap: 30px; }
     .nav a {
       color: var(--muted);
@@ -221,6 +221,65 @@
     .fact small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
     .fact strong { font-size: 14px; font-weight: 700; }
 
+    .countdown-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      margin-block: 24px 0;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: var(--green-dark);
+      color: #fff;
+    }
+    .countdown-copy .section-kicker { margin-bottom: 5px; color: #f2cb72; }
+    .countdown-copy h2 { color: #fff; font-size: clamp(22px, 3vw, 30px); }
+    .countdown-copy p:last-child { margin: 6px 0 0; color: #d3e2d4; font-size: 12px; }
+    .countdown-grid { display: flex; gap: 8px; }
+    .countdown-unit {
+      display: grid;
+      min-width: 64px;
+      justify-items: center;
+      gap: 5px;
+      padding: 11px 8px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 11px;
+      background: rgba(255,255,255,.07);
+    }
+    .countdown-unit strong { color: #f2cb72; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1; }
+    .countdown-unit small { color: #edf2e8; font-size: 10px; }
+    .countdown-status { grid-column: 1 / -1; margin: 0; color: #f2cb72; font-size: 13px; font-weight: 700; }
+    .countdown-status:empty { display: none; }
+
+    .site-search {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(120px, auto);
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+    }
+    .site-search label { color: var(--ink); font-size: 13px; font-weight: 750; }
+    .search-field { position: relative; }
+    .search-field svg { position: absolute; top: 50%; left: 14px; width: 18px; height: 18px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
+    .search-field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 14px 9px 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+    .search-field input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .search-status { margin: 0; color: var(--muted); font-size: 12px; }
+    .search-empty { grid-column: 1 / -1; margin: 0; padding: 18px; color: var(--muted); font-size: 13px; }
+
     section { scroll-margin-top: 20px; }
     .section { padding-block: 106px; }
     .section-heading {
@@ -249,8 +308,11 @@
     .section-intro { max-width: 360px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .experience-card {
-      min-height: 250px;
-      padding: 26px;
+      display: grid;
+      min-height: 235px;
+      grid-template-columns: 112px 1fr;
+      padding: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--white);
@@ -258,6 +320,8 @@
       transition: transform .2s ease, box-shadow .2s ease;
     }
     .experience-card:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(18, 53, 67, .09); }
+    .experience-image { display: block; width: 112px; height: 100%; min-height: 235px; object-fit: cover; background: var(--lime); }
+    .experience-card-body { padding: 20px 18px; }
     .card-number {
       display: inline-grid;
       width: 38px;
@@ -269,8 +333,9 @@
       font-family: var(--serif);
       font-size: 18px;
     }
-    .experience-card h3 { margin: 29px 0 10px; font-family: var(--serif); font-size: 25px; font-weight: 400; }
+    .experience-card h3 { margin: 17px 0 9px; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.35; }
     .experience-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .search-empty[hidden] { display: none; }
     .note {
       display: flex;
       align-items: center;
@@ -386,6 +451,8 @@
     .partner-card span { display: block; margin-bottom: 15px; color: #f2cb72; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
     .partner-card strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.25; }
     .partner-card small { display: block; margin-top: 6px; color: #c4d6d5; font-size: 11px; line-height: 1.5; }
+    .partner-logo-frame { display: grid; width: 118px; height: 58px; margin: 0 0 12px; padding: 5px; place-items: center; border-radius: 8px; background: #fff; }
+    .partner-logo-frame img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
     .organizer-line { margin: 25px 0 0; color: #c4d6d5; font-size: 12px; line-height: 1.7; }
 
     .site-footer { padding-block: 22px; border-top: 1px solid var(--line); }
@@ -428,11 +495,17 @@
       .quick-facts { grid-template-columns: 1fr; }
       .fact { padding: 17px 0; }
       .fact + .fact { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+      .countdown-bar { grid-template-columns: 1fr; padding: 19px; }
+      .countdown-grid { gap: 6px; }
+      .countdown-unit { flex: 1; min-width: 0; padding-inline: 5px; }
+      .site-search { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
       .section { padding-block: 72px; }
       .section-heading { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 26px; }
       .experience-grid, .dates-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
-      .experience-card { min-height: auto; padding: 23px; }
-      .experience-card h3 { margin-top: 21px; }
+      .experience-card { min-height: 180px; grid-template-columns: 96px 1fr; padding: 0; }
+      .experience-image { width: 96px; min-height: 180px; }
+      .experience-card-body { padding: 17px 16px; }
+      .experience-card h3 { margin-top: 14px; }
       .session-card { grid-template-columns: 86px 1fr; gap: 14px; padding: 16px; }
       .session-card:last-child { grid-column: auto; }
       .session-details h3 { font-size: 21px; }
@@ -457,7 +530,7 @@
     @media print {
       @page { margin-bottom: 24mm; }
       body { background: #fff; }
-      .topline, .nav, .actions { display: none !important; }
+      .topline, .nav, .actions, .countdown-bar, .site-search { display: none !important; }
       .hero { min-height: 0; padding-block: 30px; }
       .hero-art { min-height: 250px; }
       .section, .visit { padding-block: 32px; }
@@ -489,10 +562,7 @@
   <header class="site-header wrap">
     <a class="brand" href="#home" aria-label="स्वास्थ्य से समृद्धि मुख्य पृष्ठ">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M12 20s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.8-7 10-7 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-          <path d="M12 7v7m-3.5-3.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
+        <img src="assets/event-emblem.jpg" alt="">
       </span>
       <span>स्वास्थ्य से समृद्धि <small>2026</small></span>
     </a>
@@ -552,6 +622,30 @@
       </div>
     </div>
 
+    <section class="countdown-bar wrap" aria-labelledby="countdown-title">
+      <div class="countdown-copy">
+        <p class="section-kicker">17 दिसंबर तक COUNTDOWN</p>
+        <h2 id="countdown-title">एक्सपो शुरू होने में</h2>
+        <p>17 दिसंबर 2026 · दोपहर 1:00 बजे</p>
+      </div>
+      <div class="countdown-grid" id="countdownTimer" role="timer" aria-live="off">
+        <div class="countdown-unit"><strong id="countdownDays">--</strong><small>दिन</small></div>
+        <div class="countdown-unit"><strong id="countdownHours">--</strong><small>घंटे</small></div>
+        <div class="countdown-unit"><strong id="countdownMinutes">--</strong><small>मिनट</small></div>
+        <div class="countdown-unit"><strong id="countdownSeconds">--</strong><small>सेकंड</small></div>
+      </div>
+      <p class="countdown-status" id="countdownStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="site-search wrap" role="search">
+      <label for="siteSearch">खोजें</label>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off">
+      </div>
+      <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+    </div>
+
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-heading">
         <div>
@@ -560,37 +654,56 @@
         </div>
         <p class="section-intro">पौष्टिक आहार | मिलेट प्रोडक्ट्स | हेल्दी ड्रिंक्स | नेचुरल वेलनेस और बहुत कुछ...</p>
       </div>
-      <div class="experience-grid">
+      <div class="experience-grid" data-search-group>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">01</span>
-          <h3>हेल्दी फूड एवं वेलनेस काउंटर</h3>
-          <p>पौष्टिक आहार, मिलेट प्रोडक्ट्स, हेल्दी ड्रिंक्स और नेचुरल वेलनेस के नए विकल्प।</p>
+          <img class="experience-image" src="assets/healthy-foods.jpg" alt="पौष्टिक आहार और हेल्दी ड्रिंक्स" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">01</span>
+            <h3>हेल्दी फूड एवं वेलनेस काउंटर</h3>
+            <p>पौष्टिक आहार, मिलेट प्रोडक्ट्स, हेल्दी ड्रिंक्स और नेचुरल वेलनेस के नए विकल्प।</p>
+          </div>
         </article>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">02</span>
-          <h3>Ayurveda स्टूडियो</h3>
-          <p>8–9 पारंपरिक थैरेपी का प्रत्यक्ष अनुभव।</p>
+          <img class="experience-image" src="assets/ayurveda-therapy.jpg" alt="आयुर्वेदिक थेरेपी और वेलनेस सामग्री" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">02</span>
+            <h3>Ayurveda स्टूडियो</h3>
+            <p>8–9 पारंपरिक थैरेपी का प्रत्यक्ष अनुभव।</p>
+          </div>
         </article>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">03</span>
-          <h3>फिजियोथेरेपी स्टूडियो</h3>
-          <p>जानिए अपने शरीर का Body Score।</p>
+          <img class="experience-image" src="assets/physiotherapy.jpg" alt="फिजियोथेरेपी और Body Score" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">03</span>
+            <h3>फिजियोथेरेपी स्टूडियो</h3>
+            <p>जानिए अपने शरीर का Body Score।</p>
+          </div>
         </article>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">04</span>
-          <h3>Live CPR Demonstration</h3>
-          <p>रोज़ 5 शो · सीखिए एक जीवनरक्षक कौशल।</p>
+          <img class="experience-image" src="assets/cpr-training.jpg" alt="CPR का लाइव प्रशिक्षण प्रदर्शन" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">04</span>
+            <h3>Live CPR Demonstration</h3>
+            <p>रोज़ 5 शो · सीखिए एक जीवनरक्षक कौशल।</p>
+          </div>
         </article>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">05</span>
-          <h3>लाइव हेल्थ चैलेंज ज़ोन</h3>
-          <p>अपनी फिटनेस को परखें और चुनौतियों में भाग लें।</p>
+          <img class="experience-image" src="assets/fitness-challenge.jpg" alt="फिटनेस चैलेंज में भाग लेते प्रतिभागी" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">05</span>
+            <h3>लाइव हेल्थ चैलेंज ज़ोन</h3>
+            <p>अपनी फिटनेस को परखें और चुनौतियों में भाग लें।</p>
+          </div>
         </article>
         <article class="experience-card">
-          <span class="card-number" aria-hidden="true">06</span>
-          <h3>रोग अनुसार योग</h3>
-          <p>विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
+          <img class="experience-image" src="assets/yoga-session.jpg" alt="योग सत्र में ध्यान करती प्रतिभागी" loading="lazy" decoding="async">
+          <div class="experience-card-body">
+            <span class="card-number" aria-hidden="true">06</span>
+            <h3>रोग अनुसार योग</h3>
+            <p>विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
+          </div>
         </article>
+        <p class="search-empty" data-search-empty hidden>इस खोज से कोई अनुभव नहीं मिला।</p>
       </div>
     </section>
 
@@ -603,7 +716,7 @@
           </div>
           <p class="section-intro">तीन दिनों में अलग-अलग health topics पर विशेषज्ञ डॉक्टरों से सीधे संवाद करें।</p>
         </div>
-        <div class="session-grid">
+        <div class="session-grid" data-search-group>
           <article class="session-card">
             <div class="session-time"><span>17 दिसंबर · गुरुवार</span><strong>5:00</strong><small>शाम</small></div>
             <div class="session-details">
@@ -649,6 +762,7 @@
               <p class="session-summary"><strong>Cancer: डर नहीं, जागरूकता ज़रूरी है!</strong> Warning Signs, Screening और Early Detection.</p>
             </div>
           </article>
+          <p class="search-empty" data-search-empty hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
         </div>
         <p class="schedule-note"><strong>समय की जानकारी:</strong> एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें।</p>
       </div>
@@ -676,13 +790,16 @@
         <p class="section-kicker">हमारे आयोजन सहयोगी</p>
         <h2 id="partners-title">साथ मिलकर, बेहतर स्वास्थ्य की ओर</h2>
         <p class="partners-intro">स्वास्थ्य से समृद्धि 2026 को संभव बनाने वाले हमारे सहयोगी।</p>
-        <div class="partner-grid">
+        <div class="partner-grid" data-search-group>
           <article class="partner-card">
             <span>मुख्य सहयोगी</span>
             <strong>Giriraj Amit Mohatta</strong>
           </article>
           <article class="partner-card">
             <span>WELLNESS PARTNER</span>
+            <div class="partner-logo-frame">
+              <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" loading="lazy" decoding="async">
+            </div>
             <strong>Mane Care Hospital</strong>
             <small>MCH · स्वास्थ्य सेवा</small>
           </article>
@@ -696,6 +813,7 @@
             <strong>Shri Mahesh Navayuvak Mandal</strong>
             <small>इचलकरंजी</small>
           </article>
+          <p class="search-empty" data-search-empty hidden>इस खोज से कोई सहयोगी नहीं मिला।</p>
         </div>
         <p class="organizer-line">श्री महेश सेवा समिति के अंतर्गत प्रस्तुत।</p>
       </div>
@@ -727,5 +845,68 @@
     </div>
   </footer>
   <div class="stunity-credit" id="stunityCredit"><span class="sc-dot"></span><span>Stunity Tech — by <b>Prateek</b></span></div>
+  <script>
+    const searchInput = document.getElementById("siteSearch");
+    const searchStatus = document.getElementById("searchStatus");
+    const searchGroups = document.querySelectorAll("[data-search-group]");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let totalMatches = 0;
+
+      searchGroups.forEach((group) => {
+        const cards = group.querySelectorAll(".experience-card, .session-card, .partner-card");
+        let groupMatches = 0;
+
+        cards.forEach((card) => {
+          const matches = !query || card.textContent.toLowerCase().includes(query);
+          card.hidden = !matches;
+          if (matches) groupMatches += 1;
+        });
+
+        const emptyMessage = group.querySelector("[data-search-empty]");
+        emptyMessage.hidden = !query || groupMatches > 0;
+        totalMatches += groupMatches;
+      });
+
+      searchStatus.textContent = !query
+        ? ""
+        : totalMatches
+          ? `${totalMatches} परिणाम मिले।`
+          : "कोई परिणाम नहीं मिला।";
+    });
+
+    const countdownTimer = document.getElementById("countdownTimer");
+    const countdownStatus = document.getElementById("countdownStatus");
+    const expoStart = Date.parse("2026-12-17T13:00:00+05:30");
+    const expoEnd = Date.parse("2026-12-19T23:59:59+05:30");
+    const second = 1000;
+    const minute = second * 60;
+    const hour = minute * 60;
+    const day = hour * 24;
+    let countdownInterval;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const remaining = expoStart - now;
+
+      if (remaining <= 0) {
+        countdownTimer.hidden = true;
+        countdownStatus.textContent = now <= expoEnd
+          ? "एक्सपो अभी जारी है!"
+          : "स्वास्थ्य से समृद्धि एक्सपो संपन्न हो चुका है।";
+        if (countdownInterval) window.clearInterval(countdownInterval);
+        return;
+      }
+
+      document.getElementById("countdownDays").textContent = String(Math.floor(remaining / day)).padStart(2, "0");
+      document.getElementById("countdownHours").textContent = String(Math.floor((remaining % day) / hour)).padStart(2, "0");
+      document.getElementById("countdownMinutes").textContent = String(Math.floor((remaining % hour) / minute)).padStart(2, "0");
+      document.getElementById("countdownSeconds").textContent = String(Math.floor((remaining % minute) / second)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    if (Date.now() < expoStart) countdownInterval = window.setInterval(updateCountdown, second);
+  </script>
 </body>
 </html>
