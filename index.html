@@ -38,16 +38,6 @@
     a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
     .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 
-    .topline {
-      padding: 11px 20px;
-      background: var(--green-dark);
-      color: #f7f8ec;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .03em;
-    }
-    .topline strong { color: #f2c969; }
     .site-header {
       display: flex;
       align-items: center;
@@ -92,14 +82,10 @@
 
     .hero {
       position: relative;
-      display: grid;
-      min-height: 520px;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 34px;
-      padding-block: 52px 64px;
+      min-height: 0;
+      padding-block: 78px 64px;
     }
-    .hero-copy { position: relative; z-index: 1; padding-block: 18px; }
+    .hero-copy { position: relative; z-index: 1; max-width: 780px; padding-block: 0; }
     .eyebrow {
       display: flex;
       align-items: center;
@@ -112,7 +98,7 @@
     }
     .eyebrow::before { width: 24px; height: 1px; background: var(--orange); content: ""; }
     h1 {
-      max-width: 650px;
+      max-width: 780px;
       margin: 0;
       font-family: var(--serif);
       font-size: clamp(52px, 7.3vw, 91px);
@@ -123,7 +109,7 @@
     }
     h1 em { color: var(--green); font-style: normal; font-weight: 700; }
     .hero-description {
-      max-width: 460px;
+      max-width: 560px;
       margin: 24px 0 28px;
       color: var(--muted);
       font-size: 16px;
@@ -150,55 +136,6 @@
     .button.secondary { background: transparent; color: var(--green); }
     .button.secondary:hover { background: #e9eee1; }
     .button svg { width: 16px; height: 16px; }
-
-    .hero-art {
-      position: relative;
-      display: grid;
-      min-height: 390px;
-      overflow: hidden;
-      place-items: center;
-      border-radius: 48% 48% 8px 8px;
-      background: radial-gradient(circle at 50% 43%, #fffaf0 0 32%, transparent 32.5%), linear-gradient(145deg, #e6edc9, #d7e5bd);
-      box-shadow: inset 0 0 0 1px rgba(18, 63, 74, .08);
-    }
-    .sun { position: absolute; top: 13%; right: 14%; width: 92px; height: 92px; border-radius: 50%; background: #f2cb72; }
-    .art-leaf {
-      position: absolute;
-      width: 150px;
-      height: 250px;
-      border: 2px solid rgba(38, 99, 78, .35);
-      border-radius: 100% 0 100% 0;
-      transform: rotate(38deg);
-    }
-    .art-leaf.one { left: 16%; bottom: -16%; }
-    .art-leaf.two { right: 14%; bottom: -15%; transform: rotate(-35deg) scale(.8); }
-    .event-stamp {
-      position: relative;
-      display: grid;
-      width: min(250px, 70%);
-      aspect-ratio: 1;
-      align-content: center;
-      justify-items: center;
-      border: 1px solid rgba(38, 99, 78, .32);
-      border-radius: 50%;
-      background: rgba(255, 254, 249, .85);
-      text-align: center;
-      box-shadow: 0 18px 50px rgba(25, 56, 47, .08);
-    }
-    .event-stamp small {
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: .04em;
-    }
-    .event-stamp strong {
-      margin-block: 10px 6px;
-      font-family: var(--serif);
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 1;
-    }
-    .event-stamp span { color: var(--muted); font-size: 12px; }
 
     .quick-facts {
       display: grid;
@@ -253,7 +190,7 @@
 
     .site-search {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) minmax(120px, auto);
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: 14px;
       margin-top: 20px;
@@ -277,8 +214,23 @@
       font-size: 13px;
     }
     .search-field input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-    .search-status { margin: 0; color: var(--muted); font-size: 12px; }
+    .search-submit {
+      min-height: 42px;
+      padding: 9px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .search-submit:hover { background: var(--green-dark); }
+    .search-submit:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .search-status { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; }
     .search-empty { grid-column: 1 / -1; margin: 0; padding: 18px; color: var(--muted); font-size: 13px; }
+    [hidden] { display: none !important; }
 
     section { scroll-margin-top: 20px; }
     .section { padding-block: 106px; }
@@ -447,12 +399,12 @@
     .partners-section h2 { color: white; }
     .partners-intro { max-width: 430px; margin: 14px 0 0; color: #c4d6d5; font-size: 14px; line-height: 1.7; }
     .partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
-    .partner-card { min-height: 140px; padding: 21px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(255,255,255,.07); }
-    .partner-card span { display: block; margin-bottom: 15px; color: #f2cb72; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+    .partner-card { min-height: 220px; padding: 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(255,255,255,.07); }
+    .partner-card span { display: flex; min-height: 26px; align-items: flex-start; margin-bottom: 10px; color: #f2cb72; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
     .partner-card strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.25; }
     .partner-card small { display: block; margin-top: 6px; color: #c4d6d5; font-size: 11px; line-height: 1.5; }
-    .partner-logo-frame { display: grid; width: 118px; height: 58px; margin: 0 0 12px; padding: 5px; place-items: center; border-radius: 8px; background: #fff; }
-    .partner-logo-frame img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .partner-logo-frame { display: grid; width: 100%; height: 72px; margin: 0 0 12px; padding: 5px 12px; overflow: hidden; place-items: center; border-radius: 8px; background: #fff; }
+    .partner-logo-frame img { display: block; max-width: 100%; max-height: 62px; object-fit: contain; }
     .organizer-line { margin: 25px 0 0; color: #c4d6d5; font-size: 12px; line-height: 1.7; }
 
     .site-footer { padding-block: 22px; border-top: 1px solid var(--line); }
@@ -487,11 +439,8 @@
       .nav a { font-size: 12px; }
       .nav a:not(.nav-cta) { display: none; }
       .nav .nav-cta { padding: 9px 13px; }
-      .hero { min-height: auto; grid-template-columns: 1fr; gap: 30px; padding-block: 45px 48px; }
+      .hero { padding-block: 52px 48px; }
       h1 { max-width: 580px; font-size: clamp(54px, 13vw, 78px); }
-      .hero-art { min-height: 300px; border-radius: 48% 48% 4px 4px; }
-      .sun { width: 70px; height: 70px; }
-      .event-stamp { width: 210px; }
       .quick-facts { grid-template-columns: 1fr; }
       .fact { padding: 17px 0; }
       .fact + .fact { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -521,7 +470,6 @@
     @media (max-width: 390px) {
       .brand { font-size: 11px; }
       .brand-mark { width: 34px; height: 34px; }
-      .topline { font-size: 9px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -530,9 +478,8 @@
     @media print {
       @page { margin-bottom: 24mm; }
       body { background: #fff; }
-      .topline, .nav, .actions, .countdown-bar, .site-search { display: none !important; }
+      .nav, .actions, .countdown-bar, .site-search { display: none !important; }
       .hero { min-height: 0; padding-block: 30px; }
-      .hero-art { min-height: 250px; }
       .section, .visit { padding-block: 32px; }
       .stunity-credit, .stunity-credit[data-print-only] {
         display: flex !important;
@@ -557,8 +504,6 @@
   </style>
 </head>
 <body>
-  <div class="topline"><strong>17–19 दिसंबर 2026</strong> &nbsp;·&nbsp; इचलकरंजी &nbsp;·&nbsp; सभी अनुभव निःशुल्क</div>
-
   <header class="site-header wrap">
     <a class="brand" href="#home" aria-label="स्वास्थ्य से समृद्धि मुख्य पृष्ठ">
       <span class="brand-mark" aria-hidden="true">
@@ -586,17 +531,6 @@
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="button secondary" href="#experiences">सभी अनुभव देखें</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="17–19 दिसंबर 2026, महेश भवन, इचलकरंजी">
-        <span class="sun" aria-hidden="true"></span>
-        <span class="art-leaf one" aria-hidden="true"></span>
-        <span class="art-leaf two" aria-hidden="true"></span>
-        <div class="event-stamp">
-          <small>HEALTH &amp; WELLNESS EXPO</small>
-          <strong>17—19</strong>
-          <span>दिसंबर 2026</span>
-          <span>महेश भवन · इचलकरंजी</span>
         </div>
       </div>
     </section>
@@ -637,14 +571,15 @@
       <p class="countdown-status" id="countdownStatus" role="status" aria-live="polite"></p>
     </section>
 
-    <div class="site-search wrap" role="search">
+    <form class="site-search wrap" id="siteSearchForm" role="search">
       <label for="siteSearch">खोजें</label>
       <div class="search-field">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off">
+        <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off" aria-label="डॉक्टर, विषय, अनुभव या सहयोगी खोजें">
       </div>
+      <button class="search-submit" type="submit">खोजें</button>
       <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
-    </div>
+    </form>
 
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-heading">
@@ -655,7 +590,7 @@
         <p class="section-intro">पौष्टिक आहार | मिलेट प्रोडक्ट्स | हेल्दी ड्रिंक्स | नेचुरल वेलनेस और बहुत कुछ...</p>
       </div>
       <div class="experience-grid" data-search-group>
-        <article class="experience-card">
+        <article class="experience-card" data-search="healthy food wellness counter food healthy diet millets millet products health drinks nutrition">
           <img class="experience-image" src="assets/healthy-foods.jpg" alt="पौष्टिक आहार और हेल्दी ड्रिंक्स" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">01</span>
@@ -663,7 +598,7 @@
             <p>पौष्टिक आहार, मिलेट प्रोडक्ट्स, हेल्दी ड्रिंक्स और नेचुरल वेलनेस के नए विकल्प।</p>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" data-search="ayurveda ayurvedic therapies therapy traditional wellness">
           <img class="experience-image" src="assets/ayurveda-therapy.jpg" alt="आयुर्वेदिक थेरेपी और वेलनेस सामग्री" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">02</span>
@@ -671,7 +606,7 @@
             <p>8–9 पारंपरिक थैरेपी का प्रत्यक्ष अनुभव।</p>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" data-search="physiotherapy physio physical therapy body score">
           <img class="experience-image" src="assets/physiotherapy.jpg" alt="फिजियोथेरेपी और Body Score" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">03</span>
@@ -679,7 +614,7 @@
             <p>जानिए अपने शरीर का Body Score।</p>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" data-search="cpr first aid emergency resuscitation training">
           <img class="experience-image" src="assets/cpr-training.jpg" alt="CPR का लाइव प्रशिक्षण प्रदर्शन" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">04</span>
@@ -687,7 +622,7 @@
             <p>रोज़ 5 शो · सीखिए एक जीवनरक्षक कौशल।</p>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" data-search="fitness gym challenge exercise physc gym physcgym">
           <img class="experience-image" src="assets/fitness-challenge.jpg" alt="फिटनेस चैलेंज में भाग लेते प्रतिभागी" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">05</span>
@@ -695,7 +630,7 @@
             <p>अपनी फिटनेस को परखें और चुनौतियों में भाग लें।</p>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" data-search="yoga wellness meditation disease specific">
           <img class="experience-image" src="assets/yoga-session.jpg" alt="योग सत्र में ध्यान करती प्रतिभागी" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">06</span>
@@ -717,7 +652,7 @@
           <p class="section-intro">तीन दिनों में अलग-अलग health topics पर विशेषज्ञ डॉक्टरों से सीधे संवाद करें।</p>
         </div>
         <div class="session-grid" data-search-group>
-          <article class="session-card">
+          <article class="session-card" data-search="heart cardiac cardiology cardiovascular heart attack">
             <div class="session-time"><span>17 दिसंबर · गुरुवार</span><strong>5:00</strong><small>शाम</small></div>
             <div class="session-details">
               <p class="session-topic">हृदय स्वास्थ्य (Cardiac)</p>
@@ -726,7 +661,7 @@
               <p class="session-summary">दिल की सुनिए, इससे पहले कि दिल कुछ कहे! हार्ट अटैक के संकेत और दिल व धमनियों की सेहत।</p>
             </div>
           </article>
-          <article class="session-card">
+          <article class="session-card" data-search="women woman's womens women health female health">
             <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small>सुबह</small></div>
             <div class="session-details">
               <p class="session-topic">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
@@ -735,7 +670,7 @@
               <p class="session-summary"><strong>HER HEALTH, HER VOICE.</strong> महिलाओं और युवतियों के स्वास्थ्य पर खुली बातचीत।</p>
             </div>
           </article>
-          <article class="session-card">
+          <article class="session-card" data-search="lungs lung respiratory breathing pulmonary">
             <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small>दोपहर</small></div>
             <div class="session-details">
               <p class="session-topic">फेफड़ों की सेहत (Lung)</p>
@@ -744,7 +679,7 @@
               <p class="session-summary">सांसों का हिसाब — क्या आपके फेफड़े आपकी उम्र जितने स्वस्थ हैं?</p>
             </div>
           </article>
-          <article class="session-card">
+          <article class="session-card" data-search="stomach digestion digestive gut gastrointestinal acidity">
             <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small>शाम</small></div>
             <div class="session-details">
               <p class="session-topic">पेट की बात (Gastrointestinal)</p>
@@ -753,7 +688,7 @@
               <p class="session-summary">Acidity, Digestion और Gut Health की अनसुनी बातें।</p>
             </div>
           </article>
-          <article class="session-card">
+          <article class="session-card" data-search="cancer oncology screening early detection awareness">
             <div class="session-time"><span>19 दिसंबर · शनिवार</span><strong>5:00</strong><small>शाम</small></div>
             <div class="session-details">
               <p class="session-topic">कैंसर जागरूकता (Cancer)</p>
@@ -791,11 +726,14 @@
         <h2 id="partners-title">साथ मिलकर, बेहतर स्वास्थ्य की ओर</h2>
         <p class="partners-intro">स्वास्थ्य से समृद्धि 2026 को संभव बनाने वाले हमारे सहयोगी।</p>
         <div class="partner-grid" data-search-group>
-          <article class="partner-card">
+          <article class="partner-card" data-search="giriraj amit moh atta main supporter">
             <span>मुख्य सहयोगी</span>
+            <div class="partner-logo-frame">
+              <img src="assets/giriraj-logo.jpg" alt="Giriraj Amit Mohatta" loading="lazy" decoding="async">
+            </div>
             <strong>Giriraj Amit Mohatta</strong>
           </article>
-          <article class="partner-card">
+          <article class="partner-card" data-search="mane care hospital mch healthcare wellness partner">
             <span>WELLNESS PARTNER</span>
             <div class="partner-logo-frame">
               <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" loading="lazy" decoding="async">
@@ -803,13 +741,19 @@
             <strong>Mane Care Hospital</strong>
             <small>MCH · स्वास्थ्य सेवा</small>
           </article>
-          <article class="partner-card">
+          <article class="partner-card" data-search="physc gym physcgym sangram chougule fitness challenge health challenge partner">
             <span>HEALTH CHALLENGE PARTNER</span>
+            <div class="partner-logo-frame">
+              <img src="assets/physcgym-logo.jpg" alt="PhySCGym by Sangram Chougule" loading="lazy" decoding="async">
+            </div>
             <strong>PhySCGym</strong>
             <small>By Sangram Chougule</small>
           </article>
-          <article class="partner-card">
+          <article class="partner-card" data-search="shri mahesh navayuvak mandal organizer organiser event">
             <span>आयोजक</span>
+            <div class="partner-logo-frame">
+              <img src="assets/event-emblem.jpg" alt="Swasthya se Samruddhi event emblem" loading="lazy" decoding="async">
+            </div>
             <strong>Shri Mahesh Navayuvak Mandal</strong>
             <small>इचलकरंजी</small>
           </article>
@@ -847,10 +791,11 @@
   <div class="stunity-credit" id="stunityCredit"><span class="sc-dot"></span><span>Stunity Tech — by <b>Prateek</b></span></div>
   <script>
     const searchInput = document.getElementById("siteSearch");
+    const searchForm = document.getElementById("siteSearchForm");
     const searchStatus = document.getElementById("searchStatus");
     const searchGroups = document.querySelectorAll("[data-search-group]");
 
-    searchInput.addEventListener("input", () => {
+    const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
       let totalMatches = 0;
 
@@ -859,7 +804,8 @@
         let groupMatches = 0;
 
         cards.forEach((card) => {
-          const matches = !query || card.textContent.toLowerCase().includes(query);
+          const searchableText = `${card.textContent} ${card.dataset.search || ""}`.toLowerCase();
+          const matches = !query || searchableText.includes(query);
           card.hidden = !matches;
           if (matches) groupMatches += 1;
         });
@@ -874,6 +820,12 @@
         : totalMatches
           ? `${totalMatches} परिणाम मिले।`
           : "कोई परिणाम नहीं मिला।";
+    };
+
+    searchInput.addEventListener("input", filterSearchResults);
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filterSearchResults();
     });
 
     const countdownTimer = document.getElementById("countdownTimer");
