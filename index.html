@@ -210,6 +210,7 @@
       border-radius: 14px;
       background: var(--white);
     }
+    .search-section .site-search { margin-top: 0; }
     .site-search label { color: var(--ink); font-size: 13px; font-weight: 750; }
     .search-field { position: relative; }
     .search-field svg { position: absolute; top: 50%; left: 14px; width: 18px; height: 18px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
@@ -244,13 +245,13 @@
     [hidden] { display: none !important; }
 
     section { scroll-margin-top: 20px; }
-    .section { padding-block: 106px; }
+    .section { padding-block: 84px; }
     .section-heading {
       display: flex;
       align-items: end;
       justify-content: space-between;
       gap: 30px;
-      margin-bottom: 38px;
+      margin-bottom: 30px;
     }
     .section-kicker {
       margin: 0 0 12px;
@@ -374,7 +375,7 @@
       font-size: 12px;
       line-height: 1.6;
     }
-    .partners-section { padding-block: 82px; background: var(--green-dark); color: white; }
+    .partners-section { padding-block: 72px; background: var(--green-dark); color: white; }
     .partners-section .section-kicker { color: #f2cb72; }
     .partners-section h2 { color: white; }
     .partners-intro { max-width: 430px; margin: 14px 0 0; color: #c4d6d5; font-size: 14px; line-height: 1.7; }
@@ -414,14 +415,14 @@
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 560px); }
-      .site-header { padding-block: 16px; }
+      .site-header { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
       .nav { gap: 14px; }
       .nav a { font-size: 12px; }
       .nav a:not(.nav-cta) { display: none; }
       .nav .nav-cta { padding: 9px 13px; }
       .nav .download-link { gap: 5px; padding: 9px 11px; }
-      .hero { padding-block: 52px 48px; }
-      h1 { max-width: 580px; font-size: clamp(54px, 13vw, 78px); }
+      .hero { padding-block: 42px 36px; }
+      h1 { max-width: 580px; font-size: clamp(46px, 12vw, 72px); }
       .quick-facts { grid-template-columns: 1fr; }
       .fact { padding: 17px 0; }
       .fact + .fact { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -429,8 +430,8 @@
       .countdown-grid { gap: 6px; }
       .countdown-unit { flex: 1; min-width: 0; padding-inline: 5px; }
       .site-search { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
-      .section { padding-block: 72px; }
-      .section-heading { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 26px; }
+      .section { padding-block: 56px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
       .experience-card { min-height: 180px; grid-template-columns: 96px 1fr; padding: 0; }
       .experience-image { width: 96px; min-height: 180px; }
@@ -462,14 +463,20 @@
       }
       .session-time strong, .session-time small { margin: 0; }
       .session-time strong { font-size: 21px; }
-      .partners-section { padding-block: 68px; }
+      .partners-section { padding-block: 56px; }
       .partner-grid { gap: 10px; margin-top: 25px; }
       .partner-card { min-height: 0; }
-      .stunity-credit { margin-bottom: 24px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .stunity-credit { max-width: calc(100% - 36px); gap: 7px; margin: 22px auto 24px; padding-inline: 8px; font-size: 9px; letter-spacing: .08em; }
     }
     @media (max-width: 390px) {
       .brand { font-size: 11px; }
       .brand-mark { width: 34px; height: 34px; }
+      .brand-mark img { width: 34px; height: 34px; }
+      .nav { width: 100%; justify-content: flex-end; }
+      .nav .download-link { padding: 8px 10px; }
+      .countdown-bar { padding: 16px; }
+      .countdown-unit { padding-inline: 3px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -478,7 +485,7 @@
     @media print {
       @page { margin-bottom: 24mm; }
       body { background: #fff; }
-      .nav, .actions, .countdown-bar, .site-search { display: none !important; }
+      .nav, .actions, .countdown-bar, .search-section { display: none !important; }
       .hero { min-height: 0; padding-block: 30px; }
       .section { padding-block: 32px; }
       .stunity-credit, .stunity-credit[data-print-only] {
@@ -574,16 +581,6 @@
       <p class="countdown-status" id="countdownStatus" role="status" aria-live="polite"></p>
     </section>
 
-    <form class="site-search wrap" id="siteSearchForm" role="search">
-      <label for="siteSearch">खोजें</label>
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off" aria-label="डॉक्टर, विषय, अनुभव या सहयोगी खोजें">
-      </div>
-      <button class="search-submit" type="submit">खोजें</button>
-      <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
-    </form>
-
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-heading">
         <div>
@@ -622,7 +619,7 @@
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">04</span>
             <h3>Live CPR Demonstration</h3>
-            <p>रोज़ 5 शो · सीखिए एक जीवनरक्षक कौशल।</p>
+            <p>रोज़ शाम 4, 5, 6, 7 और 8 बजे · पाँच शो · सीखिए एक जीवनरक्षक कौशल।</p>
           </div>
         </article>
         <article class="experience-card" data-search="fitness gym challenge exercise physc gym physcgym">
@@ -638,7 +635,7 @@
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">06</span>
             <h3>रोग अनुसार योग</h3>
-            <p>विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
+            <p>18–19 दिसंबर · सुबह 7–8 बजे · महेश भवन का Upper Hall। विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
           </div>
         </article>
         <p class="search-empty" data-search-empty hidden>इस खोज से कोई अनुभव नहीं मिला।</p>
@@ -717,7 +714,7 @@
           </article>
           <p class="search-empty" data-search-empty hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
         </div>
-        <p class="schedule-note"><strong>समय की जानकारी:</strong> एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें।</p>
+        <p class="schedule-note"><strong>समय की जानकारी:</strong> एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें। रोज़ शाम 4:00 से 8:00 बजे तक हर घंटे CPR demonstration होगा।</p>
       </div>
     </section>
 
@@ -761,6 +758,27 @@
           <p class="search-empty" data-search-empty hidden>इस खोज से कोई सहयोगी नहीं मिला।</p>
         </div>
         <p class="organizer-line">श्री महेश सेवा समिति के अंतर्गत प्रस्तुत।</p>
+      </div>
+    </section>
+
+    <section class="section search-section" aria-labelledby="search-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">कुछ खास ढूँढ रहे हैं?</p>
+            <h2 id="search-title">अपना अनुभव खोजें</h2>
+          </div>
+          <p class="section-intro">डॉक्टर, विषय, अनुभव या आयोजन सहयोगी खोजें।</p>
+        </div>
+        <form class="site-search" id="siteSearchForm" role="search">
+          <label for="siteSearch">खोजें</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off" aria-label="डॉक्टर, विषय, अनुभव या सहयोगी खोजें">
+          </div>
+          <button class="search-submit" type="submit">खोजें</button>
+          <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
