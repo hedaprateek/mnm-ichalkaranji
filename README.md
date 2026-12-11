@@ -6,6 +6,6 @@ The site is the self-contained `index.html` file. GitHub Actions deploys the rep
 
 The header links to the downloadable three-day itinerary PDF at `assets/swasthya-se-samruddhi-itinerary.pdf`. Its printable source is `assets/itinerary.html`; update both when the event schedule changes.
 
-The Health Passport stores only collected station IDs in the visitor's browser. For booth QR codes, append `?passport=<station-id>` to the deployed site URL. Supported IDs are `wellness`, `ayurveda`, `physio`, `cpr`, `challenge`, and the optional `yoga` bonus stop. Quiz answers stay in the page and are not submitted.
+The hero includes a bilingual WhatsApp share link for event details.
 
 Live site: https://hedaprateek.github.io/mnm-ichalkaranji/

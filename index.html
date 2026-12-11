@@ -163,6 +163,7 @@
     .button.secondary { background: transparent; color: var(--green); }
     .button.secondary:hover { background: #e9eee1; }
     .button svg { width: 16px; height: 16px; }
+    #whatsappShare { flex: 0 0 auto; white-space: nowrap; }
 
     .quick-facts {
       display: grid;
@@ -330,7 +331,6 @@
     .activity-copy h4 { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.3; }
     .activity-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
     .activity-copy .activity-venue { margin-top: 5px; color: var(--green-dark); font-weight: 750; }
-    .daily-schedule-actions { margin-top: 15px; }
     .search-empty[hidden] { display: none; }
     .note {
       display: flex;
@@ -407,43 +407,6 @@
       font-size: 12px;
       line-height: 1.6;
     }
-    .participation-section { background: #f3f0e2; }
-    .participation-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 16px; }
-    .participation-card { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 14px 35px rgba(18, 53, 67, .045); }
-    .participation-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 25px; line-height: 1.3; }
-    .participation-intro { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
-    .passport-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .passport-stop { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; gap: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .passport-stop h4 { margin: 0; font-size: 13px; line-height: 1.45; }
-    .passport-stop small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
-    .passport-collect { display: flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--green); border-radius: 9px; background: transparent; color: var(--green-dark); font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
-    .passport-collect:hover:not(:disabled) { background: #edf1df; }
-    .passport-collect:focus-visible, .quiz-reset:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    .passport-collect:disabled { border-color: #b6c69a; background: #edf1df; color: var(--green-dark); cursor: default; }
-    .passport-status { margin: 14px 0 0; color: var(--green-dark); font-size: 13px; font-weight: 750; }
-    .passport-notice { min-height: 1.5em; margin: 7px 0 0; color: var(--muted); font-size: 12px; }
-    .passport-privacy { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .passport-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-    .quiz-reset { padding: 8px 10px; border: 0; background: transparent; color: var(--green); font: inherit; font-size: 12px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .passport-badge { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px; border: 1px solid #d3b35f; border-radius: 14px; background: #fff4d9; }
-    .passport-badge-mark { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border: 2px solid #d3a12f; border-radius: 50%; color: var(--green-dark); font-size: 24px; font-weight: 800; }
-    .passport-badge .section-kicker { margin-bottom: 4px; }
-    .passport-badge h4 { margin: 0 0 5px; font-family: var(--serif); font-size: 20px; }
-    .passport-badge p { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .quiz-form { display: grid; gap: 15px; }
-    .quiz-question { min-width: 0; margin: 0; padding: 0 0 14px; border: 0; border-bottom: 1px solid var(--line); }
-    .quiz-question legend { width: 100%; margin-bottom: 9px; color: var(--ink); font-size: 13px; font-weight: 750; line-height: 1.5; }
-    .quiz-options { display: grid; gap: 7px; }
-    .quiz-option { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border: 1px solid transparent; border-radius: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; cursor: pointer; }
-    .quiz-option:hover { border-color: var(--line); background: #fff; }
-    .quiz-option.is-correct { border-color: #b6c69a; background: #edf1df; color: var(--green-dark); }
-    .quiz-option.is-incorrect { border-color: #e6b1a3; background: #fff0eb; color: #854833; }
-    .quiz-option input { width: 16px; height: 16px; flex: none; margin: 1px 0 0; accent-color: var(--green); }
-    .quiz-explanation { margin: 8px 0 0; padding: 9px 10px; border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; background: #edf1df; color: var(--green-dark); font-size: 11px; line-height: 1.5; }
-    .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .quiz-controls .button { min-height: 42px; padding-inline: 15px; }
-    .quiz-status { min-height: 1.5em; margin: 0; color: var(--green-dark); font-size: 13px; font-weight: 750; }
-    .quiz-disclaimer { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .partners-section { padding-block: 72px; background: var(--green-dark); color: white; }
     .partners-section .section-kicker { color: #f2cb72; }
     .partners-section h2 { color: white; }
@@ -503,9 +466,6 @@
       .section { padding-block: 56px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
-      .participation-grid { grid-template-columns: 1fr; }
-      .participation-card { padding: 18px; }
-      .passport-stops { grid-template-columns: 1fr; }
       .daily-schedule { margin-top: 30px; padding: 17px; }
       .daily-schedule-heading { align-items: start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
       .activity-grid { grid-template-columns: 1fr; }
@@ -762,9 +722,7 @@
           </article>
           <p class="search-empty" data-search-empty data-en="No scheduled sessions matched your search." hidden>इस खोज से कोई तय सत्र नहीं मिला।</p>
         </div>
-        <div class="daily-schedule-actions">
-          <a class="button secondary" href="#participate" data-en="Collect Passport Stamps &amp; Take the Quiz">Passport के स्टैम्प जुटाएँ · क्विज़ खेलें</a>
-        </div>
+
       </section>
     </section>
 
@@ -841,111 +799,6 @@
           <p class="search-empty" data-search-empty data-en="No doctor sessions matched your search." hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
         </div>
         <p class="schedule-note"><strong data-en="Schedule note:">समय की जानकारी:</strong> <span data-en="Expo activities start at 1:00 PM. Dr. Pooja Toshniwal's session on December 18 is at 11:30 AM; please confirm early entry with the organizers. CPR demonstrations run hourly from 4:00 to 8:00 PM every day.">एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें। रोज़ शाम 4:00 से 8:00 बजे तक हर घंटे CPR demonstration होगा।</span></p>
-      </div>
-    </section>
-
-    <section class="section participation-section" id="participate" aria-labelledby="participation-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker" data-en="TAKE PART · LEARN · EXPLORE">जुड़ें · सीखें · अनुभव करें</p>
-            <h2 id="participation-title" data-en="Make Your Expo Visit Interactive">एक्सपो को बनाइए अपना अनुभव</h2>
-          </div>
-          <p class="section-intro" data-en="Collect activity stamps and test your wellness knowledge with a quick, just-for-fun quiz.">गतिविधियों के स्टैम्प जुटाएँ और एक छोटी-सी मज़ेदार क्विज़ में अपनी जानकारी आज़माएँ।</p>
-        </div>
-
-        <div class="participation-grid">
-          <article class="participation-card" id="health-passport" aria-labelledby="passport-title">
-            <p class="section-kicker" data-en="SELF-GUIDED ACTIVITY TRAIL">अपना Health Passport</p>
-            <h3 id="passport-title" data-en="Collect Your Health Passport Stamps">अपने Health Passport के स्टैम्प जुटाएँ</h3>
-            <p class="participation-intro" data-en="Visit five core expo stops and collect a stamp at each. Yoga is an optional bonus stop on December 18–19.">एक्सपो के पाँच मुख्य पड़ावों पर जाकर स्टैम्प जुटाएँ। 18–19 दिसंबर के Yoga session से bonus stamp भी मिलेगा।</p>
-            <div class="passport-stops">
-              <article class="passport-stop">
-                <h4 data-en="Healthy Food &amp; Wellness Counters">हेल्दी फूड एवं वेलनेस काउंटर</h4>
-                <button class="passport-collect" type="button" data-passport-station="wellness" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-              <article class="passport-stop">
-                <h4 data-en="Ayurveda Studio">Ayurveda स्टूडियो</h4>
-                <button class="passport-collect" type="button" data-passport-station="ayurveda" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-              <article class="passport-stop">
-                <h4 data-en="Physiotherapy Body Score">फिजियोथेरेपी Body Score</h4>
-                <button class="passport-collect" type="button" data-passport-station="physio" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-              <article class="passport-stop">
-                <h4 data-en="Live CPR Demonstration">Live CPR Demonstration</h4>
-                <button class="passport-collect" type="button" data-passport-station="cpr" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-              <article class="passport-stop">
-                <h4 data-en="Health Challenge Zone">Health Challenge Zone</h4>
-                <button class="passport-collect" type="button" data-passport-station="challenge" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-              <article class="passport-stop" data-passport-bonus>
-                <div>
-                  <h4 data-en="Yoga Session · Bonus Stamp">Yoga session · bonus stamp</h4>
-                  <small data-en="December 18–19 only">सिर्फ 18–19 दिसंबर</small>
-                </div>
-                <button class="passport-collect" type="button" data-passport-station="yoga" aria-pressed="false"><span class="passport-stamp-label" data-en="Collect stamp">स्टैम्प लें</span></button>
-              </article>
-            </div>
-            <p class="passport-status" id="passportStatus" role="status" aria-live="polite"></p>
-            <p class="passport-notice" id="passportNotice" role="status" aria-live="polite"></p>
-            <div class="passport-tools">
-              <button class="quiz-reset" id="passportReset" type="button" data-en="Reset passport" hidden>पासपोर्ट रीसेट करें</button>
-            </div>
-            <div class="passport-badge" id="passportBadge" hidden>
-              <span class="passport-badge-mark" aria-hidden="true">✓</span>
-              <div>
-                <p class="section-kicker" data-en="FIVE STOPS COMPLETE">पाँचों पड़ाव पूरे</p>
-                <h4 data-en="Health Explorer">Health Explorer</h4>
-                <p data-en="You completed all five core expo stops. Nice work!">आपने एक्सपो के पाँचों मुख्य पड़ाव पूरे कर लिए। बहुत बढ़िया!</p>
-                <a class="button" id="passportBadgeShare" href="https://wa.me/" target="_blank" rel="noopener" data-en="Share My Badge">मेरा badge शेयर करें</a>
-              </div>
-            </div>
-            <p class="passport-privacy" data-en="Your stamps stay on this device only. No account or personal/health information is collected.">आपके स्टैम्प इसी डिवाइस पर सेव होंगे। कोई account या निजी/स्वास्थ्य जानकारी नहीं ली जाती।</p>
-          </article>
-
-          <article class="participation-card" aria-labelledby="quiz-title">
-            <p class="section-kicker" data-en="A QUICK, JUST-FOR-FUN QUIZ">एक छोटी-सी मज़ेदार क्विज़</p>
-            <h3 id="quiz-title" data-en="Wellness Know-How">हेल्थ और वेलनेस क्विज़</h3>
-            <p class="participation-intro" data-en="Three quick questions to learn something new. No personal health questions.">तीन छोटे सवालों से कुछ नया जानें। आपसे कोई निजी स्वास्थ्य सवाल नहीं पूछा जाएगा।</p>
-            <form class="quiz-form" id="wellnessQuizForm">
-              <fieldset class="quiz-question" data-correct="support-circulation">
-                <legend data-en="1. What is the goal of CPR during a cardiac emergency?">1. दिल से जुड़ी आपात स्थिति में CPR का मकसद क्या है?</legend>
-                <div class="quiz-options">
-                  <label class="quiz-option"><input type="radio" name="quiz1" value="support-circulation"><span data-en="Help maintain circulation while emergency care is arranged.">मदद पहुँचने तक रक्त संचार बनाए रखने में मदद करना।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz1" value="replace-care"><span data-en="Replace professional medical care.">डॉक्टर की देखभाल की जगह लेना।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz1" value="diagnose"><span data-en="Diagnose the cause of the emergency.">आपात स्थिति का कारण पता करना।</span></label>
-                </div>
-                <p class="quiz-explanation" data-quiz-explanation data-en="CPR can help maintain circulation while emergency help is on the way. Follow certified training.">CPR से मदद पहुँचने तक रक्त संचार बनाए रखने में मदद मिल सकती है। प्रमाणित प्रशिक्षण का पालन करें।</p>
-              </fieldset>
-              <fieldset class="quiz-question" data-correct="wellness-practice">
-                <legend data-en="2. Yoga sessions are best viewed as...">2. Yoga sessions को कैसे समझना बेहतर है?</legend>
-                <div class="quiz-options">
-                  <label class="quiz-option"><input type="radio" name="quiz2" value="wellness-practice"><span data-en="A wellness practice, not a replacement for medical care.">वेलनेस अभ्यास के रूप में, इलाज के विकल्प के रूप में नहीं।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz2" value="guaranteed-cure"><span data-en="A guaranteed cure for health conditions.">हर स्वास्थ्य समस्या का पक्का इलाज।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz2" value="athletes-only"><span data-en="Something only experienced athletes can do.">सिर्फ अनुभवी खिलाड़ियों के लिए।</span></label>
-                </div>
-                <p class="quiz-explanation" data-quiz-explanation data-en="Yoga may support movement and wellbeing, but it does not replace medical assessment or treatment.">Yoga से गतिविधि और बेहतर महसूस करने में मदद मिल सकती है, लेकिन यह चिकित्सकीय जाँच या इलाज का विकल्प नहीं है।</p>
-              </fieldset>
-              <fieldset class="quiz-question" data-correct="spot-early">
-                <legend data-en="3. Health screening can help...">3. स्वास्थ्य जाँच से किसमें मदद मिल सकती है?</legend>
-                <div class="quiz-options">
-                  <label class="quiz-option"><input type="radio" name="quiz3" value="spot-early"><span data-en="Spot possible concerns early and guide next steps with a health professional.">संभावित समस्या जल्दी पहचानकर health professional से अगले कदम जानना।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz3" value="confirm-all"><span data-en="Confirm every illness by itself.">हर बीमारी की पुष्टि अपने आप करना।</span></label>
-                  <label class="quiz-option"><input type="radio" name="quiz3" value="replace-consultation"><span data-en="Replace a consultation with a doctor.">डॉक्टर से सलाह लेने की जगह लेना।</span></label>
-                </div>
-                <p class="quiz-explanation" data-quiz-explanation data-en="Screening can flag possible concerns; a health professional can advise what to do next.">जाँच संभावित चिंताओं का संकेत दे सकती है; आगे क्या करना है, यह health professional बता सकते हैं।</p>
-              </fieldset>
-              <div class="quiz-controls">
-                <button class="button" type="submit" data-en="Check My Answers">जवाब देखें</button>
-                <button class="quiz-reset" id="quizReset" type="button" data-en="Try Again" hidden>फिर से कोशिश करें</button>
-              </div>
-              <p class="quiz-status" id="quizStatus" role="status" aria-live="polite"></p>
-            </form>
-            <p class="quiz-disclaimer" data-en="For general awareness only — this quiz is not a diagnosis or personal medical advice.">यह क्विज़ केवल सामान्य जानकारी के लिए है — यह diagnosis या व्यक्तिगत medical advice नहीं है।</p>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -1029,39 +882,7 @@
     const languageToggle = document.getElementById("languageToggle");
     const searchGroups = document.querySelectorAll("[data-search-group]");
     const eventShareLink = document.getElementById("whatsappShare");
-    const passportBadgeShare = document.getElementById("passportBadgeShare");
-    const passportButtons = [...document.querySelectorAll("[data-passport-station]")];
-    const passportStatus = document.getElementById("passportStatus");
-    const passportNotice = document.getElementById("passportNotice");
-    const passportBadge = document.getElementById("passportBadge");
-    const passportResetButton = document.getElementById("passportReset");
-    const passportStorageKey = "swasthya-se-samruddhi-passport-v1";
-    const passportStationIds = new Set(passportButtons.map((button) => button.dataset.passportStation));
-    const corePassportStations = ["wellness", "ayurveda", "physio", "cpr", "challenge"];
-    const quizForm = document.getElementById("wellnessQuizForm");
-    const quizStatus = document.getElementById("quizStatus");
-    const quizResetButton = document.getElementById("quizReset");
-    const quizSubmitButton = quizForm.querySelector('button[type="submit"]');
-    const quizQuestions = [...quizForm.querySelectorAll(".quiz-question")];
     let currentLanguage = "hi";
-    let passportVisited = new Set();
-    let passportStorageAvailable = true;
-    let passportNoticeState = "";
-    let quizState = "";
-    let quizScore = 0;
-
-    try {
-      const savedStamps = window.localStorage.getItem(passportStorageKey);
-      if (savedStamps) {
-        passportVisited = new Set(savedStamps.split(",").filter((stationId) => passportStationIds.has(stationId)));
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "SecurityError") {
-        passportStorageAvailable = false;
-      } else {
-        throw error;
-      }
-    }
 
     const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
@@ -1094,115 +915,12 @@
             : "कोई परिणाम नहीं मिला।";
     };
 
-    function updatePassportNotice() {
-      const messages = {
-        hi: {
-          added: "आपके Passport में नया स्टैम्प जुड़ गया।",
-          already: "यह स्टैम्प आपके Passport में पहले से है।",
-          invalid: "यह booth link पहचान में नहीं आया। आयोजक से मदद लें।",
-          reset: "आपका Passport रीसेट हो गया।"
-        },
-        en: {
-          added: "A new stamp has been added to your passport.",
-          already: "This stamp is already in your passport.",
-          invalid: "This booth link was not recognized. Please ask an organizer.",
-          reset: "Your passport has been reset."
-        }
-      };
-      passportNotice.textContent = passportNoticeState ? messages[currentLanguage][passportNoticeState] : "";
-    }
-
-    function updatePassport() {
-      const completedCoreStations = corePassportStations.filter((stationId) => passportVisited.has(stationId)).length;
-      const yogaBonusCollected = passportVisited.has("yoga");
-      passportButtons.forEach((button) => {
-        const collected = passportVisited.has(button.dataset.passportStation);
-        const label = button.querySelector(".passport-stamp-label");
-        button.disabled = collected;
-        button.setAttribute("aria-pressed", String(collected));
-        label.textContent = collected
-          ? currentLanguage === "en" ? "Stamp collected" : "स्टैम्प मिल गया"
-          : currentLanguage === "en" ? "Collect stamp" : "स्टैम्प लें";
-      });
-
-      const progress = currentLanguage === "en"
-        ? `${completedCoreStations} of 5 core stamps collected.`
-        : `5 में से ${completedCoreStations} मुख्य स्टैम्प मिले।`;
-      const bonus = yogaBonusCollected
-        ? currentLanguage === "en" ? " · Yoga bonus collected." : " · Yoga का bonus stamp भी मिला।"
-        : "";
-      const storageNote = passportStorageAvailable
-        ? ""
-        : currentLanguage === "en"
-          ? " Progress is only kept while this page stays open."
-          : " यह progress सिर्फ इस पेज के खुले रहने तक सेव होगी।";
-      passportStatus.textContent = progress + bonus + storageNote;
-      passportBadge.hidden = completedCoreStations !== corePassportStations.length;
-      passportResetButton.hidden = passportVisited.size === 0;
-      updatePassportNotice();
-    }
-
-    function savePassport() {
-      if (!passportStorageAvailable) return;
-      try {
-        window.localStorage.setItem(passportStorageKey, [...passportVisited].join(","));
-      } catch (error) {
-        if (error instanceof DOMException && ["SecurityError", "QuotaExceededError"].includes(error.name)) {
-          passportStorageAvailable = false;
-        } else {
-          throw error;
-        }
-      }
-    }
-
-    function collectPassportStation(stationId) {
-      if (passportVisited.has(stationId)) {
-        passportNoticeState = "already";
-        updatePassport();
-        return;
-      }
-      passportVisited.add(stationId);
-      savePassport();
-      passportNoticeState = "added";
-      updatePassport();
-    }
-
-    function updateQuizResult() {
-      const scored = quizState === "scored";
-      quizQuestions.forEach((question) => {
-        question.querySelector("[data-quiz-explanation]").hidden = !scored;
-        question.querySelectorAll(".quiz-option").forEach((option) => {
-          const input = option.querySelector("input");
-          option.classList.toggle("is-correct", scored && input.value === question.dataset.correct);
-          option.classList.toggle("is-incorrect", scored && input.checked && input.value !== question.dataset.correct);
-        });
-      });
-      quizSubmitButton.hidden = scored;
-      quizResetButton.hidden = !scored;
-
-      if (quizState === "incomplete") {
-        quizStatus.textContent = currentLanguage === "en"
-          ? "Please answer all three questions first."
-          : "पहले तीनों सवालों के जवाब दें।";
-      } else if (scored) {
-        quizStatus.textContent = currentLanguage === "en"
-          ? `You scored ${quizScore}/3. ${quizScore === 3 ? "Excellent — keep exploring!" : "Keep exploring the demos and expert sessions to learn more."}`
-          : `आपका स्कोर ${quizScore}/3 है। ${quizScore === 3 ? "बहुत बढ़िया — आगे भी सीखते रहें!" : "और जानने के लिए demos और expert sessions देखें।"}`;
-      } else {
-        quizStatus.textContent = "";
-      }
-    }
-
     function updateWhatsAppLinks() {
       const siteUrl = "https://mnmichalkaranji.in/";
       const eventMessage = currentLanguage === "en"
         ? `Join Swasthya se Samruddhi 2026, the Health & Wellness Expo! December 17–19 at Mahesh Bhavan, Ichalkaranji. Free entry. Details: ${siteUrl}`
         : `स्वास्थ्य से समृद्धि 2026 Health & Wellness Expo में आइए! 17–19 दिसंबर, महेश भवन, इचलकरंजी। प्रवेश निःशुल्क। पूरी जानकारी: ${siteUrl}`;
-      const badgeMessage = currentLanguage === "en"
-        ? `I completed the Health Explorer Passport at Swasthya se Samruddhi 2026! Join me: ${siteUrl}`
-        : `मैंने स्वास्थ्य से समृद्धि 2026 में Health Explorer Passport पूरा किया! आप भी आइए: ${siteUrl}`;
       eventShareLink.href = `https://wa.me/?text=${encodeURIComponent(eventMessage)}`;
-      passportBadgeShare.href = `https://wa.me/?text=${encodeURIComponent(badgeMessage)}`;
     }
 
     function setLanguage(language) {
@@ -1235,8 +953,6 @@
         ? "Swasthya se Samruddhi 2026 | Health & Wellness Expo"
         : "स्वास्थ्य से समृद्धि 2026 | HEALTH & WELLNESS EXPO";
       filterSearchResults();
-      updatePassport();
-      updateQuizResult();
       updateWhatsAppLinks();
       updateCountdown();
     }
@@ -1249,41 +965,6 @@
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
       filterSearchResults();
-    });
-
-    passportButtons.forEach((button) => {
-      button.addEventListener("click", () => collectPassportStation(button.dataset.passportStation));
-    });
-
-    passportResetButton.addEventListener("click", () => {
-      passportVisited.clear();
-      savePassport();
-      passportNoticeState = "reset";
-      updatePassport();
-    });
-
-    quizForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const unansweredQuestion = quizQuestions.find((question) => !question.querySelector("input:checked"));
-      if (unansweredQuestion) {
-        quizState = "incomplete";
-        updateQuizResult();
-        unansweredQuestion.querySelector("input").focus();
-        return;
-      }
-
-      quizScore = quizQuestions.filter((question) => {
-        return question.querySelector("input:checked").value === question.dataset.correct;
-      }).length;
-      quizState = "scored";
-      updateQuizResult();
-    });
-
-    quizResetButton.addEventListener("click", () => {
-      quizForm.reset();
-      quizState = "";
-      quizScore = 0;
-      updateQuizResult();
     });
 
     const countdownTimer = document.getElementById("countdownTimer");
@@ -1322,22 +1003,6 @@
     updateCountdown();
     if (Date.now() < expoStart) countdownInterval = window.setInterval(updateCountdown, second);
     setLanguage("hi");
-
-    const scannedPassportStation = new URLSearchParams(window.location.search).get("passport");
-    if (scannedPassportStation) {
-      if (passportStationIds.has(scannedPassportStation)) {
-        collectPassportStation(scannedPassportStation);
-      } else {
-        passportNoticeState = "invalid";
-        updatePassportNotice();
-      }
-      if (window.location.protocol === "https:" || window.location.protocol === "http:") {
-        const cleanUrl = new URL(window.location.href);
-        cleanUrl.searchParams.delete("passport");
-        window.history.replaceState({}, "", cleanUrl);
-      }
-      document.getElementById("health-passport").scrollIntoView({ block: "start" });
-    }
   </script>
 </body>
 </html>
