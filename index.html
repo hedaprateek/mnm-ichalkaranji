@@ -79,6 +79,7 @@
       border-radius: 999px;
       color: var(--green);
     }
+    .nav .schedule-link { display: none; }
     .nav .download-link {
       display: inline-flex;
       align-items: center;
@@ -88,6 +89,21 @@
       color: #fff;
       white-space: nowrap;
     }
+    .nav .language-toggle {
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--green-dark);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav .language-toggle:hover { border-color: var(--green); }
+    .nav .language-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     .download-link svg { width: 15px; height: 15px; flex: none; }
     .nav .download-link:hover { background: var(--green); color: #fff; }
 
@@ -299,6 +315,21 @@
     }
     .experience-card h3 { margin: 17px 0 9px; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.35; }
     .experience-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .daily-schedule { margin-top: 40px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #f0f2e4; }
+    .daily-schedule-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .daily-schedule-heading .section-kicker { margin-bottom: 6px; }
+    .daily-schedule-heading h3 { margin: 0; font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); font-weight: 600; line-height: 1.25; }
+    .daily-schedule-heading > p:last-child { max-width: 370px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .activity-card { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 16px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    .activity-time { display: grid; min-height: 88px; align-content: center; justify-items: center; gap: 3px; border-radius: 12px; background: #fff3d8; color: var(--green-dark); text-align: center; }
+    .activity-time strong { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1; }
+    .activity-time small { font-size: 11px; font-weight: 800; }
+    .activity-copy { min-width: 0; }
+    .activity-copy .section-kicker { margin-bottom: 4px; }
+    .activity-copy h4 { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.3; }
+    .activity-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .activity-copy .activity-venue { margin-top: 5px; color: var(--green-dark); font-weight: 750; }
     .search-empty[hidden] { display: none; }
     .note {
       display: flex;
@@ -419,6 +450,7 @@
       .nav { gap: 14px; }
       .nav a { font-size: 12px; }
       .nav a:not(.nav-cta) { display: none; }
+      .nav .schedule-link { display: inline-flex; }
       .nav .nav-cta { padding: 9px 13px; }
       .nav .download-link { gap: 5px; padding: 9px 11px; }
       .hero { padding-block: 42px 36px; }
@@ -433,6 +465,12 @@
       .section { padding-block: 56px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
+      .daily-schedule { margin-top: 30px; padding: 17px; }
+      .daily-schedule-heading { align-items: start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+      .activity-grid { grid-template-columns: 1fr; }
+      .activity-card { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 13px; }
+      .activity-time { min-height: 72px; }
+      .activity-time strong { font-size: 22px; }
       .experience-card { min-height: 180px; grid-template-columns: 96px 1fr; padding: 0; }
       .experience-image { width: 96px; min-height: 180px; }
       .experience-card-body { padding: 17px 16px; }
@@ -475,6 +513,9 @@
       .brand-mark img { width: 34px; height: 34px; }
       .nav { width: 100%; justify-content: flex-end; }
       .nav .download-link { padding: 8px 10px; }
+      .nav .language-toggle { min-height: 36px; padding: 8px 10px; }
+      .nav .schedule-link { padding: 8px 10px; }
+      .activity-card { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 11px; }
       .countdown-bar { padding: 16px; }
       .countdown-unit { padding-inline: 3px; }
     }
@@ -512,19 +553,21 @@
 </head>
 <body>
   <header class="site-header wrap">
-    <a class="brand" href="#home" aria-label="स्वास्थ्य से समृद्धि मुख्य पृष्ठ">
+    <a class="brand" href="#home" aria-label="स्वास्थ्य से समृद्धि मुख्य पृष्ठ" data-en-aria-label="Swasthya se Samruddhi homepage">
       <span class="brand-mark" aria-hidden="true">
         <img src="assets/event-emblem.jpg" alt="">
       </span>
       <span>स्वास्थ्य से समृद्धि <small>2026</small></span>
     </a>
-    <nav class="nav" aria-label="मुख्य नेविगेशन">
-      <a href="#experiences">एक्सपो अनुभव</a>
-      <a href="#doctor-sessions">डॉक्टर सत्र</a>
-      <a href="#partners">हमारे सहयोगी</a>
-      <a class="nav-cta download-link" href="assets/swasthya-se-samruddhi-itinerary.pdf" download aria-label="तीन दिनों का कार्यक्रम PDF डाउनलोड करें">
+    <nav class="nav" aria-label="मुख्य नेविगेशन" data-en-aria-label="Main navigation">
+      <a href="#experiences" data-en="Expo Experiences">एक्सपो अनुभव</a>
+      <a href="#doctor-sessions" data-en="Doctor Sessions">डॉक्टर सत्र</a>
+      <a href="#partners" data-en="Our Partners">हमारे सहयोगी</a>
+      <a class="nav-cta schedule-link" href="#daily-schedule" data-en="Daily Sessions">दैनिक सत्र</a>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English">English</button>
+      <a class="nav-cta download-link" href="assets/swasthya-se-samruddhi-itinerary.pdf" download aria-label="तीन दिनों का कार्यक्रम PDF डाउनलोड करें" data-en-aria-label="Download the three-day itinerary PDF">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        PDF डाउनलोड
+        <span data-en="Download PDF">PDF डाउनलोड</span>
       </a>
     </nav>
   </header>
@@ -532,51 +575,51 @@
   <main id="home">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">HEALTH &amp; WELLNESS EXPO · इचलकरंजी</p>
+        <p class="eyebrow" data-en="HEALTH &amp; WELLNESS EXPO · Ichalkaranji">HEALTH &amp; WELLNESS EXPO · इचलकरंजी</p>
         <h1 id="hero-title">स्वास्थ्य से <em>समृद्धि</em></h1>
-        <p class="hero-description">सिर्फ देखने नहीं... अनुभव करने आइए! तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम! डॉक्टरों से बातचीत, health demos और नए wellness experiences के लिए अपने परिवार और दोस्तों के साथ आइए।</p>
+        <p class="hero-description" data-en="Don't just see it... experience it! Three days of health, discovery and new experiences. Join your family and friends for conversations with doctors, health demos and wellness experiences.">सिर्फ देखने नहीं... अनुभव करने आइए! तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम! डॉक्टरों से बातचीत, health demos और नए wellness experiences के लिए अपने परिवार और दोस्तों के साथ आइए।</p>
         <div class="actions">
           <a class="button" href="#doctor-sessions">
-            डॉक्टर सत्र देखें
+            <span data-en="View Doctor Sessions">डॉक्टर सत्र देखें</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="button secondary" href="#experiences">सभी अनुभव देखें</a>
+          <a class="button secondary" href="#experiences" data-en="Explore All Experiences">सभी अनुभव देखें</a>
         </div>
       </div>
     </section>
 
-    <div class="quick-facts wrap" aria-label="कार्यक्रम की जानकारी">
+    <div class="quick-facts wrap" aria-label="कार्यक्रम की जानकारी" data-en-aria-label="Event information">
       <div class="fact">
         <span class="fact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v5m8-5v5M4 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </span>
-        <span><small>तारीख</small><strong>17–19 दिसंबर 2026</strong></span>
+        <span><small data-en="Dates">तारीख</small><strong data-en="December 17–19, 2026">17–19 दिसंबर 2026</strong></span>
       </div>
       <div class="fact">
         <span class="fact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
         </span>
-        <span><small>स्थान</small><strong>महेश भवन, इचलकरंजी</strong></span>
+        <span><small data-en="Venue">स्थान</small><strong data-en="Mahesh Bhavan, Ichalkaranji">महेश भवन, इचलकरंजी</strong></span>
       </div>
       <div class="fact">
         <span class="fact-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </span>
-        <span><small>प्रवेश</small><strong>सभी के लिए निःशुल्क · OPEN FOR ALL</strong></span>
+        <span><small data-en="Admission">प्रवेश</small><strong data-en="Free for everyone · OPEN FOR ALL">सभी के लिए निःशुल्क · OPEN FOR ALL</strong></span>
       </div>
     </div>
 
     <section class="countdown-bar wrap" aria-labelledby="countdown-title">
       <div class="countdown-copy">
-        <p class="section-kicker">17 दिसंबर तक COUNTDOWN</p>
-        <h2 id="countdown-title">एक्सपो शुरू होने में</h2>
-        <p>17 दिसंबर 2026 · दोपहर 1:00 बजे</p>
+        <p class="section-kicker" data-en="COUNTDOWN TO DECEMBER 17">17 दिसंबर तक COUNTDOWN</p>
+        <h2 id="countdown-title" data-en="The expo begins in">एक्सपो शुरू होने में</h2>
+        <p data-en="December 17, 2026 · 1:00 PM">17 दिसंबर 2026 · दोपहर 1:00 बजे</p>
       </div>
       <div class="countdown-grid" id="countdownTimer" role="timer" aria-live="off">
-        <div class="countdown-unit"><strong id="countdownDays">--</strong><small>दिन</small></div>
-        <div class="countdown-unit"><strong id="countdownHours">--</strong><small>घंटे</small></div>
-        <div class="countdown-unit"><strong id="countdownMinutes">--</strong><small>मिनट</small></div>
-        <div class="countdown-unit"><strong id="countdownSeconds">--</strong><small>सेकंड</small></div>
+        <div class="countdown-unit"><strong id="countdownDays">--</strong><small data-en="days">दिन</small></div>
+        <div class="countdown-unit"><strong id="countdownHours">--</strong><small data-en="hours">घंटे</small></div>
+        <div class="countdown-unit"><strong id="countdownMinutes">--</strong><small data-en="minutes">मिनट</small></div>
+        <div class="countdown-unit"><strong id="countdownSeconds">--</strong><small data-en="seconds">सेकंड</small></div>
       </div>
       <p class="countdown-status" id="countdownStatus" role="status" aria-live="polite"></p>
     </section>
@@ -584,148 +627,183 @@
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
       <div class="section-heading">
         <div>
-          <p class="section-kicker">स्वास्थ्य, नई खोज और नए अनुभव</p>
-          <h2 id="experiences-title">Health की Latest चीज़ें<br>देखें और अनुभव करें!</h2>
+          <p class="section-kicker" data-en="Health, Discovery &amp; New Experiences">स्वास्थ्य, नई खोज और नए अनुभव</p>
+          <h2 id="experiences-title"><span data-en="Discover the Latest in Health">Health की Latest चीज़ें</span><br><span data-en="See It. Experience It!">देखें और अनुभव करें!</span></h2>
         </div>
-        <p class="section-intro">पौष्टिक आहार | मिलेट प्रोडक्ट्स | हेल्दी ड्रिंक्स | नेचुरल वेलनेस और बहुत कुछ...</p>
+        <p class="section-intro" data-en="Nutritious food | Millet products | Healthy drinks | Natural wellness and much more...">पौष्टिक आहार | मिलेट प्रोडक्ट्स | हेल्दी ड्रिंक्स | नेचुरल वेलनेस और बहुत कुछ...</p>
       </div>
       <div class="experience-grid" data-search-group>
         <article class="experience-card" data-search="healthy food wellness counter food healthy diet millets millet products health drinks nutrition">
-          <img class="experience-image" src="assets/healthy-foods.jpg" alt="पौष्टिक आहार और हेल्दी ड्रिंक्स" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/healthy-foods.jpg" alt="पौष्टिक आहार और हेल्दी ड्रिंक्स" data-en-alt="Nutritious food and healthy drinks" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">01</span>
-            <h3>हेल्दी फूड एवं वेलनेस काउंटर</h3>
-            <p>पौष्टिक आहार, मिलेट प्रोडक्ट्स, हेल्दी ड्रिंक्स और नेचुरल वेलनेस के नए विकल्प।</p>
+            <h3 data-en="Healthy Food &amp; Wellness Counters">हेल्दी फूड एवं वेलनेस काउंटर</h3>
+            <p data-en="Discover nutritious food, millet products, healthy drinks and natural wellness options.">पौष्टिक आहार, मिलेट प्रोडक्ट्स, हेल्दी ड्रिंक्स और नेचुरल वेलनेस के नए विकल्प।</p>
           </div>
         </article>
         <article class="experience-card" data-search="ayurveda ayurvedic therapies therapy traditional wellness">
-          <img class="experience-image" src="assets/ayurveda-therapy.jpg" alt="आयुर्वेदिक थेरेपी और वेलनेस सामग्री" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/ayurveda-therapy.jpg" alt="आयुर्वेदिक थेरेपी और वेलनेस सामग्री" data-en-alt="Ayurvedic therapies and wellness products" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">02</span>
-            <h3>Ayurveda स्टूडियो</h3>
-            <p>8–9 पारंपरिक थैरेपी का प्रत्यक्ष अनुभव।</p>
+            <h3 data-en="Ayurveda Studio">Ayurveda स्टूडियो</h3>
+            <p data-en="Experience 8–9 traditional therapies.">8–9 पारंपरिक थैरेपी का प्रत्यक्ष अनुभव।</p>
           </div>
         </article>
         <article class="experience-card" data-search="physiotherapy physio physical therapy body score">
-          <img class="experience-image" src="assets/physiotherapy.jpg" alt="फिजियोथेरेपी और Body Score" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/physiotherapy.jpg" alt="फिजियोथेरेपी और Body Score" data-en-alt="Physiotherapy and body score assessment" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">03</span>
-            <h3>फिजियोथेरेपी स्टूडियो</h3>
-            <p>जानिए अपने शरीर का Body Score।</p>
+            <h3 data-en="Physiotherapy Studio">फिजियोथेरेपी स्टूडियो</h3>
+            <p data-en="Find out your body score.">जानिए अपने शरीर का Body Score।</p>
           </div>
         </article>
         <article class="experience-card" data-search="cpr first aid emergency resuscitation training">
-          <img class="experience-image" src="assets/cpr-training.jpg" alt="CPR का लाइव प्रशिक्षण प्रदर्शन" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/cpr-training.jpg" alt="CPR का लाइव प्रशिक्षण प्रदर्शन" data-en-alt="Live CPR training demonstration" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">04</span>
-            <h3>Live CPR Demonstration</h3>
-            <p>रोज़ शाम 4, 5, 6, 7 और 8 बजे · पाँच शो · सीखिए एक जीवनरक्षक कौशल।</p>
+            <h3 data-en="Live CPR Demonstrations">Live CPR Demonstration</h3>
+            <p data-en="Every day at 4, 5, 6, 7 and 8 PM · Five demonstrations · Learn a lifesaving skill.">रोज़ शाम 4, 5, 6, 7 और 8 बजे · पाँच शो · सीखिए एक जीवनरक्षक कौशल।</p>
           </div>
         </article>
         <article class="experience-card" data-search="fitness gym challenge exercise physc gym physcgym">
-          <img class="experience-image" src="assets/fitness-challenge.jpg" alt="फिटनेस चैलेंज में भाग लेते प्रतिभागी" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/fitness-challenge.jpg" alt="फिटनेस चैलेंज में भाग लेते प्रतिभागी" data-en-alt="Participants taking part in a fitness challenge" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">05</span>
-            <h3>लाइव हेल्थ चैलेंज ज़ोन</h3>
-            <p>अपनी फिटनेस को परखें और चुनौतियों में भाग लें।</p>
+            <h3 data-en="Live Health Challenge Zone">लाइव हेल्थ चैलेंज ज़ोन</h3>
+            <p data-en="Test your fitness and take on the challenges.">अपनी फिटनेस को परखें और चुनौतियों में भाग लें।</p>
           </div>
         </article>
         <article class="experience-card" data-search="yoga wellness meditation disease specific">
-          <img class="experience-image" src="assets/yoga-session.jpg" alt="योग सत्र में ध्यान करती प्रतिभागी" loading="lazy" decoding="async">
+          <img class="experience-image" src="assets/yoga-session.jpg" alt="योग सत्र में ध्यान करती प्रतिभागी" data-en-alt="Participant in a yoga session" loading="lazy" decoding="async">
           <div class="experience-card-body">
             <span class="card-number" aria-hidden="true">06</span>
-            <h3>रोग अनुसार योग</h3>
-            <p>18–19 दिसंबर · सुबह 7–8 बजे · महेश भवन का Upper Hall। विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
+            <h3 data-en="Yoga for Better Health">रोग अनुसार योग</h3>
+            <p data-en="December 18–19 · 7–8 AM · Upper Hall, Mahesh Bhavan. Special yoga sessions for different health needs.">18–19 दिसंबर · सुबह 7–8 बजे · महेश भवन का Upper Hall। विभिन्न स्वास्थ्य समस्याओं के लिए विशेष योग सत्र।</p>
           </div>
         </article>
-        <p class="search-empty" data-search-empty hidden>इस खोज से कोई अनुभव नहीं मिला।</p>
+        <p class="search-empty" data-search-empty data-en="No experiences matched your search." hidden>इस खोज से कोई अनुभव नहीं मिला।</p>
       </div>
+
+      <section class="daily-schedule" id="daily-schedule" aria-labelledby="daily-schedule-title">
+        <div class="daily-schedule-heading">
+          <div>
+            <p class="section-kicker" data-en="FIXED SCHEDULE">तय समय के सत्र</p>
+            <h3 id="daily-schedule-title" data-en="Daily Sessions &amp; Timings">हर दिन के सत्र और समय</h3>
+          </div>
+          <p data-en="Make time for these scheduled sessions during the expo.">एक्सपो के दौरान इन खास सत्रों के लिए समय ज़रूर निकालें।</p>
+        </div>
+        <div class="activity-grid" data-search-group>
+          <article class="activity-card" data-search="yoga yoga sessions wellness 7 8 am morning upper hall mahesh bhavan">
+            <div class="activity-time" aria-label="सुबह 7 से 8 बजे" data-en-aria-label="7 to 8 AM">
+              <strong>7–8</strong><small>AM</small>
+            </div>
+            <div class="activity-copy">
+              <p class="section-kicker" data-en="DECEMBER 18–19">18–19 दिसंबर</p>
+              <h4 data-en="Yoga Sessions">योग सत्र</h4>
+              <p data-en="Disease-specific yoga and wellness sessions.">रोग अनुसार योग और wellness sessions।</p>
+              <p class="activity-venue" data-en="Upper Hall · Mahesh Bhavan">Upper Hall · महेश भवन</p>
+            </div>
+          </article>
+          <article class="activity-card" data-search="cpr demonstrations daily 4 5 6 7 8 pm evening first aid training">
+            <div class="activity-time" aria-label="शाम 4 से 8 बजे" data-en-aria-label="4 to 8 PM">
+              <strong>4–8</strong><small>PM</small>
+            </div>
+            <div class="activity-copy">
+              <p class="section-kicker" data-en="EVERY DAY">हर दिन</p>
+              <h4 data-en="Live CPR Demonstrations">Live CPR Demonstrations</h4>
+              <p data-en="Five demonstrations every day, one each at 4, 5, 6, 7 and 8 PM.">हर दिन पाँच डेमो — शाम 4, 5, 6, 7 और 8 बजे, हर घंटे एक।</p>
+              <p class="activity-venue" data-en="Learn a lifesaving skill">सीखें एक जीवनरक्षक कौशल</p>
+            </div>
+          </article>
+          <p class="search-empty" data-search-empty data-en="No scheduled sessions matched your search." hidden>इस खोज से कोई तय सत्र नहीं मिला।</p>
+        </div>
+      </section>
     </section>
 
     <section class="section" id="doctor-sessions" aria-labelledby="sessions-title">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">5 विशेषज्ञ · 5 महत्वपूर्ण विषय · 3 दिन</p>
-            <h2 id="sessions-title">विशेषज्ञ डॉक्टरों से संवाद</h2>
+            <p class="section-kicker" data-en="5 Experts · 5 Important Topics · 3 Days">5 विशेषज्ञ · 5 महत्वपूर्ण विषय · 3 दिन</p>
+            <h2 id="sessions-title" data-en="Meet the Expert Doctors">विशेषज्ञ डॉक्टरों से संवाद</h2>
           </div>
-          <p class="section-intro">तीन दिनों में अलग-अलग health topics पर विशेषज्ञ डॉक्टरों से सीधे संवाद करें।</p>
+          <p class="section-intro" data-en="Meet expert doctors and discuss a range of health topics across three days.">तीन दिनों में अलग-अलग health topics पर विशेषज्ञ डॉक्टरों से सीधे संवाद करें।</p>
         </div>
         <div class="session-grid" data-search-group>
           <article class="session-card" data-search="heart cardiac cardiology cardiovascular heart attack">
-            <img class="session-photo" src="assets/doctor-mahadev-dixit.jpg" alt="डॉ. महादेव डी. दीक्षित" loading="lazy" decoding="async">
+            <img class="session-photo" src="assets/doctor-mahadev-dixit.jpg" alt="डॉ. महादेव डी. दीक्षित" data-en-alt="Dr. Mahadev D. Dixit" loading="lazy" decoding="async">
             <div class="session-person">
               <h3>Dr. Mahadev D. Dixit</h3>
               <p class="session-city">Belagavi</p>
             </div>
             <div class="session-details">
-              <p class="session-topic">हृदय स्वास्थ्य (Cardiac)</p>
-              <p class="session-summary">दिल की सुनिए, इससे पहले कि दिल कुछ कहे! हार्ट अटैक के संकेत और दिल व धमनियों की सेहत।</p>
+              <p class="session-topic" data-en="Heart Health (Cardiac)">हृदय स्वास्थ्य (Cardiac)</p>
+              <p class="session-summary" data-en="Listen to your heart before it speaks: warning signs of a heart attack and how to care for your heart and arteries.">दिल की सुनिए, इससे पहले कि दिल कुछ कहे! हार्ट अटैक के संकेत और दिल व धमनियों की सेहत।</p>
             </div>
-            <div class="session-time"><span>17 दिसंबर · गुरुवार</span><strong>5:00</strong><small>शाम</small></div>
+            <div class="session-time"><span data-en="Dec 17 · Thursday">17 दिसंबर · गुरुवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
           </article>
           <article class="session-card" data-search="women woman's womens women health female health">
-            <img class="session-photo" src="assets/doctor-pooja-toshniwal.jpg" alt="डॉ. पूजा तोष्णीवाल" loading="lazy" decoding="async">
+            <img class="session-photo" src="assets/doctor-pooja-toshniwal.jpg" alt="डॉ. पूजा तोष्णीवाल" data-en-alt="Dr. Pooja Toshniwal" loading="lazy" decoding="async">
             <div class="session-person">
               <h3>Dr. Pooja Toshniwal</h3>
               <p class="session-city">Nanded</p>
             </div>
             <div class="session-details">
-              <p class="session-topic">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
-              <p class="session-summary"><strong>HER HEALTH, HER VOICE.</strong> महिलाओं और युवतियों के स्वास्थ्य पर खुली बातचीत।</p>
+              <p class="session-topic" data-en="A Special Session for Women &amp; Young Women">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
+              <p class="session-summary"><strong>HER HEALTH, HER VOICE.</strong> <span data-en="An open conversation about the health of women and young women.">महिलाओं और युवतियों के स्वास्थ्य पर खुली बातचीत।</span></p>
             </div>
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small>सुबह</small></div>
+            <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small data-en="AM">सुबह</small></div>
           </article>
           <article class="session-card" data-search="lungs lung respiratory breathing pulmonary">
-            <img class="session-photo" src="assets/doctor-bharat-toshniwal.jpg" alt="डॉ. भारत अनिल तोष्णीवाल" loading="lazy" decoding="async">
+            <img class="session-photo" src="assets/doctor-bharat-toshniwal.jpg" alt="डॉ. भारत अनिल तोष्णीवाल" data-en-alt="Dr. Bharat Anil Toshniwal" loading="lazy" decoding="async">
             <div class="session-person">
               <h3>Dr. Bharat Anil Toshniwal</h3>
               <p class="session-city">Nanded</p>
             </div>
             <div class="session-details">
-              <p class="session-topic">फेफड़ों की सेहत (Lung)</p>
-              <p class="session-summary">सांसों का हिसाब — क्या आपके फेफड़े आपकी उम्र जितने स्वस्थ हैं?</p>
+              <p class="session-topic" data-en="Lung Health">फेफड़ों की सेहत (Lung)</p>
+              <p class="session-summary" data-en="A closer look at your breathing — are your lungs as healthy as your age suggests?">सांसों का हिसाब — क्या आपके फेफड़े आपकी उम्र जितने स्वस्थ हैं?</p>
             </div>
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small>दोपहर</small></div>
+            <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small data-en="PM">दोपहर</small></div>
           </article>
           <article class="session-card" data-search="stomach digestion digestive gut gastrointestinal acidity">
-            <img class="session-photo" src="assets/doctor-shankar-zanwar.jpg" alt="डॉ. शंकर झंवर" loading="lazy" decoding="async">
+            <img class="session-photo" src="assets/doctor-shankar-zanwar.jpg" alt="डॉ. शंकर झंवर" data-en-alt="Dr. Shankar Zanwar" loading="lazy" decoding="async">
             <div class="session-person">
               <h3>Dr. Shankar Zanwar</h3>
               <p class="session-city">Mumbai</p>
             </div>
             <div class="session-details">
-              <p class="session-topic">पेट की बात (Gastrointestinal)</p>
-              <p class="session-summary">Acidity, Digestion और Gut Health की अनसुनी बातें।</p>
+              <p class="session-topic" data-en="Gut Health (Gastrointestinal)">पेट की बात (Gastrointestinal)</p>
+              <p class="session-summary" data-en="What you may not know about acidity, digestion and gut health.">Acidity, Digestion और Gut Health की अनसुनी बातें।</p>
             </div>
-            <div class="session-time"><span>18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small>शाम</small></div>
+            <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
           </article>
           <article class="session-card" data-search="cancer oncology screening early detection awareness">
-            <img class="session-photo" src="assets/doctor-hrishi-marda.jpg" alt="डॉ. ऋषि मर्दा" loading="lazy" decoding="async">
+            <img class="session-photo" src="assets/doctor-hrishi-marda.jpg" alt="डॉ. ऋषि मर्दा" data-en-alt="Dr. Hrishi Marda" loading="lazy" decoding="async">
             <div class="session-person">
               <h3>Dr. Hrishi Marda</h3>
               <p class="session-city">Pune</p>
             </div>
             <div class="session-details">
-              <p class="session-topic">कैंसर जागरूकता (Cancer)</p>
-              <p class="session-summary"><strong>Cancer: डर नहीं, जागरूकता ज़रूरी है!</strong> Warning Signs, Screening और Early Detection.</p>
+              <p class="session-topic" data-en="Cancer Awareness">कैंसर जागरूकता (Cancer)</p>
+              <p class="session-summary"><strong data-en="Cancer: Awareness, Not Fear!">Cancer: डर नहीं, जागरूकता ज़रूरी है!</strong> <span data-en="Warning signs, screening and early detection.">Warning Signs, Screening और Early Detection.</span></p>
             </div>
-            <div class="session-time"><span>19 दिसंबर · शनिवार</span><strong>5:00</strong><small>शाम</small></div>
+            <div class="session-time"><span data-en="Dec 19 · Saturday">19 दिसंबर · शनिवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
           </article>
-          <p class="search-empty" data-search-empty hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
+          <p class="search-empty" data-search-empty data-en="No doctor sessions matched your search." hidden>इस खोज से कोई डॉक्टर सत्र नहीं मिला।</p>
         </div>
-        <p class="schedule-note"><strong>समय की जानकारी:</strong> एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें। रोज़ शाम 4:00 से 8:00 बजे तक हर घंटे CPR demonstration होगा।</p>
+        <p class="schedule-note"><strong data-en="Schedule note:">समय की जानकारी:</strong> <span data-en="Expo activities start at 1:00 PM. Dr. Pooja Toshniwal's session on December 18 is at 11:30 AM; please confirm early entry with the organizers. CPR demonstrations run hourly from 4:00 to 8:00 PM every day.">एक्सपो गतिविधियाँ दोपहर 1:00 बजे से शुरू होंगी। डॉ. पूजा तोष्णीवाल का सत्र 18 दिसंबर को सुबह 11:30 बजे है। इस सत्र के लिए पहले प्रवेश के बारे में आयोजकों से पुष्टि कर लें। रोज़ शाम 4:00 से 8:00 बजे तक हर घंटे CPR demonstration होगा।</span></p>
       </div>
     </section>
 
     <section class="partners-section" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
-        <p class="section-kicker">हमारे आयोजन सहयोगी</p>
-        <h2 id="partners-title">साथ मिलकर, बेहतर स्वास्थ्य की ओर</h2>
-        <p class="partners-intro">स्वास्थ्य से समृद्धि 2026 को संभव बनाने वाले हमारे सहयोगी।</p>
+        <p class="section-kicker" data-en="OUR EVENT PARTNERS">हमारे आयोजन सहयोगी</p>
+        <h2 id="partners-title" data-en="Together for Better Health">साथ मिलकर, बेहतर स्वास्थ्य की ओर</h2>
+        <p class="partners-intro" data-en="The partners who make Swasthya se Samruddhi 2026 possible.">स्वास्थ्य से समृद्धि 2026 को संभव बनाने वाले हमारे सहयोगी।</p>
         <div class="partner-grid" data-search-group>
           <article class="partner-card" data-search="giriraj amit moh atta main supporter">
-            <span>मुख्य सहयोगी</span>
+            <span data-en="MAIN PARTNER">मुख्य सहयोगी</span>
             <div class="partner-logo-frame">
               <img src="assets/giriraj-logo.jpg" alt="Giriraj Amit Mohatta" loading="lazy" decoding="async">
             </div>
@@ -734,10 +812,10 @@
           <article class="partner-card" data-search="mane care hospital mch healthcare wellness partner">
             <span>WELLNESS PARTNER</span>
             <div class="partner-logo-frame">
-              <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" loading="lazy" decoding="async">
+              <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" data-en-alt="Mane Care Hospital logo" loading="lazy" decoding="async">
             </div>
             <strong>Mane Care Hospital</strong>
-            <small>MCH · स्वास्थ्य सेवा</small>
+            <small data-en="MCH · Healthcare">MCH · स्वास्थ्य सेवा</small>
           </article>
           <article class="partner-card" data-search="physc gym physcgym sangram chougule fitness challenge health challenge partner">
             <span>HEALTH CHALLENGE PARTNER</span>
@@ -748,16 +826,16 @@
             <small>By Sangram Chougule</small>
           </article>
           <article class="partner-card" data-search="shri mahesh navayuvak mandal organizer organiser event">
-            <span>आयोजक</span>
+            <span data-en="ORGANIZER">आयोजक</span>
             <div class="partner-logo-frame">
-              <img src="assets/mandal-emblem.jpg" alt="श्री महेश नवयुवक मंडल का चिह्न" loading="lazy" decoding="async">
+              <img src="assets/mandal-emblem.jpg" alt="श्री महेश नवयुवक मंडल का चिह्न" data-en-alt="Shri Mahesh Navayuvak Mandal emblem" loading="lazy" decoding="async">
             </div>
             <strong>Shri Mahesh Navayuvak Mandal</strong>
-            <small>इचलकरंजी</small>
+            <small data-en="Ichalkaranji">इचलकरंजी</small>
           </article>
-          <p class="search-empty" data-search-empty hidden>इस खोज से कोई सहयोगी नहीं मिला।</p>
+          <p class="search-empty" data-search-empty data-en="No partners matched your search." hidden>इस खोज से कोई सहयोगी नहीं मिला।</p>
         </div>
-        <p class="organizer-line">श्री महेश सेवा समिति के अंतर्गत प्रस्तुत।</p>
+        <p class="organizer-line" data-en="Presented under Shri Mahesh Seva Samiti.">श्री महेश सेवा समिति के अंतर्गत प्रस्तुत।</p>
       </div>
     </section>
 
@@ -765,18 +843,18 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">कुछ खास ढूँढ रहे हैं?</p>
-            <h2 id="search-title">अपना अनुभव खोजें</h2>
+            <p class="section-kicker" data-en="LOOKING FOR SOMETHING?">कुछ खास ढूँढ रहे हैं?</p>
+            <h2 id="search-title" data-en="Find Your Experience">अपना अनुभव खोजें</h2>
           </div>
-          <p class="section-intro">डॉक्टर, विषय, अनुभव या आयोजन सहयोगी खोजें।</p>
+          <p class="section-intro" data-en="Search for a doctor, topic, experience or event partner.">डॉक्टर, विषय, अनुभव या आयोजन सहयोगी खोजें।</p>
         </div>
         <form class="site-search" id="siteSearchForm" role="search">
-          <label for="siteSearch">खोजें</label>
+          <label for="siteSearch" data-en="Search">खोजें</label>
           <div class="search-field">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" autocomplete="off" aria-label="डॉक्टर, विषय, अनुभव या सहयोगी खोजें">
+            <input id="siteSearch" type="search" placeholder="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" data-en-placeholder="Search doctors, topics, experiences or partners" autocomplete="off" aria-label="डॉक्टर, विषय, अनुभव या सहयोगी खोजें" data-en-aria-label="Search doctors, topics, experiences or partners">
           </div>
-          <button class="search-submit" type="submit">खोजें</button>
+          <button class="search-submit" type="submit" data-en="Search">खोजें</button>
           <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -786,8 +864,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner wrap">
-      <p><strong>स्वास्थ्य से समृद्धि 2026</strong> · सभी अनुभव निःशुल्क · OPEN FOR ALL</p>
-      <a href="#home">ऊपर जाएँ ↑</a>
+      <p><strong>स्वास्थ्य से समृद्धि 2026</strong> · <span data-en="All experiences are free · OPEN FOR ALL">सभी अनुभव निःशुल्क · OPEN FOR ALL</span></p>
+      <a href="#home" data-en="Back to top ↑">ऊपर जाएँ ↑</a>
     </div>
   </footer>
   <div class="stunity-credit" id="stunityCredit"><span class="sc-dot"></span><span>Stunity Tech — by <b>Prateek</b></span></div>
@@ -795,14 +873,16 @@
     const searchInput = document.getElementById("siteSearch");
     const searchForm = document.getElementById("siteSearchForm");
     const searchStatus = document.getElementById("searchStatus");
+    const languageToggle = document.getElementById("languageToggle");
     const searchGroups = document.querySelectorAll("[data-search-group]");
+    let currentLanguage = "hi";
 
     const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
       let totalMatches = 0;
 
       searchGroups.forEach((group) => {
-        const cards = group.querySelectorAll(".experience-card, .session-card, .partner-card");
+        const cards = group.querySelectorAll(".experience-card, .activity-card, .session-card, .partner-card");
         let groupMatches = 0;
 
         cards.forEach((card) => {
@@ -819,10 +899,48 @@
 
       searchStatus.textContent = !query
         ? ""
-        : totalMatches
-          ? `${totalMatches} परिणाम मिले।`
-          : "कोई परिणाम नहीं मिला।";
+        : currentLanguage === "en"
+          ? totalMatches
+            ? `${totalMatches} results found.`
+            : "No results found."
+          : totalMatches
+            ? `${totalMatches} परिणाम मिले।`
+            : "कोई परिणाम नहीं मिला।";
     };
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-en]").forEach((element) => {
+        if (element.dataset.hi === undefined) element.dataset.hi = element.textContent;
+        element.textContent = language === "en" ? element.dataset.en : element.dataset.hi;
+      });
+
+      document.querySelectorAll("[data-en-placeholder]").forEach((element) => {
+        if (element.dataset.hiPlaceholder === undefined) element.dataset.hiPlaceholder = element.placeholder;
+        element.placeholder = language === "en" ? element.dataset.enPlaceholder : element.dataset.hiPlaceholder;
+      });
+
+      document.querySelectorAll("[data-en-aria-label]").forEach((element) => {
+        if (element.dataset.hiAriaLabel === undefined) element.dataset.hiAriaLabel = element.getAttribute("aria-label");
+        element.setAttribute("aria-label", language === "en" ? element.dataset.enAriaLabel : element.dataset.hiAriaLabel);
+      });
+
+      document.querySelectorAll("[data-en-alt]").forEach((element) => {
+        if (element.dataset.hiAlt === undefined) element.dataset.hiAlt = element.alt;
+        element.alt = language === "en" ? element.dataset.enAlt : element.dataset.hiAlt;
+      });
+
+      languageToggle.textContent = language === "en" ? "हिन्दी" : "English";
+      languageToggle.setAttribute("aria-label", language === "en" ? "हिन्दी में बदलें" : "Switch language to English");
+      filterSearchResults();
+      updateCountdown();
+    }
+
+    languageToggle.addEventListener("click", () => {
+      setLanguage(currentLanguage === "hi" ? "en" : "hi");
+    });
 
     searchInput.addEventListener("input", filterSearchResults);
     searchForm.addEventListener("submit", (event) => {
@@ -846,9 +964,13 @@
 
       if (remaining <= 0) {
         countdownTimer.hidden = true;
-        countdownStatus.textContent = now <= expoEnd
-          ? "एक्सपो अभी जारी है!"
-          : "स्वास्थ्य से समृद्धि एक्सपो संपन्न हो चुका है।";
+        countdownStatus.textContent = currentLanguage === "en"
+          ? now <= expoEnd
+            ? "The expo is live now!"
+            : "Swasthya se Samruddhi has ended."
+          : now <= expoEnd
+            ? "एक्सपो अभी जारी है!"
+            : "स्वास्थ्य से समृद्धि एक्सपो संपन्न हो चुका है।";
         if (countdownInterval) window.clearInterval(countdownInterval);
         return;
       }
@@ -861,6 +983,7 @@
 
     updateCountdown();
     if (Date.now() < expoStart) countdownInterval = window.setInterval(updateCountdown, second);
+    setLanguage("hi");
   </script>
 </body>
 </html>
