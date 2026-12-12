@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf7ea">
-  <meta name="description" content="स्वास्थ्य से समृद्धि 2026: विशेषज्ञ डॉक्टरों से संवाद, Live CPR Demonstration, Health Challenge Zone और wellness experiences. 17–19 दिसंबर, महेश भवन, इचलकरंजी। सभी के लिए निःशुल्क।">
+  <meta name="description" content="Discover health, fitness and wellness at Swasthya se Samruddhi 2026. December 17–19 at Mahesh Bhavan, Ichalkaranji. Free entry.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="स्वास्थ्य से समृद्धि 2026 | HEALTH &amp; WELLNESS EXPO">
-  <meta property="og:description" content="विशेषज्ञ डॉक्टरों से संवाद, Live CPR Demonstration और wellness experiences. 17–19 दिसंबर 2026, इचलकरंजी। सभी के लिए निःशुल्क।">
-  <title>स्वास्थ्य से समृद्धि 2026 | HEALTH &amp; WELLNESS EXPO</title>
+  <meta property="og:title" content="Swasthya se Samruddhi 2026 | Health &amp; Wellness Expo">
+  <meta property="og:description" content="Discover health, fitness and wellness experiences, specialist doctor talks and live demonstrations. December 17–19, 2026, Ichalkaranji. Free entry.">
+  <title>Swasthya se Samruddhi 2026 | Health &amp; Wellness Expo</title>
   <style>
     :root {
       color-scheme: light;
@@ -38,111 +38,146 @@
     a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
     .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding-block: 22px;
+    .expo-hero { padding: 12px 0 20px; background: var(--green-dark); }
+    .expo-poster {
+      display: block;
+      width: min(680px, calc(100% - 24px));
+      height: auto;
+      margin-inline: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .24);
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 750;
-      letter-spacing: 0;
-    }
-    .brand-mark {
+    .hero-highlights {
       display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--lime);
-      color: var(--green-dark);
+      width: min(680px, calc(100% - 24px));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px auto 0;
     }
-    .brand-mark img { display: block; width: 38px; height: 38px; border-radius: 50%; object-fit: contain; }
-    .nav { display: flex; align-items: center; gap: 30px; }
-    .nav a {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav a:hover { color: var(--green); }
-    .nav .nav-cta {
-      padding: 11px 17px;
-      border: 1px solid var(--green);
-      border-radius: 999px;
-      color: var(--green);
-    }
-    .nav .schedule-link { display: none; }
-    .nav .download-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border-color: var(--green-dark);
-      background: var(--green-dark);
+    .hero-highlight {
+      padding: 9px 4px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .07);
       color: #fff;
-      white-space: nowrap;
+      text-align: center;
     }
-    .nav .language-toggle {
-      min-height: 40px;
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--white);
+    .hero-highlight strong { display: block; color: #ffdf87; font-size: 22px; line-height: 1.2; }
+    .hero-highlight span { font-size: 10px; letter-spacing: .07em; }
+    .hero-actions {
+      display: flex;
+      width: min(680px, calc(100% - 24px));
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 14px auto 0;
+    }
+    .hero-actions .button {
+      min-height: 42px;
+      padding-inline: 15px;
+      border-color: #fff;
+      background: #fff;
       color: var(--green-dark);
+    }
+    .hero-actions .button:hover { background: #f2cb72; }
+    .hero-actions .language-toggle {
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
       font: inherit;
       font-size: 12px;
       font-weight: 750;
       cursor: pointer;
       white-space: nowrap;
     }
-    .nav .language-toggle:hover { border-color: var(--green); }
-    .nav .language-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    .download-link svg { width: 15px; height: 15px; flex: none; }
-    .nav .download-link:hover { background: var(--green); color: #fff; }
-
-    .hero {
-      position: relative;
-      min-height: 0;
-      padding-block: 78px 64px;
-    }
-    .hero-copy { position: relative; z-index: 1; max-width: 780px; padding-block: 0; }
-    .eyebrow {
+    .hero-actions .language-toggle:focus-visible { outline: 2px solid #f2cb72; outline-offset: 3px; }
+    #whatsappShare { flex: 0 0 auto; white-space: nowrap; }
+    .hero-actions .download-link svg { width: 15px; height: 15px; flex: none; }
+    .expo-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 22px;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px max(16px, calc((100vw - 1120px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 247, .94);
+      backdrop-filter: blur(10px);
+      scrollbar-width: thin;
+    }
+    .expo-tabs a {
+      flex: none;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: #fff;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .expo-tabs a:hover { border-color: var(--green); background: var(--lime); }
+    .expo-tabs a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .overview-intro, .info-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 4px 14px rgba(18, 53, 27, .04);
+    }
+    .overview-intro { border-top: 4px solid var(--orange); }
+    .overview-intro h3 { margin: 0 0 7px; color: var(--green); font-size: 17px; }
+    .overview-intro p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .info-tags, .score-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .info-tag, .score-tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: #edf5e9;
       color: var(--green);
       font-size: 11px;
       font-weight: 750;
-      letter-spacing: .03em;
     }
-    .eyebrow::before { width: 24px; height: 1px; background: var(--orange); content: ""; }
-    h1 {
-      max-width: 780px;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(52px, 7.3vw, 91px);
-      font-weight: 400;
-      letter-spacing: -.055em;
-      line-height: 1.16;
-      letter-spacing: 0;
+    .explore-title { margin: 20px 0 10px; color: var(--green); font-size: 18px; }
+    .explore-grid, .score-grid, .yoga-grid, .visit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .explore-tile {
+      min-height: 112px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease;
     }
-    h1 em { color: var(--green); font-style: normal; font-weight: 700; }
-    .hero-description {
-      max-width: 560px;
-      margin: 24px 0 28px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.75;
+    .explore-tile:hover { transform: translateY(-2px); border-color: var(--green); }
+    .explore-tile span { display: block; color: var(--orange); font-size: 12px; font-weight: 800; }
+    .explore-tile strong { display: block; margin-top: 5px; color: var(--green); }
+    .explore-tile small { display: block; margin-top: 3px; color: var(--muted); }
+    .info-card h3 { margin: 0 0 7px; color: var(--green); font-size: 16px; }
+    .info-card p { margin: 6px 0; color: var(--muted); }
+    .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .score-group { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .score-group h3 { margin: 0; color: var(--green); font-size: 15px; }
+    .score-note { margin-top: 12px !important; font-size: 12px; }
+    .yoga-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .yoga-date { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .yoga-date strong { display: block; color: var(--green); }
+    .yoga-date span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .visit-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .visit-card small { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .visit-card h3 { margin: 4px 0 7px; color: var(--green); font-size: 16px; }
+    .visit-card p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    #overview, #exhibitors, #morning-yoga, #health-score, #plan-visit, #experiences, #doctor-sessions, #daily-schedule, #partners {
+      scroll-margin-top: 64px;
     }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .button {
       display: inline-flex;
       min-height: 48px;
@@ -163,28 +198,6 @@
     .button.secondary { background: transparent; color: var(--green); }
     .button.secondary:hover { background: #e9eee1; }
     .button svg { width: 16px; height: 16px; }
-    #whatsappShare { flex: 0 0 auto; white-space: nowrap; }
-
-    .quick-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-block: 1px solid var(--line);
-    }
-    .fact { display: flex; align-items: center; gap: 15px; padding: 22px 10px 22px 2px; }
-    .fact + .fact { padding-left: 32px; border-left: 1px solid var(--line); }
-    .fact-icon {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      flex: none;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--lime);
-      color: var(--green-dark);
-    }
-    .fact-icon svg { width: 19px; height: 19px; }
-    .fact small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
-    .fact strong { font-size: 14px; font-weight: 700; }
 
     .countdown-bar {
       display: grid;
@@ -215,6 +228,13 @@
     .countdown-unit small { color: #edf2e8; font-size: 10px; }
     .countdown-status { grid-column: 1 / -1; margin: 0; color: #f2cb72; font-size: 13px; font-weight: 700; }
     .countdown-status:empty { display: none; }
+    .landing-countdown {
+      width: min(680px, calc(100% - 24px));
+      margin: 14px auto 0;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .07);
+    }
 
     .site-search {
       display: grid;
@@ -447,18 +467,12 @@
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 560px); }
-      .site-header { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
-      .nav { gap: 14px; }
-      .nav a { font-size: 12px; }
-      .nav a:not(.nav-cta) { display: none; }
-      .nav .schedule-link { display: inline-flex; }
-      .nav .nav-cta { padding: 9px 13px; }
-      .nav .download-link { gap: 5px; padding: 9px 11px; }
-      .hero { padding-block: 42px 36px; }
-      h1 { max-width: 580px; font-size: clamp(46px, 12vw, 72px); }
-      .quick-facts { grid-template-columns: 1fr; }
-      .fact { padding: 17px 0; }
-      .fact + .fact { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+      .hero-highlights { gap: 6px; }
+      .hero-highlight strong { font-size: 20px; }
+      .hero-highlight span { font-size: 9px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .button { padding-inline: 13px; font-size: 12px; }
+      .expo-tabs { gap: 6px; padding-inline: 12px; }
       .countdown-bar { grid-template-columns: 1fr; padding: 19px; }
       .countdown-grid { gap: 6px; }
       .countdown-unit { flex: 1; min-width: 0; padding-inline: 5px; }
@@ -466,6 +480,7 @@
       .section { padding-block: 56px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
+      .score-grid, .yoga-grid, .visit-grid { grid-template-columns: 1fr; }
       .daily-schedule { margin-top: 30px; padding: 17px; }
       .daily-schedule-heading { align-items: start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
       .activity-grid { grid-template-columns: 1fr; }
@@ -508,14 +523,12 @@
       .footer-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
       .stunity-credit { max-width: calc(100% - 36px); gap: 7px; margin: 22px auto 24px; padding-inline: 8px; font-size: 9px; letter-spacing: .08em; }
     }
+    @media (min-width: 600px) {
+      .explore-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 390px) {
-      .brand { font-size: 11px; }
-      .brand-mark { width: 34px; height: 34px; }
-      .brand-mark img { width: 34px; height: 34px; }
-      .nav { width: 100%; justify-content: flex-end; }
-      .nav .download-link { padding: 8px 10px; }
-      .nav .language-toggle { min-height: 36px; padding: 8px 10px; }
-      .nav .schedule-link { padding: 8px 10px; }
+      .hero-actions .button, .hero-actions .language-toggle { min-height: 40px; padding-inline: 11px; }
+      .hero-actions .language-toggle { font-size: 11px; }
       .activity-card { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 11px; }
       .countdown-bar { padding: 16px; }
       .countdown-unit { padding-inline: 3px; }
@@ -527,8 +540,8 @@
     @media print {
       @page { margin-bottom: 24mm; }
       body { background: #fff; }
-      .nav, .actions, .countdown-bar, .search-section { display: none !important; }
-      .hero { min-height: 0; padding-block: 30px; }
+      .expo-tabs, .hero-actions, .countdown-bar, .search-section { display: none !important; }
+      .expo-hero { padding: 0; background: #fff; }
       .section { padding-block: 32px; }
       .stunity-credit, .stunity-credit[data-print-only] {
         display: flex !important;
@@ -553,68 +566,25 @@
   </style>
 </head>
 <body>
-  <header class="site-header wrap">
-    <a class="brand" href="#home" aria-label="स्वास्थ्य से समृद्धि मुख्य पृष्ठ" data-en-aria-label="Swasthya se Samruddhi homepage">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="assets/event-emblem.jpg" alt="">
-      </span>
-      <span>स्वास्थ्य से समृद्धि <small>2026</small></span>
-    </a>
-    <nav class="nav" aria-label="मुख्य नेविगेशन" data-en-aria-label="Main navigation">
-      <a href="#experiences" data-en="Expo Experiences">एक्सपो अनुभव</a>
-      <a href="#doctor-sessions" data-en="Doctor Sessions">डॉक्टर सत्र</a>
-      <a href="#partners" data-en="Our Partners">हमारे सहयोगी</a>
-      <a class="nav-cta schedule-link" href="#daily-schedule" data-en="Daily Sessions">दैनिक सत्र</a>
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English">English</button>
-      <a class="nav-cta download-link" href="assets/swasthya-se-samruddhi-itinerary.pdf" download aria-label="तीन दिनों का कार्यक्रम PDF डाउनलोड करें" data-en-aria-label="Download the three-day itinerary PDF">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-en="Download PDF">PDF डाउनलोड</span>
-      </a>
-    </nav>
-  </header>
-
-  <main id="home">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow" data-en="HEALTH &amp; WELLNESS EXPO · Ichalkaranji">HEALTH &amp; WELLNESS EXPO · इचलकरंजी</p>
-        <h1 id="hero-title">स्वास्थ्य से <em>समृद्धि</em></h1>
-        <p class="hero-description" data-en="Don't just see it... experience it! Three days of health, discovery and new experiences. Join your family and friends for conversations with doctors, health demos and wellness experiences.">सिर्फ देखने नहीं... अनुभव करने आइए! तीन दिन — स्वास्थ्य, नई खोज और नए अनुभवों के नाम! डॉक्टरों से बातचीत, health demos और नए wellness experiences के लिए अपने परिवार और दोस्तों के साथ आइए।</p>
-        <div class="actions">
-          <a class="button" href="#doctor-sessions">
-            <span data-en="View Doctor Sessions">डॉक्टर सत्र देखें</span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="button secondary" href="#experiences" data-en="Explore All Experiences">सभी अनुभव देखें</a>
-          <a class="button secondary" id="whatsappShare" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp पर एक्सपो शेयर करें" data-en-aria-label="Share the expo on WhatsApp">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m8.3 10.8 7.4-4.6M8.3 13.2l7.4 4.6" stroke="currentColor" stroke-width="1.7"/></svg>
-            <span data-en="Share on WhatsApp">WhatsApp पर शेयर करें</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="quick-facts wrap" aria-label="कार्यक्रम की जानकारी" data-en-aria-label="Event information">
-      <div class="fact">
-        <span class="fact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v5m8-5v5M4 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </span>
-        <span><small data-en="Dates">तारीख</small><strong data-en="December 17–19, 2026">17–19 दिसंबर 2026</strong></span>
-      </div>
-      <div class="fact">
-        <span class="fact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
-        </span>
-        <span><small data-en="Venue">स्थान</small><strong data-en="Mahesh Bhavan, Ichalkaranji">महेश भवन, इचलकरंजी</strong></span>
-      </div>
-      <div class="fact">
-        <span class="fact-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        </span>
-        <span><small data-en="Admission">प्रवेश</small><strong data-en="Free for everyone · OPEN FOR ALL">सभी के लिए निःशुल्क · OPEN FOR ALL</strong></span>
-      </div>
+  <header class="expo-hero" id="home">
+    <img class="expo-poster" src="assets/event-poster.jpg" alt="स्वास्थ्य से समृद्धि 2026 का आधिकारिक कार्यक्रम पोस्टर" data-en-alt="Official Swasthya se Samruddhi 2026 event poster" fetchpriority="high" decoding="async">
+    <div class="hero-highlights" aria-label="एक्सपो की मुख्य जानकारी" data-en-aria-label="Expo at a glance">
+      <div class="hero-highlight"><strong>33</strong><span data-en="EXHIBITORS">प्रदर्शक</span></div>
+      <div class="hero-highlight"><strong>5</strong><span data-en="DOCTOR TALKS">डॉक्टर सत्र</span></div>
+      <div class="hero-highlight"><strong>3</strong><span data-en="EXPO DAYS">दिन का एक्सपो</span></div>
     </div>
-
-    <section class="countdown-bar wrap" aria-labelledby="countdown-title">
+    <div class="hero-actions">
+      <a class="button download-link" href="assets/swasthya-se-samruddhi-itinerary.pdf" download aria-label="तीन दिनों का कार्यक्रम PDF डाउनलोड करें" data-en-aria-label="Download the three-day itinerary PDF">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-en="Download Itinerary PDF">तीन दिनों का कार्यक्रम PDF डाउनलोड करें</span>
+      </a>
+      <a class="button" id="whatsappShare" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp पर एक्सपो शेयर करें" data-en-aria-label="Share the expo on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m8.3 10.8 7.4-4.6M8.3 13.2l7.4 4.6" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span data-en="Share on WhatsApp">WhatsApp पर शेयर करें</span>
+      </a>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language to English">English</button>
+    </div>
+    <section class="countdown-bar landing-countdown" aria-labelledby="countdown-title">
       <div class="countdown-copy">
         <p class="section-kicker" data-en="COUNTDOWN TO DECEMBER 17">17 दिसंबर तक COUNTDOWN</p>
         <h2 id="countdown-title" data-en="The expo begins in">एक्सपो शुरू होने में</h2>
@@ -627,6 +597,54 @@
         <div class="countdown-unit"><strong id="countdownSeconds">--</strong><small data-en="seconds">सेकंड</small></div>
       </div>
       <p class="countdown-status" id="countdownStatus" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+
+  <nav class="expo-tabs" aria-label="मुख्य सेक्शन" data-en-aria-label="Expo sections">
+    <a href="#overview" data-en="Overview">परिचय</a>
+    <a href="#exhibitors" data-en="Exhibitors">प्रदर्शक</a>
+    <a href="#experiences" data-en="Experience Zones">अनुभव ज़ोन</a>
+    <a href="#doctor-sessions" data-en="Doctor Talks">डॉक्टर सत्र</a>
+    <a href="#morning-yoga" data-en="Morning Yoga">सुबह का योग</a>
+    <a href="#health-score" data-en="Health Score">हेल्थ स्कोर</a>
+    <a href="#plan-visit" data-en="Visit Info">आने की जानकारी</a>
+  </nav>
+
+  <main>
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <p class="section-kicker" data-en="WELCOME">स्वागत</p>
+        <h2 id="overview-title" data-en="Explore the Expo">एक्सपो को जानें</h2>
+        <div class="overview-intro">
+          <h3 data-en="Health, awareness &amp; experiences — all in one place.">स्वास्थ्य, जागरूकता और नए अनुभव — एक ही जगह।</h3>
+          <p data-en="Three days to discover wellness products and services, learn from specialist doctors, experience interactive health zones and take a step towards a healthier lifestyle.">तीन दिनों में wellness products और services जानें, विशेषज्ञ डॉक्टरों से सीखें, interactive health zones का अनुभव लें और स्वस्थ जीवनशैली की ओर एक कदम बढ़ाएँ।</p>
+          <div class="info-tags">
+            <span class="info-tag" data-en="17–19 December 2026">17–19 दिसंबर 2026</span>
+            <span class="info-tag" data-en="Mahesh Bhavan, Ichalkaranji">महेश भवन, इचलकरंजी</span>
+            <span class="info-tag" data-en="Free entry · Open for All">निःशुल्क प्रवेश · सभी के लिए</span>
+          </div>
+        </div>
+        <h3 class="explore-title" data-en="Tap to explore">जानने के लिए चुनें</h3>
+        <div class="explore-grid">
+          <a class="explore-tile" href="#exhibitors"><span>01</span><strong data-en="33 Exhibitors">33 प्रदर्शक</strong><small data-en="What you can discover">क्या-क्या देख सकते हैं</small></a>
+          <a class="explore-tile" href="#experiences"><span>02</span><strong data-en="Experience Zones">अनुभव ज़ोन</strong><small data-en="Explore wellness activities">वेलनेस गतिविधियाँ देखें</small></a>
+          <a class="explore-tile" href="#doctor-sessions"><span>03</span><strong data-en="Doctor Talk Shows">डॉक्टर टॉक शो</strong><small data-en="Meet specialist doctors">विशेषज्ञ डॉक्टरों से मिलें</small></a>
+          <a class="explore-tile" href="#morning-yoga"><span>04</span><strong data-en="Morning Yoga">सुबह का योग</strong><small data-en="December 18 &amp; 19">18 और 19 दिसंबर</small></a>
+          <a class="explore-tile" href="#health-score"><span>05</span><strong data-en="Your Health Score">आपका हेल्थ स्कोर</strong><small data-en="PhyscGym assessment">PhyscGym assessment</small></a>
+          <a class="explore-tile" href="#plan-visit"><span>06</span><strong data-en="Plan Your Visit">आने की योजना बनाएँ</strong><small data-en="Dates, venue and timings">तारीख, जगह और समय</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="exhibitors" aria-labelledby="exhibitors-title">
+      <div class="wrap">
+        <p class="section-kicker" data-en="DISCOVER">जानिए</p>
+        <h2 id="exhibitors-title" data-en="33 Exhibitors — One Wellness Destination">33 प्रदर्शक — एक वेलनेस डेस्टिनेशन</h2>
+        <div class="info-card">
+          <p data-en="Meet 33 exhibitors showcasing products, services and solutions across health, fitness, nutrition, healthcare and wellness.">स्वास्थ्य, फिटनेस, पोषण, हेल्थकेयर और वेलनेस से जुड़े products, services और solutions पेश करने वाले 33 प्रदर्शकों से मिलें।</p>
+          <p data-en="The full exhibitor directory will be shared once the stall list is final.">पूरी stall directory, stall list तय होने के बाद साझा की जाएगी।</p>
+        </div>
+      </div>
     </section>
 
     <section class="section wrap" id="experiences" aria-labelledby="experiences-title">
@@ -802,6 +820,96 @@
       </div>
     </section>
 
+    <section class="section" id="morning-yoga" aria-labelledby="morning-yoga-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-en="START YOUR DAY WELL">दिन की अच्छी शुरुआत</p>
+            <h2 id="morning-yoga-title" data-en="Disease-Based Morning Yoga">रोग अनुसार सुबह का योग</h2>
+          </div>
+          <p class="section-intro" data-en="Special morning yoga sessions focused on different health and wellness needs.">विभिन्न स्वास्थ्य और वेलनेस जरूरतों पर केंद्रित विशेष सुबह के योग सत्र।</p>
+        </div>
+        <div class="info-card">
+          <div class="yoga-grid">
+            <div class="yoga-date"><strong data-en="December 18">18 दिसंबर</strong><span>7:00 AM–8:00 AM</span></div>
+            <div class="yoga-date"><strong data-en="December 19">19 दिसंबर</strong><span>7:00 AM–8:00 AM</span></div>
+            <div class="yoga-date"><strong data-en="Venue">स्थान</strong><span data-en="Upper Hall · Mahesh Bhavan">Upper Hall · महेश भवन</span></div>
+          </div>
+          <div class="info-tags"><span class="info-tag" data-en="In association with Patanjali">पतंजलि के सहयोग से</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="health-score" aria-labelledby="health-score-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-en="KNOW YOUR FITNESS">अपनी फिटनेस जानें</p>
+            <h2 id="health-score-title" data-en="PhyscGym — Your Health Scorecard">PhyscGym — आपका हेल्थ स्कोरकार्ड</h2>
+          </div>
+          <p class="section-intro" data-en="Get a snapshot of your fitness profile through a personalised assessment.">एक व्यक्तिगत assessment के जरिए अपनी फिटनेस प्रोफ़ाइल की जानकारी पाएँ।</p>
+        </div>
+        <div class="score-grid">
+          <div class="score-group">
+            <h3 data-en="Fitness Performance">फिटनेस प्रदर्शन</h3>
+            <div class="score-tags">
+              <span class="score-tag" data-en="Upper Body Strength">ऊपरी शरीर की ताकत</span>
+              <span class="score-tag" data-en="Lower Body Strength">निचले शरीर की ताकत</span>
+              <span class="score-tag" data-en="Flexibility">लचीलापन</span>
+              <span class="score-tag" data-en="Overall Score">कुल स्कोर</span>
+            </div>
+          </div>
+          <div class="score-group">
+            <h3 data-en="Body Composition &amp; Metabolic Parameters">शरीर की संरचना और मेटाबॉलिक पैरामीटर</h3>
+            <div class="score-tags">
+              <span class="score-tag">Weight</span>
+              <span class="score-tag">BMI</span>
+              <span class="score-tag" data-en="Water Weight">शरीर में पानी</span>
+              <span class="score-tag">BMR</span>
+              <span class="score-tag" data-en="Protein Mass">प्रोटीन मास</span>
+              <span class="score-tag" data-en="Body Age">शरीर की उम्र</span>
+              <span class="score-tag" data-en="Fat-Free Body Weight">फैट-फ्री बॉडी वेट</span>
+            </div>
+          </div>
+        </div>
+        <p class="score-note" data-en="Score categories: Average · Good · Excellent. Fitness information only; this is not a medical diagnosis.">स्कोर श्रेणियाँ: Average · Good · Excellent। यह केवल फिटनेस जानकारी है, medical diagnosis नहीं।</p>
+      </div>
+    </section>
+
+    <section class="section" id="plan-visit" aria-labelledby="plan-visit-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-en="JOIN US">हमसे जुड़ें</p>
+            <h2 id="plan-visit-title" data-en="Plan Your Visit">अपनी यात्रा की योजना बनाएँ</h2>
+          </div>
+          <p class="section-intro" data-en="Everything you need to plan your three days at the expo.">एक्सपो के तीन दिनों की योजना बनाने के लिए जरूरी जानकारी।</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <small data-en="DATES &amp; ENTRY">तारीख और प्रवेश</small>
+            <h3 data-en="December 17–19, 2026">17–19 दिसंबर 2026</h3>
+            <p data-en="Free entry · Open for All">निःशुल्क प्रवेश · सभी के लिए</p>
+          </div>
+          <div class="visit-card">
+            <small data-en="VENUE">स्थान</small>
+            <h3 data-en="Mahesh Bhavan, Ichalkaranji">महेश भवन, इचलकरंजी</h3>
+            <p data-en="Experience zones are open daily from 1:00 PM to 9:00 PM.">अनुभव ज़ोन रोज़ दोपहर 1:00 से रात 9:00 बजे तक खुले हैं।</p>
+          </div>
+          <div class="visit-card">
+            <small data-en="LIVE CPR SHOWS">लाइव CPR शो</small>
+            <h3 data-en="Every Day">हर दिन</h3>
+            <p data-en="One demonstration each at 4, 5, 6, 7 and 8 PM.">शाम 4, 5, 6, 7 और 8 बजे, हर घंटे एक प्रदर्शन।</p>
+          </div>
+          <div class="visit-card">
+            <small data-en="MORNING YOGA">सुबह का योग</small>
+            <h3 data-en="December 18 &amp; 19 · 7:00–8:00 AM">18 और 19 दिसंबर · सुबह 7:00–8:00 बजे</h3>
+            <p data-en="Upper Hall, Mahesh Bhavan.">महेश भवन का Upper Hall।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="partners-section" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
         <p class="section-kicker" data-en="OUR EVENT PARTNERS">हमारे आयोजन सहयोगी</p>
@@ -882,7 +990,7 @@
     const languageToggle = document.getElementById("languageToggle");
     const searchGroups = document.querySelectorAll("[data-search-group]");
     const eventShareLink = document.getElementById("whatsappShare");
-    let currentLanguage = "hi";
+    let currentLanguage = "en";
 
     const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
@@ -1002,7 +1110,7 @@
 
     updateCountdown();
     if (Date.now() < expoStart) countdownInterval = window.setInterval(updateCountdown, second);
-    setLanguage("hi");
+    setLanguage("en");
   </script>
 </body>
 </html>
