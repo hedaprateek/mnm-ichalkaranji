@@ -145,7 +145,7 @@
       font-weight: 750;
     }
     .explore-title { margin: 20px 0 10px; color: var(--green); font-size: 18px; }
-    .explore-grid, .score-grid, .yoga-grid, .visit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .explore-grid, .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .explore-tile {
       min-height: 112px;
       padding: 13px;
@@ -166,16 +166,7 @@
     .score-group { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
     .score-group h3 { margin: 0; color: var(--green); font-size: 15px; }
     .score-note { margin-top: 12px !important; font-size: 12px; }
-    .yoga-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .yoga-date { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-    .yoga-date strong { display: block; color: var(--green); }
-    .yoga-date span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
-    .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .visit-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-    .visit-card small { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
-    .visit-card h3 { margin: 4px 0 7px; color: var(--green); font-size: 16px; }
-    .visit-card p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
-    #overview, #exhibitors, #morning-yoga, #health-score, #plan-visit, #experiences, #doctor-sessions, #daily-schedule, #partners {
+    #overview, #exhibitors, #health-score, #experiences, #doctor-sessions, #daily-schedule, #partners {
       scroll-margin-top: 64px;
     }
     .button {
@@ -562,7 +553,7 @@
         line-height: 1.16;
       }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
-      .score-grid, .yoga-grid, .visit-grid { grid-template-columns: 1fr; }
+      .score-grid { grid-template-columns: 1fr; }
       .daily-schedule { margin-top: 30px; padding: 17px; }
       .daily-schedule-heading { align-items: start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
       .activity-grid { grid-template-columns: 1fr; }
@@ -691,9 +682,7 @@
     <a href="#exhibitors" data-en="Exhibitors">प्रदर्शक</a>
     <a href="#experiences" data-en="Experience Zones">अनुभव ज़ोन</a>
     <a href="#doctor-sessions" data-en="Doctor Talks">डॉक्टर सत्र</a>
-    <a href="#morning-yoga" data-en="Morning Yoga">सुबह का योग</a>
     <a href="#health-score" data-en="Health Score">हेल्थ स्कोर</a>
-    <a href="#plan-visit" data-en="Visit Info">आने की जानकारी</a>
   </nav>
 
   <main>
@@ -715,9 +704,7 @@
           <a class="explore-tile" href="#exhibitors"><span>01</span><strong data-en="33 Exhibitors">33 प्रदर्शक</strong><small data-en="What you can discover">क्या-क्या देख सकते हैं</small></a>
           <a class="explore-tile" href="#experiences"><span>02</span><strong data-en="Experience Zones">अनुभव ज़ोन</strong><small data-en="Explore wellness activities">वेलनेस गतिविधियाँ देखें</small></a>
           <a class="explore-tile" href="#doctor-sessions"><span>03</span><strong data-en="Doctor Talk Shows">डॉक्टर टॉक शो</strong><small data-en="Meet specialist doctors">विशेषज्ञ डॉक्टरों से मिलें</small></a>
-          <a class="explore-tile" href="#morning-yoga"><span>04</span><strong data-en="Morning Yoga">सुबह का योग</strong><small data-en="December 18 &amp; 19">18 और 19 दिसंबर</small></a>
-          <a class="explore-tile" href="#health-score"><span>05</span><strong data-en="Your Health Score">आपका हेल्थ स्कोर</strong><small data-en="PhyscGym assessment">PhyscGym assessment</small></a>
-          <a class="explore-tile" href="#plan-visit"><span>06</span><strong data-en="Plan Your Visit">आने की योजना बनाएँ</strong><small data-en="Dates, venue and timings">तारीख, जगह और समय</small></a>
+          <a class="explore-tile" href="#health-score"><span>04</span><strong data-en="Your Health Score">आपका हेल्थ स्कोर</strong><small data-en="PhyscGym assessment">PhyscGym assessment</small></a>
         </div>
       </div>
     </section>
@@ -809,7 +796,7 @@
             <div class="activity-copy">
               <p class="section-kicker" data-en="DECEMBER 18–19">18–19 दिसंबर</p>
               <h4 data-en="Yoga Sessions">योग सत्र</h4>
-              <p data-en="Disease-specific yoga and wellness sessions.">रोग अनुसार योग और wellness sessions।</p>
+              <p data-en="Morning yoga and wellness sessions.">सुबह के योग और wellness sessions।</p>
               <p class="activity-venue" data-en="Upper Hall · Mahesh Bhavan">Upper Hall · महेश भवन</p>
             </div>
           </article>
@@ -911,26 +898,6 @@
       </div>
     </section>
 
-    <section class="section" id="morning-yoga" aria-labelledby="morning-yoga-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker" data-en="START YOUR DAY WELL">दिन की अच्छी शुरुआत</p>
-            <h2 id="morning-yoga-title" data-en="Disease-Based Morning Yoga">रोग अनुसार सुबह का योग</h2>
-          </div>
-          <p class="section-intro" data-en="Special morning yoga sessions focused on different health and wellness needs.">विभिन्न स्वास्थ्य और वेलनेस जरूरतों पर केंद्रित विशेष सुबह के योग सत्र।</p>
-        </div>
-        <div class="info-card">
-          <div class="yoga-grid">
-            <div class="yoga-date"><strong data-en="December 18">18 दिसंबर</strong><span>7:00 AM–8:00 AM</span></div>
-            <div class="yoga-date"><strong data-en="December 19">19 दिसंबर</strong><span>7:00 AM–8:00 AM</span></div>
-            <div class="yoga-date"><strong data-en="Venue">स्थान</strong><span data-en="Upper Hall · Mahesh Bhavan">Upper Hall · महेश भवन</span></div>
-          </div>
-          <div class="info-tags"><span class="info-tag" data-en="In association with Patanjali">पतंजलि के सहयोग से</span></div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="health-score" aria-labelledby="health-score-title">
       <div class="wrap">
         <div class="section-heading">
@@ -964,40 +931,6 @@
           </div>
         </div>
         <p class="score-note" data-en="Score categories: Average · Good · Excellent. Fitness information only; this is not a medical diagnosis.">स्कोर श्रेणियाँ: Average · Good · Excellent। यह केवल फिटनेस जानकारी है, medical diagnosis नहीं।</p>
-      </div>
-    </section>
-
-    <section class="section" id="plan-visit" aria-labelledby="plan-visit-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker" data-en="JOIN US">हमसे जुड़ें</p>
-            <h2 id="plan-visit-title" data-en="Plan Your Visit">अपनी यात्रा की योजना बनाएँ</h2>
-          </div>
-          <p class="section-intro" data-en="Everything you need to plan your three days at the expo.">एक्सपो के तीन दिनों की योजना बनाने के लिए जरूरी जानकारी।</p>
-        </div>
-        <div class="visit-grid">
-          <div class="visit-card">
-            <small data-en="DATES &amp; ENTRY">तारीख और प्रवेश</small>
-            <h3 data-en="December 17–19, 2026">17–19 दिसंबर 2026</h3>
-            <p data-en="Free entry · Open for All">निःशुल्क प्रवेश · सभी के लिए</p>
-          </div>
-          <div class="visit-card">
-            <small data-en="VENUE">स्थान</small>
-            <h3 data-en="Mahesh Bhavan, Ichalkaranji">महेश भवन, इचलकरंजी</h3>
-            <p data-en="Experience zones are open daily from 1:00 PM to 9:00 PM.">अनुभव ज़ोन रोज़ दोपहर 1:00 से रात 9:00 बजे तक खुले हैं।</p>
-          </div>
-          <div class="visit-card">
-            <small data-en="LIVE CPR SHOWS">लाइव CPR शो</small>
-            <h3 data-en="Every Day">हर दिन</h3>
-            <p data-en="One demonstration each at 4, 5, 6, 7 and 8 PM.">शाम 4, 5, 6, 7 और 8 बजे, हर घंटे एक प्रदर्शन।</p>
-          </div>
-          <div class="visit-card">
-            <small data-en="MORNING YOGA">सुबह का योग</small>
-            <h3 data-en="December 18 &amp; 19 · 7:00–8:00 AM">18 और 19 दिसंबर · सुबह 7:00–8:00 बजे</h3>
-            <p data-en="Upper Hall, Mahesh Bhavan.">महेश भवन का Upper Hall।</p>
-          </div>
-        </div>
       </div>
     </section>
 
