@@ -415,6 +415,20 @@
     .session-topic { margin: 0 0 9px; padding-left: 10px; border-left: 3px solid var(--orange); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1.45; }
     .session-person h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
     .session-city { margin: 4px 0 12px; color: var(--muted); font-size: 11px; }
+    .profile-trigger {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--green);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .profile-trigger:hover { color: var(--green-dark); }
+    .profile-trigger:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
     .session-details { position: relative; z-index: 1; }
     .session-summary { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .schedule-note {
@@ -427,18 +441,79 @@
       font-size: 12px;
       line-height: 1.6;
     }
-    .partners-section { padding-block: 72px; background: var(--green-dark); color: white; }
-    .partners-section .section-kicker { color: #f2cb72; }
-    .partners-section h2 { color: white; }
-    .partners-intro { max-width: 430px; margin: 14px 0 0; color: #c4d6d5; font-size: 14px; line-height: 1.7; }
-    .partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
-    .partner-card { min-height: 220px; padding: 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(255,255,255,.07); }
-    .partner-card span { display: flex; min-height: 26px; align-items: flex-start; margin-bottom: 10px; color: #f2cb72; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
-    .partner-card strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.25; }
-    .partner-card small { display: block; margin-top: 6px; color: #c4d6d5; font-size: 11px; line-height: 1.5; }
-    .partner-logo-frame { display: grid; width: 100%; height: 72px; margin: 0 0 12px; padding: 5px 12px; overflow: hidden; place-items: center; border-radius: 8px; background: #fff; }
+    .doctor-dialog {
+      width: min(720px, calc(100% - 24px));
+      max-height: min(86vh, 780px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    .doctor-dialog::backdrop { background: rgba(9, 24, 17, .66); backdrop-filter: blur(3px); }
+    .doctor-dialog-header {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 16px;
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfaf4;
+    }
+    .doctor-dialog-photo { display: block; width: 76px; height: 96px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
+    .doctor-dialog-header .section-kicker { margin-bottom: 5px; }
+    .doctor-dialog h2 { max-width: none; color: var(--green); font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
+    .doctor-dialog-specialty { margin: 5px 0 8px; color: var(--muted); font-size: 13px; }
+    .doctor-dialog-experience { display: inline-flex; padding: 4px 9px; border-radius: 20px; background: #edf5e9; color: var(--green); font-size: 11px; font-weight: 750; }
+    .doctor-dialog-close {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .doctor-dialog-close:hover { background: var(--lime); }
+    .doctor-dialog-body { padding: 18px 22px 22px; }
+    .doctor-profile-block + .doctor-profile-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .doctor-profile-block h3 { margin: 0 0 7px; color: var(--green); font-size: 15px; }
+    .doctor-profile-block p, .doctor-profile-block li { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .doctor-profile-block p { margin: 0; }
+    .doctor-profile-block ul { margin: 0; padding-left: 20px; }
+
+    .partners-section { padding-block: 64px; background: var(--paper); color: var(--ink); }
+    .partners-section .section-kicker { color: var(--green); }
+    .partners-section h2 { color: var(--green); }
+    .partners-intro { max-width: 430px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .title-sponsor-card {
+      max-width: 680px;
+      margin: 22px auto 0;
+      padding: 22px 16px;
+      border: 2px solid #d6b65d;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff9e8 0%, #fff 52%, #f8edcc 100%);
+      box-shadow: inset 0 0 0 4px rgba(214, 182, 93, .12);
+      text-align: center;
+    }
+    .sponsor-crown { color: #8b6715; font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+    .title-sponsor-name { margin: 8px 0 4px; color: #694b0b; font-family: var(--serif); font-size: clamp(24px, 4vw, 34px); font-weight: 700; line-height: 1.2; }
+    .sponsor-thanks { color: #78632e; font-size: 12px; font-weight: 650; }
+    .partner-grid { display: grid; max-width: 720px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px auto 0; }
+    .partner-card { min-width: 0; min-height: 190px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: center; box-shadow: 0 5px 18px rgba(18, 53, 27, .05); }
+    .partner-label { display: block; color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .08em; }
+    .partner-card .partner-logo-frame { display: flex; width: 100%; height: 126px; align-items: center; justify-content: center; margin: 10px 0 0; padding: 5px; overflow: hidden; border-radius: 9px; background: #fff; }
     .partner-logo-frame img { display: block; max-width: 100%; max-height: 62px; object-fit: contain; }
-    .organizer-line { margin: 25px 0 0; color: #c4d6d5; font-size: 12px; line-height: 1.7; }
+    .partner-card .manecare-logo-frame img { max-width: 116px; max-height: 116px; }
+    .partner-card .physcgym-logo-frame { padding: 10px; background: #173c2a; }
+    .partner-card .physcgym-logo-frame img { width: 100%; max-width: 320px; max-height: 90px; }
+    .organizer-line { display: flex; flex-direction: column; gap: 3px; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+    .organizer-line strong { color: var(--ink); font-size: 13px; }
 
     .site-footer { padding-block: 22px; border-top: 1px solid var(--line); }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -479,6 +554,13 @@
       .site-search { grid-template-columns: 1fr; gap: 9px; padding: 15px; }
       .section { padding-block: 56px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+      .section-heading h2,
+      #overview > .wrap > h2,
+      #exhibitors > .wrap > h2,
+      .partners-section h2 {
+        font-size: clamp(32px, 7.5vw, 38px);
+        line-height: 1.16;
+      }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
       .score-grid, .yoga-grid, .visit-grid { grid-template-columns: 1fr; }
       .daily-schedule { margin-top: 30px; padding: 17px; }
@@ -517,6 +599,10 @@
       }
       .session-time strong, .session-time small { margin: 0; }
       .session-time strong { font-size: 21px; }
+      .doctor-dialog-header { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; padding: 14px; }
+      .doctor-dialog-photo { width: 58px; height: 74px; }
+      .doctor-dialog-close { padding: 6px 8px; font-size: 11px; }
+      .doctor-dialog-body { padding: 15px; }
       .partners-section { padding-block: 56px; }
       .partner-grid { gap: 10px; margin-top: 25px; }
       .partner-card { min-height: 0; }
@@ -639,7 +725,7 @@
     <section class="section" id="exhibitors" aria-labelledby="exhibitors-title">
       <div class="wrap">
         <p class="section-kicker" data-en="DISCOVER">जानिए</p>
-        <h2 id="exhibitors-title" data-en="33 Exhibitors — One Wellness Destination">33 प्रदर्शक — एक वेलनेस डेस्टिनेशन</h2>
+        <h2 id="exhibitors-title" data-en="33 Exhibitors">33 प्रदर्शक</h2>
         <div class="info-card">
           <p data-en="Meet 33 exhibitors showcasing products, services and solutions across health, fitness, nutrition, healthcare and wellness.">स्वास्थ्य, फिटनेस, पोषण, हेल्थकेयर और वेलनेस से जुड़े products, services और solutions पेश करने वाले 33 प्रदर्शकों से मिलें।</p>
           <p data-en="The full exhibitor directory will be shared once the stall list is final.">पूरी stall directory, stall list तय होने के बाद साझा की जाएगी।</p>
@@ -651,9 +737,9 @@
       <div class="section-heading">
         <div>
           <p class="section-kicker" data-en="Health, Discovery &amp; New Experiences">स्वास्थ्य, नई खोज और नए अनुभव</p>
-          <h2 id="experiences-title"><span data-en="Discover the Latest in Health">Health की Latest चीज़ें</span><br><span data-en="See It. Experience It!">देखें और अनुभव करें!</span></h2>
+          <h2 id="experiences-title" data-en="See It. Experience It!">देखें और अनुभव करें!</h2>
         </div>
-        <p class="section-intro" data-en="Nutritious food | Millet products | Healthy drinks | Natural wellness and much more...">पौष्टिक आहार | मिलेट प्रोडक्ट्स | हेल्दी ड्रिंक्स | नेचुरल वेलनेस और बहुत कुछ...</p>
+        <p class="section-intro" data-en="Explore health counters, demos and live sessions.">हेल्थ काउंटर, डेमो और लाइव सत्र देखें।</p>
       </div>
       <div class="experience-grid" data-search-group>
         <article class="experience-card" data-search="healthy food wellness counter food healthy diet millets millet products health drinks nutrition">
@@ -759,6 +845,7 @@
             <div class="session-person">
               <h3>Dr. Mahadev D. Dixit</h3>
               <p class="session-city">Belagavi</p>
+              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-mahadev" aria-label="डॉ. महादेव डी. दीक्षित की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Mahadev D. Dixit's profile" data-profile-dialog="doctor-profile-mahadev" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
               <p class="session-topic" data-en="Heart Health (Cardiac)">हृदय स्वास्थ्य (Cardiac)</p>
@@ -771,6 +858,7 @@
             <div class="session-person">
               <h3>Dr. Pooja Toshniwal</h3>
               <p class="session-city">Nanded</p>
+              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-pooja" aria-label="डॉ. पूजा तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Pooja Toshniwal's profile" data-profile-dialog="doctor-profile-pooja" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
               <p class="session-topic" data-en="A Special Session for Women &amp; Young Women">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
@@ -783,6 +871,7 @@
             <div class="session-person">
               <h3>Dr. Bharat Anil Toshniwal</h3>
               <p class="session-city">Nanded</p>
+              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-bharat" aria-label="डॉ. भारत अनिल तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Bharat Anil Toshniwal's profile" data-profile-dialog="doctor-profile-bharat" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
               <p class="session-topic" data-en="Lung Health">फेफड़ों की सेहत (Lung)</p>
@@ -795,6 +884,7 @@
             <div class="session-person">
               <h3>Dr. Shankar Zanwar</h3>
               <p class="session-city">Mumbai</p>
+              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-shankar" aria-label="डॉ. शंकर झंवर की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Shankar Zanwar's profile" data-profile-dialog="doctor-profile-shankar" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
               <p class="session-topic" data-en="Gut Health (Gastrointestinal)">पेट की बात (Gastrointestinal)</p>
@@ -807,6 +897,7 @@
             <div class="session-person">
               <h3>Dr. Hrishi Marda</h3>
               <p class="session-city">Pune</p>
+              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-hrishikesh" aria-label="डॉ. ऋषि मर्दा की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Hrishikesh Marda's profile" data-profile-dialog="doctor-profile-hrishikesh" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
               <p class="session-topic" data-en="Cancer Awareness">कैंसर जागरूकता (Cancer)</p>
@@ -912,44 +1003,35 @@
 
     <section class="partners-section" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
-        <p class="section-kicker" data-en="OUR EVENT PARTNERS">हमारे आयोजन सहयोगी</p>
-        <h2 id="partners-title" data-en="Together for Better Health">साथ मिलकर, बेहतर स्वास्थ्य की ओर</h2>
-        <p class="partners-intro" data-en="The partners who make Swasthya se Samruddhi 2026 possible.">स्वास्थ्य से समृद्धि 2026 को संभव बनाने वाले हमारे सहयोगी।</p>
-        <div class="partner-grid" data-search-group>
-          <article class="partner-card" data-search="giriraj amit moh atta main supporter">
-            <span data-en="MAIN PARTNER">मुख्य सहयोगी</span>
-            <div class="partner-logo-frame">
-              <img src="assets/giriraj-logo.jpg" alt="Giriraj Amit Mohatta" loading="lazy" decoding="async">
-            </div>
-            <strong>Giriraj Amit Mohatta</strong>
+        <p class="section-kicker" data-en="OUR SUPPORTING PARTNERS">हमारे सहयोगी</p>
+        <h2 id="partners-title" data-en="Our Sponsors">हमारे प्रायोजक</h2>
+        <p class="partners-intro" data-en="With gratitude to our partners for supporting healthier communities.">स्वस्थ समुदाय को सहयोग देने वाले हमारे साझेदारों के प्रति आभार।</p>
+        <div data-search-group>
+          <article class="title-sponsor-card" data-search="giriraj amit moh atta title sponsor presenting partner">
+            <div class="sponsor-crown" data-en="TITLE SPONSOR">शीर्ष प्रायोजक</div>
+            <div class="title-sponsor-name">Giriraj Amit Mohatta</div>
+            <div class="sponsor-thanks" data-en="Proudly presenting partner of Swasthya se Samruddhi">स्वास्थ्य से समृद्धि के प्रस्तुतकर्ता सहयोगी</div>
           </article>
-          <article class="partner-card" data-search="mane care hospital mch healthcare wellness partner">
-            <span>WELLNESS PARTNER</span>
-            <div class="partner-logo-frame">
-              <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" data-en-alt="Mane Care Hospital logo" loading="lazy" decoding="async">
-            </div>
-            <strong>Mane Care Hospital</strong>
-            <small data-en="MCH · Healthcare">MCH · स्वास्थ्य सेवा</small>
-          </article>
-          <article class="partner-card" data-search="physc gym physcgym sangram chougule fitness challenge health challenge partner">
-            <span>HEALTH CHALLENGE PARTNER</span>
-            <div class="partner-logo-frame">
-              <img src="assets/physcgym-logo.jpg" alt="PhySCGym by Sangram Chougule" loading="lazy" decoding="async">
-            </div>
-            <strong>PhySCGym</strong>
-            <small>By Sangram Chougule</small>
-          </article>
-          <article class="partner-card" data-search="shri mahesh navayuvak mandal organizer organiser event">
-            <span data-en="ORGANIZER">आयोजक</span>
-            <div class="partner-logo-frame">
-              <img src="assets/mandal-emblem.jpg" alt="श्री महेश नवयुवक मंडल का चिह्न" data-en-alt="Shri Mahesh Navayuvak Mandal emblem" loading="lazy" decoding="async">
-            </div>
-            <strong>Shri Mahesh Navayuvak Mandal</strong>
-            <small data-en="Ichalkaranji">इचलकरंजी</small>
-          </article>
+          <div class="partner-grid">
+            <article class="partner-card" data-search="mane care hospital wellness partner mch healthcare">
+              <span class="partner-label" data-en="WELLNESS PARTNER">वेलनेस पार्टनर</span>
+              <div class="partner-logo-frame manecare-logo-frame">
+                <img src="assets/mane-care-logo.jpg" alt="Mane Care Hospital का logo" data-en-alt="Mane Care Hospital logo" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="partner-card" data-search="physcgym physc gym sangram chougule health challenge partner">
+              <span class="partner-label" data-en="HEALTH CHALLENGE PARTNER">हेल्थ चैलेंज पार्टनर</span>
+              <div class="partner-logo-frame physcgym-logo-frame">
+                <img src="assets/physcgym-logo.jpg" alt="PhySCGym by Sangram Chougule" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </div>
           <p class="search-empty" data-search-empty data-en="No partners matched your search." hidden>इस खोज से कोई सहयोगी नहीं मिला।</p>
         </div>
-        <p class="organizer-line" data-en="Presented under Shri Mahesh Seva Samiti.">श्री महेश सेवा समिति के अंतर्गत प्रस्तुत।</p>
+        <div class="organizer-line">
+          <span data-en="Organised by">आयोजक</span>
+          <strong data-en="Shri Mahesh Navayuvak Mandal, Ichalkaranji">श्री महेश नवयुवक मंडल, इचलकरंजी</strong>
+        </div>
       </div>
     </section>
 
@@ -976,6 +1058,156 @@
 
   </main>
 
+  <dialog class="doctor-dialog" id="doctor-profile-mahadev" aria-labelledby="doctor-profile-mahadev-title">
+    <div class="doctor-dialog-header">
+      <img class="doctor-dialog-photo" src="assets/doctor-mahadev-dixit.jpg" alt="डॉ. महादेव डी. दीक्षित" data-en-alt="Dr. Mahadev D. Dixit" loading="lazy" decoding="async">
+      <div>
+        <p class="section-kicker" data-en="DOCTOR PROFILE">डॉक्टर प्रोफ़ाइल</p>
+        <h2 id="doctor-profile-mahadev-title">Dr. Mahadev D. Dixit</h2>
+        <p class="doctor-dialog-specialty" data-en="Chief Cardiac Surgeon · Belagavi">मुख्य कार्डियक सर्जन · बेलगावी</p>
+        <span class="doctor-dialog-experience" data-en="40+ years of experience">40+ वर्षों का अनुभव</span>
+      </div>
+      <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="प्रोफ़ाइल बंद करें" data-en-aria-label="Close doctor profile" data-en="Close">बंद करें</button></form>
+    </div>
+    <div class="doctor-dialog-body">
+      <section class="doctor-profile-block">
+        <h3 data-en="About the Doctor">डॉक्टर के बारे में</h3>
+        <p data-en="Dr. Mahadev D. Dixit is a senior cardiac surgeon and Managing Director &amp; Chief Cardiac Surgeon at Arihant Hospital, Belagavi. With over four decades of experience, he has contributed to cardiac and paediatric heart surgery, including complex and minimally invasive procedures.">डॉ. महादेव डी. दीक्षित वरिष्ठ कार्डियक सर्जन और बेलगावी स्थित Arihant Hospital के Managing Director एवं Chief Cardiac Surgeon हैं। उन्हें हृदय और बाल हृदय शल्य चिकित्सा, जटिल तथा मिनिमली इनवेसिव प्रक्रियाओं में चार दशकों से अधिक का अनुभव है।</p>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Education &amp; Qualifications">शिक्षा और योग्यताएँ</h3>
+        <ul><li>MBBS – JN Medical College, Belagavi</li><li>MS – General Surgery</li><li>DNB – Cardiovascular &amp; Thoracic Surgery</li><li>PhD</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Areas of Expertise">विशेषज्ञता के क्षेत्र</h3>
+        <ul><li data-en="Open Heart Surgery">ओपन हार्ट सर्जरी</li><li data-en="Paediatric Cardiac Surgery">बाल हृदय शल्य चिकित्सा</li><li data-en="Minimally Invasive Cardiac Surgery">मिनिमली इनवेसिव कार्डियक सर्जरी</li><li data-en="Robotic Heart Surgery">रोबोटिक हार्ट सर्जरी</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Recognition">पुरस्कार और सम्मान</h3>
+        <ul><li>Karnataka Rajyotsava Award (2004)</li><li>Lifetime Achievement Award, SMICTS (2025)</li></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="doctor-dialog" id="doctor-profile-pooja" aria-labelledby="doctor-profile-pooja-title">
+    <div class="doctor-dialog-header">
+      <img class="doctor-dialog-photo" src="assets/doctor-pooja-toshniwal.jpg" alt="डॉ. पूजा भारत तोष्णीवाल" data-en-alt="Dr. Pooja Bharat Toshniwal" loading="lazy" decoding="async">
+      <div>
+        <p class="section-kicker" data-en="DOCTOR PROFILE">डॉक्टर प्रोफ़ाइल</p>
+        <h2 id="doctor-profile-pooja-title">Dr. Pooja Bharat Toshniwal</h2>
+        <p class="doctor-dialog-specialty" data-en="Obstetrics &amp; Gynaecology · Reproductive Medicine · Nanded">प्रसूति एवं स्त्री रोग · प्रजनन चिकित्सा · नांदेड</p>
+      </div>
+      <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="प्रोफ़ाइल बंद करें" data-en-aria-label="Close doctor profile" data-en="Close">बंद करें</button></form>
+    </div>
+    <div class="doctor-dialog-body">
+      <section class="doctor-profile-block">
+        <h3 data-en="About the Doctor">डॉक्टर के बारे में</h3>
+        <p data-en="Dr. Pooja Bharat Toshniwal is a medical professional in reproductive healthcare, with training in obstetrics and gynaecology, reproductive medicine and minimally invasive procedures.">डॉ. पूजा भारत तोष्णीवाल प्रजनन स्वास्थ्य सेवा के क्षेत्र में कार्यरत चिकित्सा पेशेवर हैं। उन्हें प्रसूति एवं स्त्री रोग, प्रजनन चिकित्सा और मिनिमली इनवेसिव प्रक्रियाओं का प्रशिक्षण प्राप्त है।</p>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Education &amp; Qualifications">शिक्षा और योग्यताएँ</h3>
+        <ul><li>MBBS</li><li>DGO</li><li>MS</li><li>DNB (Obstetrics &amp; Gynaecology)</li><li>Fellowship in Reproductive Medicine</li><li>Training/Fellowship in Laparoscopy</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Areas of Specialization">विशेषज्ञता के क्षेत्र</h3>
+        <ul><li>IVF (In Vitro Fertilization)</li><li>ICSI (Intracytoplasmic Sperm Injection)</li><li>IUI (Intrauterine Insemination)</li><li data-en="Fertility preservation">प्रजनन क्षमता संरक्षण</li><li data-en="Endoscopic surgery">एंडोस्कोपिक सर्जरी</li><li data-en="High-risk infertility management">जटिल बांझपन प्रबंधन</li></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="doctor-dialog" id="doctor-profile-bharat" aria-labelledby="doctor-profile-bharat-title">
+    <div class="doctor-dialog-header">
+      <img class="doctor-dialog-photo" src="assets/doctor-bharat-toshniwal.jpg" alt="डॉ. भारत अनिल तोष्णीवाल" data-en-alt="Dr. Bharat Anil Toshniwal" loading="lazy" decoding="async">
+      <div>
+        <p class="section-kicker" data-en="DOCTOR PROFILE">डॉक्टर प्रोफ़ाइल</p>
+        <h2 id="doctor-profile-bharat-title">Dr. Bharat Anil Toshniwal</h2>
+        <p class="doctor-dialog-specialty" data-en="Pulmonologist · Chest Physician &amp; Allergy Specialist · Nanded">पल्मोनोलॉजिस्ट · चेस्ट फिजिशियन एवं एलर्जी विशेषज्ञ · नांदेड</p>
+        <span class="doctor-dialog-experience" data-en="10–11 years of experience">10–11 वर्षों का अनुभव</span>
+      </div>
+      <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="प्रोफ़ाइल बंद करें" data-en-aria-label="Close doctor profile" data-en="Close">बंद करें</button></form>
+    </div>
+    <div class="doctor-dialog-body">
+      <section class="doctor-profile-block">
+        <h3 data-en="About the Doctor">डॉक्टर के बारे में</h3>
+        <p data-en="Dr. Bharat Anil Toshniwal is a Pulmonologist, Chest Physician and Allergy Specialist practising in Nanded, Maharashtra. His areas of work include pulmonology, chest medicine, interventional pulmonology and allergy care.">डॉ. भारत अनिल तोष्णीवाल महाराष्ट्र के नांदेड में पल्मोनोलॉजिस्ट, चेस्ट फिजिशियन और एलर्जी विशेषज्ञ हैं। उनकी विशेषज्ञता में पल्मोनोलॉजी, चेस्ट मेडिसिन, इंटरवेंशनल पल्मोनोलॉजी और एलर्जी देखभाल शामिल हैं।</p>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Education &amp; Qualifications">शिक्षा और योग्यताएँ</h3>
+        <ul><li>MBBS – Government Medical College &amp; Hospital, Nagpur (2012)</li><li>MD – Tuberculosis &amp; Respiratory Diseases/Medicine (2016)</li><li>European Diploma in Adult Respiratory Medicine (2018)</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Areas of Expertise">विशेषज्ञता के क्षेत्र</h3>
+        <ul><li data-en="Pulmonology and chest medicine">पल्मोनोलॉजी और चेस्ट मेडिसिन</li><li data-en="Interventional pulmonology">इंटरवेंशनल पल्मोनोलॉजी</li><li data-en="Allergy care">एलर्जी देखभाल</li><li>Pulmonary Function Test (PFT)</li><li>Bronchoscopy</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Professional Affiliations">व्यावसायिक संबद्धताएँ</h3>
+        <ul><li>Member, Indian Chest Society</li><li>Registered with Maharashtra Medical Council</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Languages">भाषाएँ</h3>
+        <p data-en="Marathi, Hindi and English">मराठी, हिंदी और अंग्रेज़ी</p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="doctor-dialog" id="doctor-profile-shankar" aria-labelledby="doctor-profile-shankar-title">
+    <div class="doctor-dialog-header">
+      <img class="doctor-dialog-photo" src="assets/doctor-shankar-zanwar.jpg" alt="डॉ. शंकर झंवर" data-en-alt="Dr. Shankar Zanwar" loading="lazy" decoding="async">
+      <div>
+        <p class="section-kicker" data-en="DOCTOR PROFILE">डॉक्टर प्रोफ़ाइल</p>
+        <h2 id="doctor-profile-shankar-title">Dr. Shankar Zanwar</h2>
+        <p class="doctor-dialog-specialty" data-en="Medical Gastroenterologist · Mumbai">मेडिकल गैस्ट्रोएंटेरोलॉजिस्ट · मुंबई</p>
+        <span class="doctor-dialog-experience" data-en="19 years of experience">19 वर्षों का अनुभव</span>
+      </div>
+      <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="प्रोफ़ाइल बंद करें" data-en-aria-label="Close doctor profile" data-en="Close">बंद करें</button></form>
+    </div>
+    <div class="doctor-dialog-body">
+      <section class="doctor-profile-block">
+        <h3 data-en="About the Doctor">डॉक्टर के बारे में</h3>
+        <p data-en="Dr. Shankar Zanwar is a Consultant Medical Gastroenterologist with extensive experience in digestive and gastrointestinal disorders. He is associated with Gleneagles Hospital, Mumbai, and has previously worked with H.N. Reliance, Nanavati and Wockhardt hospitals.">डॉ. शंकर झंवर पाचन और गैस्ट्रोइंटेस्टाइनल समस्याओं के अनुभवी कंसल्टेंट मेडिकल गैस्ट्रोएंटेरोलॉजिस्ट हैं। वे मुंबई के Gleneagles Hospital से जुड़े हैं और इससे पहले H.N. Reliance, Nanavati तथा Wockhardt अस्पतालों में कार्य कर चुके हैं।</p>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Education &amp; Qualifications">शिक्षा और योग्यताएँ</h3>
+        <ul><li>MBBS – Maharashtra University of Health Sciences</li><li>MD – General Medicine, Shri M.P. Shah Government Medical College</li><li>DNB – Gastroenterology, Apollo Main Hospital, Chennai</li><li>Advanced Endoscopy Training – CMC Vellore</li><li>Fellowship in Neurogastroenterology – Ajou University, South Korea</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Areas of Expertise">विशेषज्ञता के क्षेत्र</h3>
+        <ul><li>Advanced Endoscopy</li><li>ERCP and Endoscopic Ultrasound (EUS)</li><li data-en="Digestive and swallowing disorders">पाचन और निगलने संबंधी समस्याएँ</li><li data-en="Pancreatic and biliary diseases">अग्न्याशय और पित्त संबंधी रोग</li><li>Neurogastroenterology</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Awards &amp; Recognition">पुरस्कार और सम्मान</h3>
+        <ul><li>Torrent Young Scholar Award in Gastroenterology</li><li>Young Investigator Award – Asia Pacific Digestive Week (2019)</li></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="doctor-dialog" id="doctor-profile-hrishikesh" aria-labelledby="doctor-profile-hrishikesh-title">
+    <div class="doctor-dialog-header">
+      <img class="doctor-dialog-photo" src="assets/doctor-hrishi-marda.jpg" alt="डॉ. ऋषि मर्दा" data-en-alt="Dr. Hrishikesh Marda" loading="lazy" decoding="async">
+      <div>
+        <p class="section-kicker" data-en="DOCTOR PROFILE">डॉक्टर प्रोफ़ाइल</p>
+        <h2 id="doctor-profile-hrishikesh-title">Dr. Hrishikesh Marda</h2>
+        <p class="doctor-dialog-specialty" data-en="Consultant Surgical Oncologist · Wakad, Pune">कंसल्टेंट सर्जिकल ऑन्कोलॉजिस्ट · वाकड, पुणे</p>
+        <span class="doctor-dialog-experience" data-en="Around 8 years of experience">लगभग 8 वर्षों का अनुभव</span>
+      </div>
+      <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="प्रोफ़ाइल बंद करें" data-en-aria-label="Close doctor profile" data-en="Close">बंद करें</button></form>
+    </div>
+    <div class="doctor-dialog-body">
+      <section class="doctor-profile-block">
+        <h3 data-en="About the Doctor">डॉक्टर के बारे में</h3>
+        <p data-en="Dr. Hrishikesh Marda is a Consultant Surgical Oncologist (Cancer Surgeon) practising in Wakad, Pune. His training includes surgical oncology and thoracic surgical oncology.">डॉ. ऋषिकेश मर्दा पुणे के वाकड में प्रैक्टिस करने वाले कंसल्टेंट सर्जिकल ऑन्कोलॉजिस्ट (कैंसर सर्जन) हैं। उन्होंने सर्जिकल ऑन्कोलॉजी और थोरैसिक सर्जिकल ऑन्कोलॉजी में प्रशिक्षण प्राप्त किया है।</p>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Education &amp; Qualifications">शिक्षा और योग्यताएँ</h3>
+        <ul><li>MBBS – LTMMC, Sion, Mumbai</li><li>MS – General Surgery, GMC Nagpur</li><li>DrNB – Surgical Oncology, Bombay Hospital, Mumbai</li><li>Thoracic Surgical Oncology Training – Tata Memorial Hospital, Mumbai</li></ul>
+      </section>
+      <section class="doctor-profile-block">
+        <h3 data-en="Specialization">विशेषज्ञता</h3>
+        <ul><li data-en="Surgical Oncology (Cancer Surgery)">सर्जिकल ऑन्कोलॉजी (कैंसर सर्जरी)</li><li data-en="Thoracic Surgical Oncology">थोरैसिक सर्जिकल ऑन्कोलॉजी</li></ul>
+      </section>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="footer-inner wrap">
       <p><strong>स्वास्थ्य से समृद्धि 2026</strong> · <span data-en="All experiences are free · OPEN FOR ALL">सभी अनुभव निःशुल्क · OPEN FOR ALL</span></p>
@@ -997,7 +1229,7 @@
       let totalMatches = 0;
 
       searchGroups.forEach((group) => {
-        const cards = group.querySelectorAll(".experience-card, .activity-card, .session-card, .partner-card");
+        const cards = group.querySelectorAll(".experience-card, .activity-card, .session-card, .partner-card, .title-sponsor-card");
         let groupMatches = 0;
 
         cards.forEach((card) => {
@@ -1073,6 +1305,26 @@
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
       filterSearchResults();
+    });
+
+    document.querySelectorAll("[data-profile-dialog]").forEach((trigger) => {
+      const dialog = document.getElementById(trigger.dataset.profileDialog);
+      if (!(dialog instanceof HTMLDialogElement)) {
+        throw new Error(`Missing doctor profile dialog: ${trigger.dataset.profileDialog}`);
+      }
+      trigger.addEventListener("click", () => dialog.showModal());
+    });
+
+    document.querySelectorAll(".doctor-dialog").forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
     });
 
     const countdownTimer = document.getElementById("countdownTimer");

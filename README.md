@@ -8,4 +8,6 @@ The homepage opens with the event poster in `assets/event-poster.jpg`, with link
 
 English is the default language; visitors can switch to Hindi. Sticky section tabs link to the exhibitor overview, experiences, doctor talks, yoga, PhyscGym scorecard and visit information. The scorecard is fitness information only, not a medical diagnosis.
 
+Doctor talk cards open bilingual profile dialogs. The sponsor section highlights Giriraj Amit Mohatta as title sponsor, with Mane Care Hospital and PhySCGym as supporting partners.
+
 Live site: https://hedaprateek.github.io/mnm-ichalkaranji/
