@@ -166,6 +166,125 @@
     .score-group { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
     .score-group h3 { margin: 0; color: var(--green); font-size: 15px; }
     .score-note { margin-top: 12px !important; font-size: 12px; }
+    .stall-finder {
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 14px 35px rgba(18, 53, 27, .045);
+    }
+    .stall-finder-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+    .stall-finder-heading h3 { margin: 0; color: var(--green-dark); font-family: var(--serif); font-size: clamp(21px, 2.5vw, 27px); font-weight: 600; }
+    .stall-finder-heading p { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .stall-finder-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: 18px; }
+    .stall-map-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: #f5f4e9; }
+    .stall-map-card h4 { margin: 0 0 10px; color: var(--green-dark); font-size: 13px; }
+    .stall-map-exit, .stall-map-entry { color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-align: center; }
+    .stall-map-exit { margin: 0 0 7px; text-align: left; }
+    .stall-map-entry { margin: 8px 0 0; }
+    .stall-floorplan {
+      display: grid;
+      grid-template-columns: minmax(34px, 1fr) minmax(22px, .58fr) minmax(34px, 1fr) minmax(34px, 1fr) minmax(22px, .58fr) minmax(34px, 1fr);
+      grid-template-rows: repeat(9, minmax(39px, auto));
+      gap: 4px;
+      padding: 9px;
+      border: 1px solid #d5ddc9;
+      border-radius: 12px;
+      background: #fffdf7;
+    }
+    .stall-map-booth {
+      display: grid;
+      min-width: 0;
+      min-height: 39px;
+      place-items: center;
+      padding: 2px;
+      border: 1px solid #b9cbb0;
+      border-radius: 7px;
+      background: #edf4e8;
+      color: var(--green-dark);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, color .16s ease, transform .16s ease;
+    }
+    .stall-map-booth:hover { transform: scale(1.04); border-color: var(--green); }
+    .stall-map-booth[aria-pressed="true"] { border-color: var(--green-dark); background: var(--green-dark); color: #fff; box-shadow: 0 2px 8px rgba(23, 67, 45, .2); }
+    .stall-map-booth:focus-visible, .stall-option:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .stall-map-number { font-family: var(--serif); font-size: 15px; font-weight: 800; line-height: 1; }
+    .stall-walkway {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      overflow: hidden;
+      border-radius: 7px;
+      background: #f1efdf;
+      color: #347d79;
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .stall-walkway span { display: block; }
+    .stall-exit-marker { display: grid; place-items: center; border-radius: 7px; background: #fff3d8; color: #85610d; font-size: 9px; font-weight: 900; }
+    .stall-map-legend { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .stall-directory-panel { min-width: 0; }
+    .stall-selection {
+      min-height: 90px;
+      margin-bottom: 12px;
+      padding: 13px 15px;
+      border: 1px solid #d6c58e;
+      border-radius: 13px;
+      background: #fff7e6;
+    }
+    .stall-selection .section-kicker { margin: 0 0 4px; }
+    .stall-selection h4 { margin: 0; color: var(--green-dark); font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+    .stall-selection p:last-child { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .stall-search-label { display: block; margin: 0 0 6px; color: var(--green-dark); font-size: 12px; font-weight: 800; }
+    .stall-search {
+      width: 100%;
+      min-height: 44px;
+      margin-bottom: 9px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+    .stall-search:focus-visible { outline: 3px solid rgba(219, 169, 54, .35); border-color: var(--green); }
+    .stall-directory {
+      display: grid;
+      max-height: 478px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      overflow-y: auto;
+      padding: 2px 4px 2px 2px;
+      overscroll-behavior: contain;
+    }
+    .stall-option {
+      display: grid;
+      min-width: 0;
+      min-height: 64px;
+      grid-template-columns: 39px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease;
+    }
+    .stall-option:hover, .stall-option[aria-pressed="true"] { border-color: var(--green); background: #f1f5e9; }
+    .stall-option-number { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #edf1df; color: var(--green-dark); font-size: 11px; font-weight: 900; }
+    .stall-option[aria-pressed="true"] .stall-option-number { background: var(--green-dark); color: #fff; }
+    .stall-option-name { min-width: 0; font-size: 11px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+    .stall-option[hidden], .stall-map-booth[hidden] { display: none; }
+    .stall-no-results { margin: 10px 2px 0; color: var(--muted); font-size: 12px; }
+    .stall-no-results[hidden] { display: none; }
+    .stall-list-note { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     #overview, #exhibitors, #health-score, #experiences, #doctor-sessions, #daily-schedule, #partners {
       scroll-margin-top: 64px;
     }
@@ -554,6 +673,13 @@
       }
       .experience-grid, .session-grid, .partner-grid { grid-template-columns: 1fr; }
       .score-grid { grid-template-columns: 1fr; }
+      .stall-finder { padding: 15px; }
+      .stall-finder-heading { align-items: start; flex-direction: column; gap: 6px; }
+      .stall-finder-layout { grid-template-columns: 1fr; }
+      .stall-map-card { padding: 11px; }
+      .stall-floorplan { grid-template-rows: repeat(9, minmax(38px, auto)); gap: 3px; padding: 7px; }
+      .stall-map-booth { min-height: 38px; }
+      .stall-directory { max-height: 390px; }
       .daily-schedule { margin-top: 30px; padding: 17px; }
       .daily-schedule-heading { align-items: start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
       .activity-grid { grid-template-columns: 1fr; }
@@ -712,10 +838,78 @@
     <section class="section" id="exhibitors" aria-labelledby="exhibitors-title">
       <div class="wrap">
         <p class="section-kicker" data-en="DISCOVER">जानिए</p>
-        <h2 id="exhibitors-title" data-en="33 Exhibitors">33 प्रदर्शक</h2>
+        <h2 id="exhibitors-title" data-en="Exhibitors &amp; Stall Map">प्रदर्शक और स्टॉल मैप</h2>
         <div class="info-card">
-          <p data-en="Meet 33 exhibitors showcasing products, services and solutions across health, fitness, nutrition, healthcare and wellness.">स्वास्थ्य, फिटनेस, पोषण, हेल्थकेयर और वेलनेस से जुड़े products, services और solutions पेश करने वाले 33 प्रदर्शकों से मिलें।</p>
-          <p data-en="The full exhibitor directory will be shared once the stall list is final.">पूरी stall directory, stall list तय होने के बाद साझा की जाएगी।</p>
+          <p data-en="Browse the current stall list and find each exhibitor on the floor plan. Select a name or stall number to highlight its location.">मौजूदा स्टॉल सूची देखें और फ्लोर प्लान पर हर प्रदर्शक की जगह खोजें। लोकेशन देखने के लिए नाम या स्टॉल नंबर चुनें।</p>
+        </div>
+        <div class="stall-finder">
+          <div class="stall-finder-heading">
+            <div>
+              <p class="section-kicker" data-en="FIND YOUR WAY">अपना रास्ता खोजें</p>
+              <h3 data-en="Explore the booth layout">बूथ लेआउट देखें</h3>
+            </div>
+            <p data-en="The booth positions and visitor flow follow the latest event layout. Four stall names are still to be confirmed.">बूथ की जगह और आगंतुकों का रास्ता नवीनतम इवेंट लेआउट के अनुसार है। चार स्टॉल के नाम अभी तय होने बाकी हैं।</p>
+          </div>
+          <div class="stall-finder-layout">
+            <div class="stall-map-card">
+              <h4 data-en="Interactive floor plan · 33 numbered stalls">इंटरैक्टिव फ्लोर प्लान · 33 स्टॉल</h4>
+              <p class="stall-map-exit" data-en="← EXIT">← बाहर निकलें</p>
+              <div class="stall-floorplan" id="stallFloorplan" role="group" aria-label="Interactive booth map" data-en-aria-label="Interactive booth map">
+                <div class="stall-walkway" style="grid-area:1 / 2 / 10 / 3" aria-hidden="true"><span>↑</span><span>↑</span><span>↑</span></div>
+                <div class="stall-walkway" style="grid-area:1 / 5 / 10 / 6" aria-hidden="true"><span>↓</span><span>↑</span><span>↓</span><span>↑</span></div>
+                <div class="stall-exit-marker" style="grid-area:1 / 1" aria-hidden="true">EXIT</div>
+              </div>
+              <p class="stall-map-entry" data-en="ENTRY ↑">प्रवेश ↑</p>
+              <p class="stall-map-legend" data-en="Select a numbered booth to see its exhibitor. Arrows show the visitor flow.">प्रदर्शक देखने के लिए स्टॉल नंबर चुनें। तीर आगंतुकों का रास्ता दिखाते हैं।</p>
+            </div>
+            <div class="stall-directory-panel">
+              <div class="stall-selection" aria-live="polite">
+                <p class="section-kicker" data-en="STALL DETAILS">स्टॉल की जानकारी</p>
+                <h4 id="selectedStallTitle" data-en="Select a stall to see its location">लोकेशन देखने के लिए स्टॉल चुनें</h4>
+                <p id="selectedStallHint" data-en="Choose a name from the list or tap a booth on the map.">सूची में से नाम चुनें या मैप पर बूथ दबाएँ।</p>
+              </div>
+              <label class="stall-search-label" for="stallSearch" data-en="Search stalls">स्टॉल खोजें</label>
+              <input class="stall-search" id="stallSearch" type="search" autocomplete="off" placeholder="Search by name or stall number" data-en-placeholder="Search by name or stall number" aria-describedby="stallSearchStatus">
+              <p class="section-kicker" data-en="STALL DIRECTORY">स्टॉल सूची</p>
+              <div class="stall-directory" id="stallDirectory">
+                <button class="stall-option" type="button" data-stall="01"><span class="stall-option-number">01</span><span class="stall-option-name">Anssi Wellness</span></button>
+                <button class="stall-option" type="button" data-stall="02"><span class="stall-option-number">02</span><span class="stall-option-name">Madhumitra</span></button>
+                <button class="stall-option" type="button" data-stall="03"><span class="stall-option-number">03</span><span class="stall-option-name">Samay Mitra App</span></button>
+                <button class="stall-option" type="button" data-stall="04"><span class="stall-option-number">04</span><span class="stall-option-name" data-en="Exhibitor details coming soon">प्रदर्शक की जानकारी जल्द आएगी</span></button>
+                <button class="stall-option" type="button" data-stall="05"><span class="stall-option-number">05</span><span class="stall-option-name">Nityam Dipakam</span></button>
+                <button class="stall-option" type="button" data-stall="06"><span class="stall-option-number">06</span><span class="stall-option-name">Komplyte</span></button>
+                <button class="stall-option" type="button" data-stall="07"><span class="stall-option-number">07</span><span class="stall-option-name">श्री गव्यम</span></button>
+                <button class="stall-option" type="button" data-stall="08"><span class="stall-option-number">08</span><span class="stall-option-name" data-en="Exhibitor details coming soon">प्रदर्शक की जानकारी जल्द आएगी</span></button>
+                <button class="stall-option" type="button" data-stall="09"><span class="stall-option-number">09</span><span class="stall-option-name">Amoghsiddhi Ayurvedic</span></button>
+                <button class="stall-option" type="button" data-stall="10"><span class="stall-option-number">10</span><span class="stall-option-name">Swarnam Dairy</span></button>
+                <button class="stall-option" type="button" data-stall="11"><span class="stall-option-number">11</span><span class="stall-option-name">Pushkaraj Industries pvt ltd</span></button>
+                <button class="stall-option" type="button" data-stall="12" data-search="Akshay Blood Center Akshay Blood Bank Center Miraj"><span class="stall-option-number">12</span><span class="stall-option-name">अक्षय ब्लड सेन्टर मिरज</span></button>
+                <button class="stall-option" type="button" data-stall="13" data-search="Akshay Blood Center Akshay Blood Bank Center Miraj"><span class="stall-option-number">13</span><span class="stall-option-name">अक्षय ब्लड सेन्टर मिरज</span></button>
+                <button class="stall-option" type="button" data-stall="14"><span class="stall-option-number">14</span><span class="stall-option-name">Eat Raeat</span></button>
+                <button class="stall-option" type="button" data-stall="15"><span class="stall-option-number">15</span><span class="stall-option-name">Daily Monk Protein</span></button>
+                <button class="stall-option" type="button" data-stall="16"><span class="stall-option-number">16</span><span class="stall-option-name">Royal Eats</span></button>
+                <button class="stall-option" type="button" data-stall="17"><span class="stall-option-number">17</span><span class="stall-option-name">Nilflix</span></button>
+                <button class="stall-option" type="button" data-stall="18"><span class="stall-option-number">18</span><span class="stall-option-name">Asha Garbhsanskar Classes</span></button>
+                <button class="stall-option" type="button" data-stall="19"><span class="stall-option-number">19</span><span class="stall-option-name">Krishna's Herbal &amp; Ayurvedic</span></button>
+                <button class="stall-option" type="button" data-stall="20"><span class="stall-option-number">20</span><span class="stall-option-name">Farmbuddy</span></button>
+                <button class="stall-option" type="button" data-stall="21"><span class="stall-option-number">21</span><span class="stall-option-name">Sai Jeevan Corporate Pvt Ltd</span></button>
+                <button class="stall-option" type="button" data-stall="22"><span class="stall-option-number">22</span><span class="stall-option-name">Dhanwardhan Health Insurance</span></button>
+                <button class="stall-option" type="button" data-stall="23"><span class="stall-option-number">23</span><span class="stall-option-name">Purnasya Coldpress Oil</span></button>
+                <button class="stall-option" type="button" data-stall="24"><span class="stall-option-number">24</span><span class="stall-option-name">Dattashanti Agro- Milletz</span></button>
+                <button class="stall-option" type="button" data-stall="25"><span class="stall-option-number">25</span><span class="stall-option-name">Sandhu Pharmaceuticals</span></button>
+                <button class="stall-option" type="button" data-stall="26"><span class="stall-option-number">26</span><span class="stall-option-name">Baidyanath Ayurvedic</span></button>
+                <button class="stall-option" type="button" data-stall="27"><span class="stall-option-number">27</span><span class="stall-option-name">Swarnaras Jaggery</span></button>
+                <button class="stall-option" type="button" data-stall="28"><span class="stall-option-number">28</span><span class="stall-option-name">Chhaya Organics</span></button>
+                <button class="stall-option" type="button" data-stall="29"><span class="stall-option-number">29</span><span class="stall-option-name" data-en="Exhibitor details coming soon">प्रदर्शक की जानकारी जल्द आएगी</span></button>
+                <button class="stall-option" type="button" data-stall="30"><span class="stall-option-number">30</span><span class="stall-option-name">Monica Chandak</span></button>
+                <button class="stall-option" type="button" data-stall="31"><span class="stall-option-number">31</span><span class="stall-option-name">The Juice Farms</span></button>
+                <button class="stall-option" type="button" data-stall="32"><span class="stall-option-number">32</span><span class="stall-option-name" data-en="Exhibitor details coming soon">प्रदर्शक की जानकारी जल्द आएगी</span></button>
+                <button class="stall-option" type="button" data-stall="33"><span class="stall-option-number">33</span><span class="stall-option-name">Tulsi Foods</span></button>
+              </div>
+              <p class="stall-no-results" id="stallNoResults" data-en="No stalls match your search." hidden>कोई स्टॉल नहीं मिला।</p>
+              <p class="stall-list-note" id="stallSearchStatus" role="status" aria-live="polite" data-en="Stall 12 and 13 are listed for the same exhibitor.">स्टॉल 12 और 13 एक ही प्रदर्शक के लिए हैं।</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1155,7 +1349,127 @@
     const languageToggle = document.getElementById("languageToggle");
     const searchGroups = document.querySelectorAll("[data-search-group]");
     const eventShareLink = document.getElementById("whatsappShare");
+    const stallSearchInput = document.getElementById("stallSearch");
+    const stallDirectory = document.getElementById("stallDirectory");
+    const stallFloorplan = document.getElementById("stallFloorplan");
+    const stallNoResults = document.getElementById("stallNoResults");
+    const stallSearchStatus = document.getElementById("stallSearchStatus");
+    const selectedStallTitle = document.getElementById("selectedStallTitle");
+    const selectedStallHint = document.getElementById("selectedStallHint");
+    const stallOptions = Array.from(document.querySelectorAll(".stall-option"));
+    const stallMapPositions = {
+      "01": [9, 6], "02": [8, 6], "03": [7, 6], "04": [6, 6], "05": [5, 6],
+      "06": [4, 6], "07": [3, 6], "08": [2, 6], "09": [1, 6],
+      "10": [1, 4], "11": [2, 4], "12": [3, 4], "13": [4, 4], "14": [5, 4],
+      "15": [6, 4], "16": [7, 4], "17": [8, 4],
+      "18": [9, 1], "19": [8, 3], "20": [8, 1], "21": [7, 3], "22": [7, 1],
+      "23": [6, 3], "24": [6, 1], "25": [5, 3], "26": [5, 1], "27": [4, 3],
+      "28": [4, 1], "29": [3, 3], "30": [3, 1], "31": [2, 3], "32": [2, 1],
+      "33": [1, 3]
+    };
+    const stallMapButtons = new Map();
     let currentLanguage = "en";
+    let selectedStall = null;
+
+    function selectStall(stallNumber) {
+      selectedStall = stallNumber;
+      stallOptions.forEach((option) => {
+        option.setAttribute("aria-pressed", String(option.dataset.stall === stallNumber));
+      });
+      stallMapButtons.forEach((button, number) => {
+        button.setAttribute("aria-pressed", String(number === stallNumber));
+      });
+      updateSelectedStall();
+    }
+
+    function updateSelectedStall() {
+      if (!selectedStall) {
+        selectedStallTitle.textContent = currentLanguage === "en"
+          ? "Select a stall to see its location"
+          : "लोकेशन देखने के लिए स्टॉल चुनें";
+        selectedStallHint.textContent = currentLanguage === "en"
+          ? "Choose a name from the list or tap a booth on the map."
+          : "सूची में से नाम चुनें या मैप पर बूथ दबाएँ।";
+        return;
+      }
+
+      const option = stallOptions.find((item) => item.dataset.stall === selectedStall);
+      const name = option.querySelector(".stall-option-name").textContent;
+      selectedStallTitle.textContent = currentLanguage === "en"
+        ? `Stall ${selectedStall} · ${name}`
+        : `स्टॉल ${selectedStall} · ${name}`;
+      selectedStallHint.textContent = currentLanguage === "en"
+        ? "Location highlighted on the booth map."
+        : "बूथ मैप पर लोकेशन हाइलाइट की गई है।";
+    }
+
+    function filterStalls() {
+      const query = stallSearchInput.value.trim().toLowerCase();
+      const numericQuery = /^\d+$/.test(query);
+      let matches = 0;
+
+      stallOptions.forEach((option) => {
+        const stallNumber = option.dataset.stall;
+        const name = `${option.querySelector(".stall-option-name").textContent} ${option.dataset.search || ""}`.toLowerCase();
+        const match = !query || (numericQuery
+          ? stallNumber === query.padStart(2, "0")
+          : `${stallNumber} ${name}`.includes(query));
+        option.hidden = !match;
+        stallMapButtons.get(stallNumber).hidden = !match;
+        if (match) matches += 1;
+      });
+
+      if (selectedStall && stallOptions.find((option) => option.dataset.stall === selectedStall).hidden) {
+        selectedStall = null;
+        stallOptions.forEach((option) => option.setAttribute("aria-pressed", "false"));
+        stallMapButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+        updateSelectedStall();
+      } else {
+        updateSelectedStall();
+      }
+
+      stallNoResults.hidden = matches > 0;
+      stallSearchStatus.textContent = !query
+        ? currentLanguage === "en"
+          ? "Stall 12 and 13 are listed for the same exhibitor."
+          : "स्टॉल 12 और 13 एक ही प्रदर्शक के लिए हैं।"
+        : currentLanguage === "en"
+          ? `${matches} ${matches === 1 ? "stall" : "stalls"} found.`
+          : `${matches} स्टॉल मिले।`;
+
+      stallMapButtons.forEach((button, stallNumber) => {
+        const option = stallOptions.find((item) => item.dataset.stall === stallNumber);
+        const name = option.querySelector(".stall-option-name").textContent;
+        button.setAttribute("aria-label", currentLanguage === "en"
+          ? `Stall ${stallNumber}: ${name}`
+          : `स्टॉल ${stallNumber}: ${name}`);
+      });
+    }
+
+    function createStallMap() {
+      stallOptions.forEach((option) => {
+        const stallNumber = option.dataset.stall;
+        const position = stallMapPositions[stallNumber];
+        if (!position) throw new Error(`Missing floor-plan position for stall ${stallNumber}`);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "stall-map-booth";
+        button.dataset.stall = stallNumber;
+        button.style.gridArea = `${position[0]} / ${position[1]}`;
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", `स्टॉल ${stallNumber}`);
+        const number = document.createElement("span");
+        number.className = "stall-map-number";
+        number.textContent = stallNumber;
+        button.append(number);
+        button.addEventListener("click", () => selectStall(stallNumber));
+        stallFloorplan.append(button);
+        stallMapButtons.set(stallNumber, button);
+
+        option.addEventListener("click", () => selectStall(stallNumber));
+      });
+    }
 
     const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
@@ -1226,6 +1540,7 @@
         ? "Swasthya se Samruddhi 2026 | Health & Wellness Expo"
         : "स्वास्थ्य से समृद्धि 2026 | HEALTH & WELLNESS EXPO";
       filterSearchResults();
+      filterStalls();
       updateWhatsAppLinks();
       updateCountdown();
     }
@@ -1239,6 +1554,9 @@
       event.preventDefault();
       filterSearchResults();
     });
+    createStallMap();
+    filterStalls();
+    stallSearchInput.addEventListener("input", filterStalls);
 
     document.querySelectorAll("[data-profile-dialog]").forEach((trigger) => {
       const dialog = document.getElementById(trigger.dataset.profileDialog);
