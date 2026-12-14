@@ -10,4 +10,38 @@ English is the default language; visitors can switch to Hindi. Sticky section ta
 
 Doctor talk cards open bilingual profile dialogs. The sponsor section highlights Giriraj Amit Mohatta as title sponsor, with Mane Care Hospital and PhySCGym as supporting partners.
 
+Stalls Booked
+1. Anssi Wellness 
+2. ⁠Madhumitra 
+3. ⁠Samay Mitra App 
+4. ⁠..
+5. ⁠Nityam Dipakam 
+6. ⁠Komplyte
+7. श्री गव्यम 
+8. ⁠
+9. Amoghsiddhi Ayurvedic 
+10. Swarnam Dairy 
+11. Pushkaraj Industries pvt ltd
+12. ⁠& 13. अक्षय ब्लड सेन्टर मिरज 
+14. ⁠Eat Raeat 
+15. Daily Monk Protein 
+16. Royal Eats 
+17. ⁠Nilflix
+18. Asha Garbhsanskar Classes 
+19. Krishna's Herbal & Ayurvedic 
+20. ⁠Farmbuddy 
+21. ⁠Sai Jeevan Corporate Pvt Ltd 
+22. ⁠Dhanwardhan Health Insurance 
+23. ⁠Purnasya Coldpress Oil 
+24. Dattashanti Agro- Milletz 
+25. Sandhu Pharmaceuticals 
+26. Baidyanath Ayurvedic 
+27. ⁠Swarnaras Jaggery 
+28. ⁠Chhaya Organics
+29. 
+30. Monica Chandak 
+31. The Juice Farms
+32. ⁠..
+33. ⁠Tulsi Foods
+34. 
 Live site: https://hedaprateek.github.io/mnm-ichalkaranji/
