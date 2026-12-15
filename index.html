@@ -149,7 +149,15 @@
     .explore-title { margin: 20px 0 10px; color: var(--green); font-size: 18px; }
     .explore-grid, .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .explore-tile {
+      display: grid;
       width: 100%;
+      grid-template-columns: 58px minmax(0, 1fr);
+      grid-template-areas:
+        "image number"
+        "image title"
+        "image detail";
+      align-items: start;
+      column-gap: 11px;
       min-height: 112px;
       padding: 13px;
       border: 1px solid var(--line);
@@ -162,14 +170,15 @@
       transition: border-color .2s ease, transform .2s ease;
       cursor: pointer;
     }
+    .explore-tile-icon { display: grid; width: 58px; height: 74px; grid-area: image; place-items: center; border-radius: 10px; background: var(--lime); font-size: 32px; line-height: 1; }
     .explore-tile:hover { transform: translateY(-2px); border-color: var(--green); }
     .explore-tile:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-    .explore-tile span { display: block; color: var(--orange); font-size: 12px; font-weight: 800; }
-    .explore-tile strong { display: block; margin-top: 5px; color: var(--green); }
-    .explore-tile small { display: block; margin-top: 3px; color: var(--muted); }
+    .explore-tile-number { grid-area: number; color: var(--orange); font-size: 12px; font-weight: 800; }
+    .explore-tile strong { grid-area: title; margin-top: 3px; color: var(--green); line-height: 1.3; }
+    .explore-tile small { grid-area: detail; margin-top: 3px; color: var(--muted); line-height: 1.35; }
     .info-card h3 { margin: 0 0 7px; color: var(--green); font-size: 16px; }
     .info-card p { margin: 6px 0; color: var(--muted); }
-    .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
     .score-group { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
     .score-group h3 { margin: 0; color: var(--green); font-size: 15px; }
     .score-note { margin-top: 12px !important; font-size: 12px; }
@@ -185,6 +194,8 @@
     .stall-finder-heading h3 { margin: 0; color: var(--green-dark); font-family: var(--serif); font-size: clamp(21px, 2.5vw, 27px); font-weight: 600; }
     .stall-finder-heading p { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .stall-finder-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: 18px; }
+    /* TEMPORARY: remove this modifier when restoring the two-column floor plan. */
+    .stall-finder-layout.stall-directory-only { grid-template-columns: minmax(0, 1fr); }
     .stall-map-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: #f5f4e9; }
     .stall-map-card h4 { margin: 0 0 10px; color: var(--green-dark); font-size: 13px; }
     .stall-map-exit, .stall-map-entry { color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-align: center; }
@@ -233,6 +244,7 @@
     .stall-exit-marker { display: grid; place-items: center; border-radius: 7px; background: #fff3d8; color: #85610d; font-size: 9px; font-weight: 900; }
     .stall-map-legend { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .stall-directory-panel { min-width: 0; }
+    .stall-directory-only .stall-option { grid-template-columns: minmax(0, 1fr); }
     .stall-selection {
       min-height: 90px;
       margin-bottom: 12px;
@@ -286,13 +298,15 @@
     }
     .stall-option:hover, .stall-option[aria-pressed="true"] { border-color: var(--green); background: #f1f5e9; }
     .stall-option-number { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #edf1df; color: var(--green-dark); font-size: 11px; font-weight: 900; }
+    /* TEMPORARY: comment out this rule when restoring the numbered floor-plan view. */
+    #stallDirectory .stall-option-number { display: none; }
     .stall-option[aria-pressed="true"] .stall-option-number { background: var(--green-dark); color: #fff; }
     .stall-option-name { min-width: 0; font-size: 11px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
     .stall-option[hidden], .stall-map-booth[hidden] { display: none; }
     .stall-no-results { margin: 10px 2px 0; color: var(--muted); font-size: 12px; }
     .stall-no-results[hidden] { display: none; }
     .stall-list-note { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    #overview, #exhibitors, #experiences, #doctor-sessions, #partners {
+    #overview, #exhibitors, #experiences, #doctor-sessions, #yoga, #health-score, #partners {
       scroll-margin-top: 64px;
     }
     .button {
@@ -560,7 +574,9 @@
     .session-time span { color: var(--green-dark); font-size: 10px; font-weight: 800; line-height: 1.4; letter-spacing: .01em; }
     .session-time strong { margin-top: 8px; color: var(--green-dark); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1; }
     .session-time small { margin-top: 5px; color: var(--muted); font-size: 10px; }
-    .session-topic { margin: 0 0 9px; padding-left: 10px; border-left: 3px solid var(--orange); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1.45; }
+    .session-topic-row { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; }
+    .session-topic-icon { display: block; width: 48px; height: 48px; flex: none; border: 1px solid var(--line); border-radius: 12px; background: #fff; object-fit: contain; }
+    .session-topic { min-width: 0; margin: 0; padding-left: 10px; border-left: 3px solid var(--orange); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1.45; }
     .session-person h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
     .session-city { margin: 4px 0 12px; color: var(--muted); font-size: 11px; }
     .profile-trigger {
@@ -577,6 +593,24 @@
     }
     .profile-trigger:hover { color: var(--green-dark); }
     .profile-trigger:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .session-person-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .session-register {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      padding: 5px 9px;
+      border: 1px solid rgba(22, 89, 61, .2);
+      border-radius: 999px;
+      background: #edf1df;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .session-register:hover { background: #e2e9d2; color: var(--green-dark); }
+    .session-register:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
     .session-details { position: relative; z-index: 1; }
     .session-summary { max-width: 500px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .schedule-note {
@@ -696,6 +730,10 @@
       .hero-actions { gap: 8px; }
       .hero-actions .button { padding-inline: 13px; font-size: 12px; }
       .expo-tabs { gap: 6px; padding-inline: 12px; }
+      .explore-tile { grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; min-height: 104px; padding: 10px; }
+      .explore-tile-image { width: 44px; height: 62px; }
+      .explore-tile strong { font-size: 12px; line-height: 1.28; }
+      .explore-tile small { font-size: 10px; }
       .countdown-bar { grid-template-columns: 1fr; padding: 19px; }
       .countdown-grid { gap: 6px; }
       .countdown-unit { flex: 1; min-width: 0; padding-inline: 5px; }
@@ -738,6 +776,9 @@
         padding: 14px;
       }
       .session-photo { grid-area: photo; width: 72px; height: 92px; }
+      .session-topic-row { gap: 8px; }
+      .session-topic-icon { width: 42px; height: 42px; }
+      .session-topic { font-size: 11px; }
       .session-person { grid-area: person; align-self: end; }
       .session-details { grid-area: details; }
       .session-person h3 { font-size: 19px; }
@@ -845,11 +886,11 @@
 
   <nav class="expo-tabs" aria-label="मुख्य सेक्शन" data-en-aria-label="Expo sections">
     <a href="#overview" data-en="Overview">परिचय</a>
-    <a href="#exhibitors" data-en="Exhibitors &amp; Stall Map">प्रदर्शक और स्टॉल मैप</a>
+    <a href="#exhibitors" data-en="Exhibitors &amp; Stall List">प्रदर्शक और स्टॉल सूची</a>
     <a href="#experiences" data-en="Experience Zones">अनुभव ज़ोन</a>
     <a href="#doctor-sessions" data-en="Doctor Talk Shows">डॉक्टर टॉक शो</a>
-    <button type="button" aria-haspopup="dialog" aria-controls="yoga-dialog" data-info-dialog="yoga-dialog" data-en="Disease-Based Yoga">रोग अनुसार योग</button>
-    <button type="button" aria-haspopup="dialog" aria-controls="score-dialog" data-info-dialog="score-dialog" data-en="PhyscGym Health Score">PhyscGym हेल्थ स्कोर</button>
+    <a href="#yoga" data-en="Disease-Based Yoga">रोग अनुसार योग</a>
+    <a href="#health-score" data-en="PhyscGym Health Score">PhyscGym हेल्थ स्कोर</a>
     <button type="button" aria-haspopup="dialog" aria-controls="visit-dialog" data-info-dialog="visit-dialog" data-en="Plan Your Visit">Plan Your Visit</button>
   </nav>
 
@@ -869,12 +910,12 @@
         </div>
         <h3 class="explore-title" data-en="Discover. Experience. Shop. Live Better.">जानें। अनुभव करें। खरीदें। बेहतर जिएँ।</h3>
         <div class="explore-grid">
-          <a class="explore-tile" href="#exhibitors"><span>01</span><strong data-en="Exhibitors &amp; Stall Map">प्रदर्शक और स्टॉल मैप</strong><small data-en="Explore the booth layout">बूथ लेआउट देखें</small></a>
-          <a class="explore-tile" href="#experiences"><span>02</span><strong data-en="3 Experience Zones">3 अनुभव ज़ोन</strong><small data-en="Open daily · 1–9 PM">रोज़ · दोपहर 1–9 बजे</small></a>
-          <a class="explore-tile" href="#doctor-sessions"><span>03</span><strong data-en="Doctor Talk Shows">डॉक्टर टॉक शो</strong><small data-en="Meet specialist doctors">विशेषज्ञ डॉक्टरों से मिलें</small></a>
-          <button class="explore-tile" type="button" aria-haspopup="dialog" aria-controls="yoga-dialog" data-info-dialog="yoga-dialog"><span>04</span><strong data-en="Disease-Based Morning Yoga">रोग अनुसार योग</strong><small data-en="Condition-focused sessions">स्वास्थ्य अनुसार योग सत्र</small></button>
-          <button class="explore-tile" type="button" aria-haspopup="dialog" aria-controls="score-dialog" data-info-dialog="score-dialog"><span>05</span><strong data-en="PhyscGym — Your Health Scorecard">PhyscGym — आपका हेल्थ स्कोरकार्ड</strong><small data-en="Fitness assessment">फिटनेस आकलन</small></button>
-          <button class="explore-tile" type="button" aria-haspopup="dialog" aria-controls="visit-dialog" data-info-dialog="visit-dialog"><span>06</span><strong data-en="Plan Your Visit">Plan Your Visit</strong><small data-en="Dates, hours &amp; venue">तारीख, समय और स्थान</small></button>
+          <a class="explore-tile" href="#exhibitors"><span class="explore-tile-icon" aria-hidden="true">🏬</span><span class="explore-tile-number">01</span><strong data-en="Exhibitors &amp; Stall List">प्रदर्शक और स्टॉल सूची</strong><small data-en="Browse the exhibitors">प्रदर्शकों की सूची देखें</small></a>
+          <a class="explore-tile" href="#experiences"><span class="explore-tile-icon" aria-hidden="true">🧪</span><span class="explore-tile-number">02</span><strong data-en="3 Experience Zones">3 अनुभव ज़ोन</strong><small data-en="Open daily · 1–9 PM">रोज़ · दोपहर 1–9 बजे</small></a>
+          <a class="explore-tile" href="#doctor-sessions"><span class="explore-tile-icon" aria-hidden="true">🩺</span><span class="explore-tile-number">03</span><strong data-en="Doctor Talk Shows">डॉक्टर टॉक शो</strong><small data-en="Meet specialist doctors">विशेषज्ञ डॉक्टरों से मिलें</small></a>
+          <a class="explore-tile" href="#yoga"><span class="explore-tile-icon" aria-hidden="true">🧘</span><span class="explore-tile-number">04</span><strong data-en="Disease-Based Morning Yoga">रोग अनुसार योग</strong><small data-en="Condition-focused sessions">स्वास्थ्य अनुसार योग सत्र</small></a>
+          <a class="explore-tile" href="#health-score"><span class="explore-tile-icon" aria-hidden="true">📊</span><span class="explore-tile-number">05</span><strong data-en="PhyscGym — Your Health Scorecard">PhyscGym — आपका हेल्थ स्कोरकार्ड</strong><small data-en="Fitness assessment">फिटनेस आकलन</small></a>
+          <button class="explore-tile" type="button" aria-haspopup="dialog" aria-controls="visit-dialog" data-info-dialog="visit-dialog"><span class="explore-tile-icon" aria-hidden="true">📍</span><span class="explore-tile-number">06</span><strong data-en="Plan Your Visit">Plan Your Visit</strong><small data-en="Dates, hours &amp; venue">तारीख, समय और स्थान</small></button>
         </div>
       </div>
     </section>
@@ -882,16 +923,17 @@
     <section class="section" id="exhibitors" aria-labelledby="exhibitors-title">
       <div class="wrap">
         <p class="section-kicker" data-en="DISCOVER">जानिए</p>
-        <h2 id="exhibitors-title" data-en="Exhibitors &amp; Stall Map">प्रदर्शक और स्टॉल मैप</h2>
+        <h2 id="exhibitors-title" data-en="Exhibitors &amp; Stall List">प्रदर्शक और स्टॉल सूची</h2>
         <div class="stall-finder">
           <div class="stall-finder-heading">
             <div>
-              <p class="section-kicker" data-en="FIND YOUR WAY">अपना रास्ता खोजें</p>
-              <h3 data-en="Explore the booth layout">बूथ लेआउट देखें</h3>
+              <p class="section-kicker" data-en="EXHIBITORS">प्रदर्शक</p>
+              <h3 data-en="Browse exhibitors">प्रदर्शकों की सूची देखें</h3>
             </div>
-            <p data-en="The booth positions and visitor flow follow the latest event layout. Four stall names are still to be confirmed.">बूथ की जगह और आगंतुकों का रास्ता नवीनतम इवेंट लेआउट के अनुसार है। चार स्टॉल के नाम अभी तय होने बाकी हैं।</p>
+            <p data-en="Search the exhibitor list by name. Some exhibitor details are still to be confirmed.">नाम से प्रदर्शकों की सूची खोजें। कुछ प्रदर्शकों की जानकारी अभी तय होनी बाकी है।</p>
           </div>
-          <div class="stall-finder-layout">
+          <div class="stall-finder-layout stall-directory-only">
+            <!-- TEMPORARILY HIDDEN: uncomment this block and remove "stall-directory-only" to restore the interactive floor plan.
             <div class="stall-map-card">
               <h4 data-en="Interactive floor plan · 33 numbered stalls">इंटरैक्टिव फ्लोर प्लान · 33 स्टॉल</h4>
               <p class="stall-map-exit" data-en="← EXIT">← बाहर निकलें</p>
@@ -903,15 +945,18 @@
               <p class="stall-map-entry" data-en="ENTRY ↑">प्रवेश ↑</p>
               <p class="stall-map-legend" data-en="Select a numbered booth to see its exhibitor. Arrows show the visitor flow.">प्रदर्शक देखने के लिए स्टॉल नंबर चुनें। तीर आगंतुकों का रास्ता दिखाते हैं।</p>
             </div>
+            -->
             <div class="stall-directory-panel">
+              <!-- TEMPORARILY HIDDEN: selection details require the interactive floor plan.
               <div class="stall-selection" aria-live="polite">
                 <p class="section-kicker" data-en="STALL DETAILS">स्टॉल की जानकारी</p>
                 <h4 id="selectedStallTitle" data-en="Select a stall to see its location">लोकेशन देखने के लिए स्टॉल चुनें</h4>
                 <p id="selectedStallHint" data-en="Choose a name from the list or tap a booth on the map.">सूची में से नाम चुनें या मैप पर बूथ दबाएँ।</p>
               </div>
-              <label class="stall-search-label" for="stallSearch" data-en="Search stalls">स्टॉल खोजें</label>
-              <input class="stall-search" id="stallSearch" type="search" autocomplete="off" placeholder="Search by name or stall number" data-en-placeholder="Search by name or stall number" aria-describedby="stallSearchStatus">
-              <p class="section-kicker" data-en="STALL DIRECTORY">स्टॉल सूची</p>
+              -->
+              <label class="stall-search-label" for="stallSearch" data-en="Search exhibitors">प्रदर्शक खोजें</label>
+              <input class="stall-search" id="stallSearch" type="search" autocomplete="off" placeholder="Search exhibitors by name" data-en-placeholder="Search exhibitors by name" aria-describedby="stallSearchStatus">
+              <p class="section-kicker" data-en="EXHIBITOR LIST">प्रदर्शक सूची</p>
               <div class="stall-directory" id="stallDirectory">
                 <button class="stall-option" type="button" data-stall="01"><span class="stall-option-number">01</span><span class="stall-option-name">Anssi Wellness</span></button>
                 <button class="stall-option" type="button" data-stall="02"><span class="stall-option-number">02</span><span class="stall-option-name">Madhumitra</span></button>
@@ -1013,7 +1058,7 @@
               <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-mahadev" aria-label="डॉ. महादेव डी. दीक्षित की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Mahadev D. Dixit's profile" data-profile-dialog="doctor-profile-mahadev" data-en="View profile">प्रोफ़ाइल देखें</button>
             </div>
             <div class="session-details">
-              <p class="session-topic" data-en="Heart Health (Cardiac)">हृदय स्वास्थ्य (Cardiac)</p>
+              <div class="session-topic-row"><img class="session-topic-icon" src="assets/doctor-topic-heart.jpg" alt="" loading="lazy" decoding="async"><p class="session-topic" data-en="Heart Health (Cardiac)">हृदय स्वास्थ्य (Cardiac)</p></div>
               <p class="session-summary" data-en="Listen to your heart before it speaks: warning signs of a heart attack and how to care for your heart and arteries.">दिल की सुनिए, इससे पहले कि दिल कुछ कहे! हार्ट अटैक के संकेत और दिल व धमनियों की सेहत।</p>
             </div>
             <div class="session-time"><span data-en="Dec 17 · Thursday">17 दिसंबर · गुरुवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
@@ -1023,10 +1068,13 @@
             <div class="session-person">
               <h3>Dr. Pooja Toshniwal</h3>
               <p class="session-city">Nanded</p>
-              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-pooja" aria-label="डॉ. पूजा तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Pooja Toshniwal's profile" data-profile-dialog="doctor-profile-pooja" data-en="View profile">प्रोफ़ाइल देखें</button>
+              <div class="session-person-actions">
+                <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-pooja" aria-label="डॉ. पूजा तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Pooja Toshniwal's profile" data-profile-dialog="doctor-profile-pooja" data-en="View profile">प्रोफ़ाइल देखें</button>
+                <a class="session-register" href="https://wa.me/919175803034?text=Hello%2C%20I%20would%20like%20to%20register%20for%20a%20One-to-One%20Doctor%20Consultation%20at%20Swastha%20Se%20Samrudhi%20Expo.%0A%0AName%3A%0AAge%3A%0ADoctor%3A%20Dr.%20Pooja%20Toshniwal%0ADate%3A%2018%20December%0APreferred%20Time%3A%202%3A00%20PM%20%E2%80%93%204%3A00%20PM%0A%0AKindly%20share%20the%20registration%20confirmation%20and%20further%20details." target="_blank" rel="noopener" aria-label="डॉ. पूजा तोष्णीवाल के परामर्श के लिए रजिस्टर करें" data-en-aria-label="Register for Dr. Pooja Toshniwal's consultation" data-en="Register">रजिस्टर करें</a>
+              </div>
             </div>
             <div class="session-details">
-              <p class="session-topic" data-en="A Special Session for Women &amp; Young Women">महिलाओं एवं युवतियों के लिए विशेष सत्र</p>
+              <div class="session-topic-row"><img class="session-topic-icon" src="assets/doctor-topic-women.jpg" alt="" loading="lazy" decoding="async"><p class="session-topic" data-en="A Special Session for Women &amp; Young Women">महिलाओं एवं युवतियों के लिए विशेष सत्र</p></div>
               <p class="session-summary"><strong>HER HEALTH, HER VOICE.</strong> <span data-en="An open conversation about the health of women and young women.">महिलाओं और युवतियों के स्वास्थ्य पर खुली बातचीत।</span></p>
             </div>
             <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>11:30</strong><small data-en="AM">सुबह</small></div>
@@ -1036,10 +1084,13 @@
             <div class="session-person">
               <h3>Dr. Bharat Anil Toshniwal</h3>
               <p class="session-city">Nanded</p>
-              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-bharat" aria-label="डॉ. भारत अनिल तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Bharat Anil Toshniwal's profile" data-profile-dialog="doctor-profile-bharat" data-en="View profile">प्रोफ़ाइल देखें</button>
+              <div class="session-person-actions">
+                <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-bharat" aria-label="डॉ. भारत अनिल तोष्णीवाल की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Bharat Anil Toshniwal's profile" data-profile-dialog="doctor-profile-bharat" data-en="View profile">प्रोफ़ाइल देखें</button>
+                <a class="session-register" href="https://wa.me/919175803034?text=Hello%2C%20I%20would%20like%20to%20register%20for%20a%20One-to-One%20Doctor%20Consultation%20at%20Swastha%20Se%20Samrudhi%20Expo.%0A%0AName%3A%0AAge%3A%0ADoctor%3A%20Dr.%20Bharat%20Anil%20Toshniwal%0ADate%3A%2018%20December%0APreferred%20Time%3A%2011%3A00%20AM%20%E2%80%93%201%3A00%20PM%0A%0AKindly%20share%20the%20registration%20confirmation%20and%20further%20details." target="_blank" rel="noopener" aria-label="डॉ. भारत अनिल तोष्णीवाल के परामर्श के लिए रजिस्टर करें" data-en-aria-label="Register for Dr. Bharat Anil Toshniwal's consultation" data-en="Register">रजिस्टर करें</a>
+              </div>
             </div>
             <div class="session-details">
-              <p class="session-topic" data-en="Lung Health">फेफड़ों की सेहत (Lung)</p>
+              <div class="session-topic-row"><img class="session-topic-icon" src="assets/doctor-topic-lungs.jpg" alt="" loading="lazy" decoding="async"><p class="session-topic" data-en="Lung Health">फेफड़ों की सेहत (Lung)</p></div>
               <p class="session-summary" data-en="A closer look at your breathing — are your lungs as healthy as your age suggests?">सांसों का हिसाब — क्या आपके फेफड़े आपकी उम्र जितने स्वस्थ हैं?</p>
             </div>
             <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>2:00</strong><small data-en="PM">दोपहर</small></div>
@@ -1049,10 +1100,13 @@
             <div class="session-person">
               <h3>Dr. Shankar Zanwar</h3>
               <p class="session-city">Mumbai</p>
-              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-shankar" aria-label="डॉ. शंकर झंवर की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Shankar Zanwar's profile" data-profile-dialog="doctor-profile-shankar" data-en="View profile">प्रोफ़ाइल देखें</button>
+              <div class="session-person-actions">
+                <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-shankar" aria-label="डॉ. शंकर झंवर की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Shankar Zanwar's profile" data-profile-dialog="doctor-profile-shankar" data-en="View profile">प्रोफ़ाइल देखें</button>
+                <a class="session-register" href="https://wa.me/919175803034?text=Hello%2C%20I%20would%20like%20to%20register%20for%20a%20One-to-One%20Doctor%20Consultation%20at%20Swastha%20Se%20Samrudhi%20Expo.%0A%0AName%3A%0AAge%3A%0ADoctor%3A%20Dr.%20Shankar%20Zanwar%0ADate%3A%2018%20December%0APreferred%20Time%3A%2011%3A00%20AM%20%E2%80%93%201%3A00%20PM%0A%0AKindly%20share%20the%20registration%20confirmation%20and%20further%20details." target="_blank" rel="noopener" aria-label="डॉ. शंकर झंवर के परामर्श के लिए रजिस्टर करें" data-en-aria-label="Register for Dr. Shankar Zanwar's consultation" data-en="Register">रजिस्टर करें</a>
+              </div>
             </div>
             <div class="session-details">
-              <p class="session-topic" data-en="Gut Health (Gastrointestinal)">पेट की बात (Gastrointestinal)</p>
+              <div class="session-topic-row"><img class="session-topic-icon" src="assets/doctor-topic-digestive.jpg" alt="" loading="lazy" decoding="async"><p class="session-topic" data-en="Gut Health (Gastrointestinal)">पेट की बात (Gastrointestinal)</p></div>
               <p class="session-summary" data-en="What you may not know about acidity, digestion and gut health.">Acidity, Digestion और Gut Health की अनसुनी बातें।</p>
             </div>
             <div class="session-time"><span data-en="Dec 18 · Friday">18 दिसंबर · शुक्रवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
@@ -1062,10 +1116,13 @@
             <div class="session-person">
               <h3>Dr. Hrishi Marda</h3>
               <p class="session-city">Pune</p>
-              <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-hrishikesh" aria-label="डॉ. ऋषि मर्दा की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Hrishikesh Marda's profile" data-profile-dialog="doctor-profile-hrishikesh" data-en="View profile">प्रोफ़ाइल देखें</button>
+              <div class="session-person-actions">
+                <button class="profile-trigger" type="button" aria-haspopup="dialog" aria-controls="doctor-profile-hrishikesh" aria-label="डॉ. ऋषि मर्दा की प्रोफ़ाइल देखें" data-en-aria-label="View Dr. Hrishikesh Marda's profile" data-profile-dialog="doctor-profile-hrishikesh" data-en="View profile">प्रोफ़ाइल देखें</button>
+                <a class="session-register" href="https://wa.me/919175803034?text=Hello%2C%20I%20would%20like%20to%20register%20for%20a%20One-to-One%20Doctor%20Consultation%20at%20Swastha%20Se%20Samrudhi%20Expo.%0A%0AName%3A%0AAge%3A%0ADoctor%3A%20Dr.%20Hrishikesh%20Marda%0ADate%3A%2019%20December%0APreferred%20Time%3A%202%3A00%20PM%20%E2%80%93%204%3A00%20PM%0A%0AKindly%20share%20the%20registration%20confirmation%20and%20further%20details." target="_blank" rel="noopener" aria-label="डॉ. ऋषि मर्दा के परामर्श के लिए रजिस्टर करें" data-en-aria-label="Register for Dr. Hrishikesh Marda's consultation" data-en="Register">रजिस्टर करें</a>
+              </div>
             </div>
             <div class="session-details">
-              <p class="session-topic" data-en="Cancer Awareness">कैंसर जागरूकता (Cancer)</p>
+              <div class="session-topic-row"><img class="session-topic-icon" src="assets/doctor-topic-cancer.jpg" alt="" loading="lazy" decoding="async"><p class="session-topic" data-en="Cancer Awareness">कैंसर जागरूकता (Cancer)</p></div>
               <p class="session-summary"><strong data-en="Cancer: Awareness, Not Fear!">Cancer: डर नहीं, जागरूकता ज़रूरी है!</strong> <span data-en="Warning signs, screening and early detection.">Warning Signs, Screening और Early Detection.</span></p>
             </div>
             <div class="session-time"><span data-en="Dec 19 · Saturday">19 दिसंबर · शनिवार</span><strong>5:00</strong><small data-en="PM">शाम</small></div>
@@ -1161,41 +1218,45 @@
       </div>
     </dialog>
 
-    <dialog class="doctor-dialog" id="yoga-dialog" aria-labelledby="yoga-dialog-title">
-      <div class="doctor-dialog-header">
-        <div class="info-dialog-icon" aria-hidden="true">🧘</div>
-        <div>
-          <p class="section-kicker" data-en="START YOUR DAY WELL">दिन की अच्छी शुरुआत</p>
-          <h2 id="yoga-dialog-title" data-en="Disease-Based Morning Yoga">रोग अनुसार योग</h2>
-          <p class="doctor-dialog-specialty" data-en="Special morning yoga sessions focused on different health conditions and wellness needs.">विभिन्न स्वास्थ्य स्थितियों और वेलनेस ज़रूरतों पर केंद्रित विशेष सुबह के योग सत्र।</p>
-          <span class="doctor-dialog-experience" data-en="In association with Patanjali">पतंजलि के सहयोग से</span>
+    <section class="section" id="yoga" aria-labelledby="yoga-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-en="START YOUR DAY WELL">दिन की अच्छी शुरुआत</p>
+            <h2 id="yoga-title" data-en="Disease-Based Morning Yoga">रोग अनुसार योग</h2>
+          </div>
+          <p class="section-intro" data-en="Special morning yoga sessions focused on different health conditions and wellness needs.">विभिन्न स्वास्थ्य स्थितियों और वेलनेस ज़रूरतों पर केंद्रित विशेष सुबह के योग सत्र।</p>
         </div>
-        <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="डायलॉग बंद करें" data-en-aria-label="Close dialog" data-en="Close">बंद करें</button></form>
-      </div>
-      <div class="doctor-dialog-body">
         <div class="yoga-session-grid">
-          <article class="yoga-session-card"><strong data-en="December 18">18 दिसंबर</strong><p data-en="Thyroid &amp; Diabetes">थायरॉइड और डायबिटीज़</p><p data-en="Disease-based yoga session">रोग अनुसार योग सत्र</p></article>
-          <article class="yoga-session-card"><strong data-en="December 19">19 दिसंबर</strong><p data-en="Sciatica, Spondylosis &amp; Slip Disc">सायटिका, स्पॉन्डिलोसिस और स्लिप डिस्क</p><p data-en="Disease-based yoga session">रोग अनुसार योग सत्र</p></article>
+          <article class="yoga-session-card">
+            <strong data-en="December 18">18 दिसंबर</strong>
+            <p data-en="Thyroid &amp; Diabetes">थायरॉइड और डायबिटीज़</p>
+            <p data-en="Disease-based yoga session">रोग अनुसार योग सत्र</p>
+          </article>
+          <article class="yoga-session-card">
+            <strong data-en="December 19">19 दिसंबर</strong>
+            <p data-en="Sciatica, Spondylosis &amp; Slip Disc">सायटिका, स्पॉन्डिलोसिस और स्लिप डिस्क</p>
+            <p data-en="Disease-based yoga session">रोग अनुसार योग सत्र</p>
+          </article>
         </div>
         <div class="visit-info-grid">
-          <div class="visit-info-card"><strong data-en="7:00–8:15 AM">सुबह 7:00–8:15 बजे</strong><p data-en="2nd Floor Hall · Mahesh Bhavan">दूसरी मंज़िल का हॉल · महेश भवन</p></div>
+          <div class="visit-info-card"><strong data-en="7:00–8:15 AM · 2nd Floor Hall">सुबह 7:00–8:15 बजे · दूसरी मंज़िल का हॉल</strong><p data-en="Mahesh Bhavan">महेश भवन</p></div>
           <div class="visit-info-card"><strong data-en="Yoga Consultation Studio">योग परामर्श स्टूडियो</strong><p data-en="All days · 1:00–9:00 PM · Personalised yoga guidance based on your health needs.">सभी दिन · दोपहर 1–रात 9 बजे · आपकी स्वास्थ्य ज़रूरतों के अनुसार व्यक्तिगत योग मार्गदर्शन।</p></div>
         </div>
+        <div class="info-tags"><span class="info-tag" data-en="In association with Patanjali">पतंजलि के सहयोग से</span></div>
       </div>
-    </dialog>
+    </section>
 
-    <dialog class="doctor-dialog" id="score-dialog" aria-labelledby="score-dialog-title">
-      <div class="doctor-dialog-header">
-        <div class="info-dialog-icon" aria-hidden="true">💪</div>
-        <div>
-          <p class="section-kicker" data-en="KNOW YOUR FITNESS">अपनी फिटनेस जानें</p>
-          <h2 id="score-dialog-title" data-en="PhyscGym — Your Health Scorecard">PhyscGym — आपका हेल्थ स्कोरकार्ड</h2>
-          <p class="doctor-dialog-specialty" data-en="PhyscGym · Sangram Chougule">PhyscGym · Sangram Chougule</p>
+    <section class="section" id="health-score" aria-labelledby="health-score-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-en="KNOW YOUR FITNESS">अपनी फिटनेस जानें</p>
+            <h2 id="health-score-title" data-en="PhyscGym — Your Health Scorecard">PhyscGym — आपका हेल्थ स्कोरकार्ड</h2>
+          </div>
+          <p class="section-intro" data-en="Get a snapshot of your fitness profile through a personalised assessment.">एक व्यक्तिगत आकलन के ज़रिए अपनी फिटनेस प्रोफ़ाइल की जानकारी पाएँ।</p>
         </div>
-        <form method="dialog"><button class="doctor-dialog-close" type="submit" aria-label="डायलॉग बंद करें" data-en-aria-label="Close dialog" data-en="Close">बंद करें</button></form>
-      </div>
-      <div class="doctor-dialog-body">
-        <p class="section-intro" data-en="Get a snapshot of your fitness profile through a personalised assessment.">एक व्यक्तिगत आकलन के ज़रिए अपनी फिटनेस प्रोफ़ाइल की जानकारी पाएँ।</p>
+        <div class="info-tags"><span class="info-tag" data-en="PhyscGym · Sangram Chougule">PhyscGym · Sangram Chougule</span></div>
         <div class="score-grid">
           <div class="score-group">
             <h3 data-en="Fitness Performance">फिटनेस प्रदर्शन</h3>
@@ -1221,7 +1282,7 @@
         </div>
         <p class="score-note" data-en="Score categories: Average · Good · Excellent. Fitness information only; this is not a medical diagnosis.">स्कोर श्रेणियाँ: Average · Good · Excellent। यह केवल फिटनेस जानकारी है, medical diagnosis नहीं।</p>
       </div>
-    </dialog>
+    </section>
 
     <dialog class="doctor-dialog" id="visit-dialog" aria-labelledby="visit-dialog-title">
       <div class="doctor-dialog-header">
@@ -1506,12 +1567,19 @@
     const eventShareLink = document.getElementById("whatsappShare");
     const stallSearchInput = document.getElementById("stallSearch");
     const stallDirectory = document.getElementById("stallDirectory");
-    const stallFloorplan = document.getElementById("stallFloorplan");
     const stallNoResults = document.getElementById("stallNoResults");
     const stallSearchStatus = document.getElementById("stallSearchStatus");
+    const stallOptions = Array.from(document.querySelectorAll(".stall-option"));
+    let currentLanguage = "en";
+
+    /*
+     * TEMPORARILY DISABLED with the interactive floor plan. Restore this block
+     * alongside its HTML when the numbered map is needed again.
+     */
+    /*
+    const stallFloorplan = document.getElementById("stallFloorplan");
     const selectedStallTitle = document.getElementById("selectedStallTitle");
     const selectedStallHint = document.getElementById("selectedStallHint");
-    const stallOptions = Array.from(document.querySelectorAll(".stall-option"));
     const stallMapPositions = {
       "01": [9, 6], "02": [8, 6], "03": [7, 6], "04": [6, 6], "05": [5, 6],
       "06": [4, 6], "07": [3, 6], "08": [2, 6], "09": [1, 6],
@@ -1523,7 +1591,6 @@
       "33": [1, 3]
     };
     const stallMapButtons = new Map();
-    let currentLanguage = "en";
     let selectedStall = null;
 
     function selectStall(stallNumber) {
@@ -1557,31 +1624,62 @@
         ? "Location highlighted on the booth map."
         : "बूथ मैप पर लोकेशन हाइलाइट की गई है।";
     }
+    */
 
+    /*
+     * Previous map-aware search/filter, retained for restoration with the map:
+     *
+     * function filterStalls() {
+     *   const query = stallSearchInput.value.trim().toLowerCase();
+     *   const numericQuery = /^\d+$/.test(query);
+     *   let matches = 0;
+     *
+     *   stallOptions.forEach((option) => {
+     *     const stallNumber = option.dataset.stall;
+     *     const name = `${option.querySelector(".stall-option-name").textContent} ${option.dataset.search || ""}`.toLowerCase();
+     *     const match = !query || (numericQuery
+     *       ? stallNumber === query.padStart(2, "0")
+     *       : `${stallNumber} ${name}`.includes(query));
+     *     option.hidden = !match;
+     *     stallMapButtons.get(stallNumber).hidden = !match;
+     *     if (match) matches += 1;
+     *   });
+     *
+     *   if (selectedStall && stallOptions.find((option) => option.dataset.stall === selectedStall).hidden) {
+     *     selectedStall = null;
+     *     stallOptions.forEach((option) => option.setAttribute("aria-pressed", "false"));
+     *     stallMapButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+     *     updateSelectedStall();
+     *   } else {
+     *     updateSelectedStall();
+     *   }
+     *
+     *   stallNoResults.hidden = matches > 0;
+     *   stallSearchStatus.textContent = !query
+     *     ? ""
+     *     : currentLanguage === "en"
+     *       ? `${matches} ${matches === 1 ? "stall" : "stalls"} found.`
+     *       : `${matches} स्टॉल मिले।`;
+     *
+     *   stallMapButtons.forEach((button, stallNumber) => {
+     *     const option = stallOptions.find((item) => item.dataset.stall === stallNumber);
+     *     const name = option.querySelector(".stall-option-name").textContent;
+     *     button.setAttribute("aria-label", currentLanguage === "en"
+     *       ? `Stall ${stallNumber}: ${name}`
+     *       : `स्टॉल ${stallNumber}: ${name}`);
+     *   });
+     * }
+     */
     function filterStalls() {
       const query = stallSearchInput.value.trim().toLowerCase();
-      const numericQuery = /^\d+$/.test(query);
       let matches = 0;
 
       stallOptions.forEach((option) => {
-        const stallNumber = option.dataset.stall;
         const name = `${option.querySelector(".stall-option-name").textContent} ${option.dataset.search || ""}`.toLowerCase();
-        const match = !query || (numericQuery
-          ? stallNumber === query.padStart(2, "0")
-          : `${stallNumber} ${name}`.includes(query));
+        const match = !query || name.includes(query);
         option.hidden = !match;
-        stallMapButtons.get(stallNumber).hidden = !match;
         if (match) matches += 1;
       });
-
-      if (selectedStall && stallOptions.find((option) => option.dataset.stall === selectedStall).hidden) {
-        selectedStall = null;
-        stallOptions.forEach((option) => option.setAttribute("aria-pressed", "false"));
-        stallMapButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
-        updateSelectedStall();
-      } else {
-        updateSelectedStall();
-      }
 
       stallNoResults.hidden = matches > 0;
       stallSearchStatus.textContent = !query
@@ -1589,16 +1687,10 @@
         : currentLanguage === "en"
           ? `${matches} ${matches === 1 ? "stall" : "stalls"} found.`
           : `${matches} स्टॉल मिले।`;
-
-      stallMapButtons.forEach((button, stallNumber) => {
-        const option = stallOptions.find((item) => item.dataset.stall === stallNumber);
-        const name = option.querySelector(".stall-option-name").textContent;
-        button.setAttribute("aria-label", currentLanguage === "en"
-          ? `Stall ${stallNumber}: ${name}`
-          : `स्टॉल ${stallNumber}: ${name}`);
-      });
     }
 
+    /*
+     * TEMPORARILY DISABLED with the interactive floor plan.
     function createStallMap() {
       stallOptions.forEach((option) => {
         const stallNumber = option.dataset.stall;
@@ -1623,6 +1715,7 @@
         option.addEventListener("click", () => selectStall(stallNumber));
       });
     }
+    */
 
     const filterSearchResults = () => {
       const query = searchInput.value.trim().toLowerCase();
@@ -1707,7 +1800,7 @@
       event.preventDefault();
       filterSearchResults();
     });
-    createStallMap();
+    /* TEMPORARILY DISABLED with the interactive floor plan: createStallMap(); */
     filterStalls();
     stallSearchInput.addEventListener("input", filterStalls);
 

@@ -6,11 +6,11 @@ The site is the self-contained `index.html` file. GitHub Actions deploys the rep
 
 The homepage opens with the event poster in `assets/event-poster.jpg`, with links to the downloadable three-day itinerary PDF at `assets/swasthya-se-samruddhi-itinerary.pdf` and the bilingual WhatsApp share. The printable itinerary source is `assets/itinerary.html`; update both when the event schedule changes.
 
-English is the default language; visitors can switch to Hindi. Sticky section tabs link to the stall directory, three experience zones and Doctor Talk Shows, and open dialogs for disease-based yoga, the PhyscGym scorecard and visit details. The scorecard is fitness information only, not a medical diagnosis.
+English is the default language; visitors can switch to Hindi. Sticky section tabs link to the stall directory, three experience zones, Doctor Talk Shows, disease-based yoga and the PhyscGym scorecard; Plan Your Visit opens as a dialog. The scorecard is fitness information only, not a medical diagnosis.
 
-The exhibitor section has a searchable, interactive 33-stall floor plan based on the latest booth layout. Choosing a stall from the map or directory highlights the matching location; names for stalls 4, 8, 29 and 32 are awaiting confirmation, and stalls 12–13 are listed for the same exhibitor.
+The exhibitor section temporarily shows a searchable list of exhibitor names without stall numbers. The floor-plan markup and JavaScript are retained as comments in `index.html` for a later reactivation; the name search remains active.
 
-Experience-zone cards open dialogs with their schedules and details. Doctor Talk Show cards open bilingual profiles; profiles with listed consultations include timings and registration information. The sponsor section highlights Giriraj Amit Mohatta as title sponsor, with Mane Care Hospital and PhySCGym as supporting partners.
+Explore tiles use the six original icons from the SSS page, and Doctor Talk Show cards pair each topic with its pamphlet illustration. Experience-zone cards open dialogs with their schedules and details. Doctor profiles include listed consultation timings and registration information; banners with consultations requiring pre-registration include a direct WhatsApp link with the doctor, date and time prefilled. The sponsor section highlights Giriraj Amit Mohatta as title sponsor, with Mane Care Hospital and PhySCGym as supporting partners.
 
 Stalls Booked
 1. Anssi Wellness 
