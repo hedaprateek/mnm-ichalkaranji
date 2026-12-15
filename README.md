@@ -3,6 +3,7 @@
 Static event website for the Health and Wellness Expo, scheduled for 17–19 December 2026 at Mahesh Bhavan.
 
 The site is the self-contained `index.html` file. GitHub Actions deploys the repository root to GitHub Pages whenever changes are pushed to `main`.
+Umami Cloud analytics is installed in the homepage head to report aggregate visits, page views and visit duration.
 
 The homepage opens with the event poster in `assets/event-poster.jpg`, with links to the downloadable three-day itinerary PDF at `assets/swasthya-se-samruddhi-itinerary.pdf` and the bilingual WhatsApp share. The printable itinerary source is `assets/itinerary.html`; update both when the event schedule changes.
 
