@@ -1,15 +1,15 @@
-# Swasthya se Samruddhi
+# MNM Ichalkaranji
 
-Static event website for the Health and Wellness Expo, scheduled for 17–19 December 2026 at Mahesh Bhavan.
+Community landing page for Shri Mahesh Navayuvak Mandal, Ichalkaranji, with a member directory, activity highlights and links to event websites.
 
-The site is the self-contained `index.html` file. GitHub Actions deploys the repository root to GitHub Pages whenever changes are pushed to `main`.
-Umami Cloud analytics is installed in the homepage head to report aggregate visits, page views and visit duration.
+The root `index.html` is the Mandal dashboard. The Swasthya se Samruddhi event website is at `events/swasthya-se-samruddhi/`; GitHub Actions deploys the repository root to GitHub Pages whenever changes are pushed to `main`.
+Umami Cloud analytics is installed in the event website head to report aggregate visits, page views and visit duration.
 
-The homepage opens with the event poster in `assets/event-poster.jpg`, with links to the downloadable three-day itinerary PDF at `assets/swasthya-se-samruddhi-itinerary.pdf` and the bilingual WhatsApp share. The printable itinerary source is `assets/itinerary.html`; update both when the event schedule changes.
+The event website opens with the event poster in `events/swasthya-se-samruddhi/assets/event-poster.jpg`, with links to the downloadable three-day itinerary PDF at `events/swasthya-se-samruddhi/assets/swasthya-se-samruddhi-itinerary.pdf` and the bilingual WhatsApp share. The printable itinerary source is `events/swasthya-se-samruddhi/assets/itinerary.html`; update both when the event schedule changes.
 
-English is the default language; visitors can switch to Hindi. Sticky section tabs link to the stall directory, three experience zones, Doctor Talk Shows, disease-based yoga and the PhyscGym scorecard; Plan Your Visit opens as a dialog. The scorecard is fitness information only, not a medical diagnosis.
+The dashboard is Hindi-first, with an English language switch. The event website defaults to English and can switch to Hindi. Its sticky section tabs link to the stall directory, three experience zones, Doctor Talk Shows, disease-based yoga and the PhyscGym scorecard; Plan Your Visit opens as a dialog. The scorecard is fitness information only, not a medical diagnosis.
 
-The exhibitor section temporarily shows a searchable list of exhibitor names without stall numbers. The floor-plan markup and JavaScript are retained as comments in `index.html` for a later reactivation; the name search remains active.
+The exhibitor section temporarily shows a searchable list of exhibitor names without stall numbers. The floor-plan markup and JavaScript are retained as comments in the event page for a later reactivation; the name search remains active.
 
 Explore tiles use the six original icons from the SSS page, and Doctor Talk Show cards pair each topic with its pamphlet illustration. Experience-zone cards open dialogs with their schedules and details. Doctor profiles include listed consultation timings and registration information; banners with consultations requiring pre-registration include a direct WhatsApp link with the doctor, date and time prefilled. The sponsor section highlights Giriraj Amit Mohatta as title sponsor, with Mane Care Hospital and PhySCGym as supporting partners.
 
@@ -47,4 +47,5 @@ Stalls Booked
 32. ⁠..
 33. ⁠Tulsi Foods
 34. 
-Live site: https://hedaprateek.github.io/mnm-ichalkaranji/
+Dashboard: https://mnmichalkaranji.in/
+Event website: https://mnmichalkaranji.in/events/swasthya-se-samruddhi/
